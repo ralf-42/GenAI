@@ -682,7 +682,7 @@ from langchain.agents.middleware import ModelRetryMiddleware, ToolRetryMiddlewar
 
 - Logging zeigt Modell- und Tool-Aufrufe
 - HITL unterbricht bei sensiblen Tools
-- Retry-Middleware fängt transiente Fehler ab
+- Retry-Middleware fängt transiente (vorübergehende) Fehler ab
 - Der Middleware-Stack bleibt verständlich und prüfbar
 - Die Ausgabe macht Unsicherheiten und fehlende Quellen sichtbar
 

@@ -39,7 +39,7 @@ Die 7 MUST-HAVE Features für LangChain 1.0+ sind vollständig dokumentiert in:
 | 4 | `create_agent()` | Moderne Agent-API basierend auf LangGraph |
 | 5 | LCEL `\|` Chains | Lesbare Chain-Syntax mit Pipe-Operator |
 | 6 | Middleware | Granulare Kontrolle über Agent-Loop |
-| 7 | Content Blocks | Provider-agnostische multimodale Inhalte |
+| 7 | Content Blocks | Provider-agnostische (anbieterunabhängige) multimodale Inhalte |
 
 **Neu in v1.2.0:** Tool Extras und response_format für Agents (siehe LangChain Einsteiger Abschnitte 5.3 und 6.2)
 

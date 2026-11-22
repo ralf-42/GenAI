@@ -79,7 +79,7 @@ Welche KI-Lösung in Frage kommt, hängt davon ab, wie sensibel die verarbeitete
 | Personenbezogene Daten (Standard) | Kundenfragen, interne E-Mails | Dienst mit AVV/DPA, klarer Datenhaltung und dokumentiertem Zweck |
 | Besondere Kategorien (Art. 9 DSGVO) | Gesundheitsdaten, Bewerbungsunterlagen | Lokales Modell oder streng kontrollierte Unternehmensumgebung |
 
-Bei Cloud-LLM-APIs sollten Datenkontrollen konkret geprüft werden. Dazu gehören zum Beispiel Fragen wie: Werden Eingaben zum Training verwendet? Welche Logs entstehen? Wie lange werden Inhalte gespeichert? Gibt es einen Auftragsverarbeitungsvertrag (AVV/DPA), Optionen zur Datenresidenz oder regionale Verarbeitung? Solche Punkte müssen in die organisatorische und technische Bewertung einfließen.
+Bei Cloud-LLM-APIs sollten Datenkontrollen konkret geprüft werden. Dazu gehören zum Beispiel Fragen wie: Werden Eingaben zum Training verwendet? Welche Logs entstehen? Wie lange werden Inhalte gespeichert? Gibt es einen Auftragsverarbeitungsvertrag (AVV/DPA), Optionen zur Datenresidenz (geografischer Speicherort der Daten) oder regionale Verarbeitung? Solche Punkte müssen in die organisatorische und technische Bewertung einfließen.
 
 Für OpenAI API-Daten gilt als Beispiel: API-Daten werden standardmäßig nicht zum Training genutzt, sofern nicht aktiv zugestimmt wird. Gleichzeitig können je nach Endpoint und Konfiguration Abuse-Monitoring-Logs und Application State entstehen. Details wie diese gehören in die Prüfung und Bewertung.
 

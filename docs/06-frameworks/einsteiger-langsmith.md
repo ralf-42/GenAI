@@ -38,7 +38,7 @@ LangSmith beantwortet diese Fragen durch:
 - **Performance-Monitoring** in Produktion
 - **Feedback-Collection** von Nutzern
 
-Kernprinzip: Unterstützte LangChain- und LangGraph-Aufrufe werden bei aktivem Tracing protokolliert. Eigene Funktionen benötigen bei Bedarf zusätzliche Instrumentierung.
+Kernprinzip: Unterstützte LangChain- und LangGraph-Aufrufe werden bei aktivem Tracing protokolliert. Eigene Funktionen benötigen bei Bedarf zusätzliche Instrumentierung (Einbau von Mess- und Protokollpunkten).
 
 ### LangSmith im Entwicklungs-Workflow
 

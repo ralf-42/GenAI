@@ -207,7 +207,7 @@ Gerade bei Abkürzungen, Produktnamen, Normen, Fehlermeldungen und internen Begr
 
 Chunking ist eine der häufigsten Ursachen für Qualitätsprobleme in RAG-Projekten. Wenn Chunks zu groß sind, wird das Kontextfenster unnötig belegt und der relevante Teil geht im „Rest“ unter. Wenn Chunks zu klein sind, fehlt der fachliche Zusammenhang. Beides kann dazu führen, dass das Retrieval formal Treffer liefert, inhaltlich aber an der falschen Stelle.
 
-In der Entwicklung sieht man oft einen typischen Startfehler: Die Chunk-Größe wird einmal festgelegt und danach wie ein reines Technikdetail behandelt. In Wirklichkeit ist es eine fachliche Entscheidung. Ein Handbuch, ein juristischer Text und API-Dokumentation brauchen nicht automatisch dieselbe Granularität.
+In der Entwicklung sieht man oft einen typischen Startfehler: Die Chunk-Größe wird einmal festgelegt und danach wie ein reines Technikdetail behandelt. In Wirklichkeit ist es eine fachliche Entscheidung. Ein Handbuch, ein juristischer Text und API-Dokumentation brauchen nicht automatisch dieselbe Granularität (Feinheit/Detailgrad).
 
 ### Chunking-Strategien
 
@@ -413,7 +413,7 @@ Schritt 3: Top 5 werden verwendet
 |--------|--------------|-------------|
 | **Cross-Encoder** | betrachtet Query und Dokument gemeinsam | Höchste Qualität, langsam |
 | **LLM-based** | LLM bewertet die Relevanz | Flexibel, teuer |
-| **Lightweight** | schnelle Heuristiken | Schnell, moderate Qualität |
+| **Lightweight** | schnelle Heuristiken (einfache Faustregeln) | Schnell, moderate Qualität |
 
 ### Beispiel: Cohere Reranker
 

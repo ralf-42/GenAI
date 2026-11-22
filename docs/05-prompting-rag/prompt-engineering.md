@@ -473,9 +473,9 @@ Produktion:
 ## Häufige Fehler und Lösungen
 
 > [!WARNING] Häufigster Praxisfehler<br>
-> Ambige Anweisungen sind eine Hauptursache für instabile Ergebnisse. Erst Präzision im Prompt, dann Modellwechsel.
+> Ambige (mehrdeutige/unklare) Anweisungen sind eine Hauptursache für instabile Ergebnisse. Erst Präzision im Prompt, dann Modellwechsel.
 
-### Fehler: Ambige Anweisungen
+### Fehler: Ambige (mehrdeutige) Anweisungen
 
 **Problem:**
 ```text

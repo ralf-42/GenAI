@@ -266,7 +266,7 @@ print(f"Antwort: {answer}")
 - `answer` (str): Eigentliche Antwort
 
 **Features:**
-- provider-agnostisch: ein Parser für alle LLMs
+- provider-agnostisch (anbieterunabhängig): ein Parser für alle LLMs
 - Fallback-Logik: prüft automatisch alle bekannten Formate
 - robust: gibt leeren Thinking-String zurück, wenn kein Denkprozess vorhanden ist
 
@@ -485,7 +485,7 @@ multimodal_rag
 > Das `multimodal_rag`-Modul setzt auf moderne LangChain 1.0+ Patterns:
 > - nutzt intern `init_chat_model(f"openai:{config.llm_model}")` für die LLM-Initialisierung
 > - Vision-Analysen mit `HumanMessage` und Standard Content Blocks
-> - provider-agnostische Multimodal-Verarbeitung
+> - provider-agnostische (anbieterunabhängige) Multimodal-Verarbeitung
 
 ### Hauptfunktionen
 
@@ -787,7 +787,7 @@ Maßgeblich ist immer `04_modul/requirements.txt` im Repository; die Liste hier 
 ### Überblick
 
 > [!NOTE] model_config.py auf einen Blick<br>
-> Das `model_config`-Modul legt Modell-IDs als benannte Konstanten fest, aufgeteilt nach Rolle. Die Instanziierung erfolgt dann im Notebook mit `init_chat_model()`, damit die API-Keys bereits gesetzt sind.
+> Das `model_config`-Modul legt Modell-IDs als benannte Konstanten fest, aufgeteilt nach Rolle. Die Instanziierung (Erzeugung des konkreten Modell-Objekts) erfolgt dann im Notebook mit `init_chat_model()`, damit die API-Keys bereits gesetzt sind.
 
 ```python
 from genai_lib.model_config import BASELINE, WORKER, JUDGE, FRONTIER
