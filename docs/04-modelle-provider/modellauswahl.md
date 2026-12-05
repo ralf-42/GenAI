@@ -38,16 +38,16 @@ Die folgende Tabelle zeigt die zentralen Modellrollen aus `model_config.py`. Die
 | `ROUTER`                   | `openai:gpt-6-luna`      | einfache Routing- und Auswahlentscheidungen                      |
 | `WORKER`                   | `openai:gpt-6.1-terra`   | RAG-Synthese, strukturierte Ausgaben, Standardaufgaben           |
 | `CODING`                   | `openai:gpt-6.1-terra`   | begrenzte Codegenerierung, Refactoring, technische Assistenz     |
-| `JUDGE`                    | `openai:gpt-6.1-sol`     | Evaluation, Compliance, Sicherheits- und Qualitätsentscheidungen |
-| `PLANNER`                  | `openai:gpt-6.1-sol`     | Aufgabenzerlegung, Agentenplanung, komplexe Workflows            |
-| `WORKER_PREMIUM`           | `openai:gpt-6.1-sol`     | hochwertige Synthese, komplexe RAG-Aufgaben, finale Reports      |
-| `FRONTIER`                 | `openai:gpt-6-astra`     | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
-| `IMAGE_GENERATION`         | `gpt-image-2`            | Bildgenerierung                                                  |
+| `JUDGE`                    | `openai:gpt-6.2-sol`     | Evaluation, Compliance, Sicherheits- und Qualitätsentscheidungen |
+| `PLANNER`                  | `openai:gpt-6.2-sol`     | Aufgabenzerlegung, Agentenplanung, komplexe Workflows            |
+| `WORKER_PREMIUM`           | `openai:gpt-6.2-sol`     | hochwertige Synthese, komplexe RAG-Aufgaben, finale Reports      |
+| `FRONTIER`                 | `openai:gpt-6.2-astra`     | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
+| `IMAGE_GENERATION`         | `gpt-image-2.6-flare`            | Bildgenerierung                                                  |
 | `TRANSCRIPTION`            | `gpt-transcribe`          | Datei-Audiotranskription                                         |
 | `TRANSCRIPTION_SEGMENTS`   | `whisper-1`                | Legacy: `verbose_json` mit Segment-Zeitstempeln; Migration nötig |
 | `EMBEDDINGS`               | `text-embedding-3-small` | Vektorsuche und RAG                                              |
 
-GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Bei einer eigenen `ChatOpenAI`-Konfiguration lässt sich `use_responses_api=True` explizit setzen. `whisper-1` wird am 26. Februar 2027 abgeschaltet; die Segment-Zeitstempel benötigen eine gesonderte Migration.
+GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Bei einer eigenen `ChatOpenAI`-Konfiguration lässt sich `use_responses_api=True` explizit setzen. Das Modell hinter `TRANSCRIPTION_SEGMENTS` wird am 26. Februar 2027 abgeschaltet; die Segment-Zeitstempel benötigen eine gesonderte Migration.
 
 
 
@@ -57,6 +57,8 @@ GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 �
 
 
 ## Aktueller Modellsteckbrief: GPT-6.1 Terra
+
+Modellangaben: Stand Dezember 2026, laut OpenAI-Modellseite.
 
 `gpt-6.1-terra` ist im Kurs das Standardmodell für Worker- und Coding-Aufgaben. OpenAI beschreibt es als schnelles, effizientes Modell für visuelles Reasoning, präzise Computerbedienung und klare, natürliche Texte.
 
@@ -75,7 +77,7 @@ GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 �
 | Fine-Tuning | Nicht unterstützt |
 | Standardpreis pro 1 Mio. Tokens (27. Oktober 2026) | Input 1 USD; gecachter Input 0,05 USD; Output 5 USD |
 
-**Stärken und passende Aufgaben:** visuelle Analyse, klar umrissene Computerbedienung, Textentwürfe und -überarbeitung sowie häufige Alltags-Workflows. Im Kurs dient es außerdem als Standard-Worker und Coding-Worker. Für besonders komplexe Coding-Aufgaben empfiehlt OpenAI GPT-6.1 Sol oder GPT-6 Astra.
+**Stärken und passende Aufgaben:** visuelle Analyse, klar umrissene Computerbedienung, Textentwürfe und -überarbeitung sowie häufige Alltags-Workflows. Im Kurs dient es außerdem als Standard-Worker und Coding-Worker. Für besonders komplexe Coding-Aufgaben empfiehlt OpenAI GPT-6.2 Sol oder GPT-6.2 Astra.
 
 **Grenzen:** keine Audio- oder Videoverarbeitung und kein Fine-Tuning. Bei Anfragen mit mehr als 272.000 Input-Tokens gelten höhere Tokenpreise. Die Preise und Modellfunktionen sind eine Momentaufnahme vom 27. Oktober 2026; prüfe vor einer produktiven Nutzung die [aktuelle Modellkarte](https://developers.openai.com/api/docs/models/gpt-6.1-terra) und [Preise](https://platform.openai.com/pricing).
 
@@ -222,5 +224,5 @@ Ein typisches Kursmuster sieht so aus: `BASELINE` klassifiziert die Anfrage, `WO
 ---
 
 **Version:** 1.5<br>
-**Stand:** Oktober 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** Generative KI. Verstehen. Anwenden. Gestalten.

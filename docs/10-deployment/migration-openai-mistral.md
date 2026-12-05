@@ -59,12 +59,12 @@ Für den Kurs ist es besser, nicht einfach „irgendeinen“ OpenAI-Modellnamen 
 | Rolle | OpenAI-Beispiel | Mistral-Beispiel | Prüfung |
 |---|---|---|---|
 | Baseline | `openai:gpt-6-luna` | `mistral-small-2603` | kurze Antworten, Kosten, Latenz |
-| Standard | `openai:gpt-6.1-terra` | `mistral-medium-3.5` | RAG-Synthese, Tool-Nutzung, strukturierte Ausgabe |
-| Starkes Modell | `openai:gpt-6.1-sol` | `mistral-large-2512` | komplexe Aufgaben, längere Kontexte |
-| Code | `openai:gpt-6.1-terra` | Devstral- oder Codestral-Modell nach aktueller Modellliste | Codeaufgaben und Repository-Kontext |
+| Standard | `openai:gpt-6.1-terra` | `mistral-large-4-0` | RAG-Synthese, Tool-Nutzung, strukturierte Ausgabe |
+| Starkes Modell | `openai:gpt-6.2-sol` | `mistral-large-4-0` | komplexe Aufgaben, längere Kontexte |
+| Code | `openai:gpt-6.1-terra` | `mistral-large-4-0` (Codestral wird am 31.12.2026 abgeschaltet) | Codeaufgaben und Repository-Kontext |
 | Embeddings | `text-embedding-3-small` | `mistral-embed` oder `codestral-embed` | Vektordimension, Retrievalqualität, Index-Neuaufbau |
 
-Die Mistral-Modellpalette verändert sich laufend. Deshalb sind die konkreten Modellnamen als momentaner Stand zu verstehen – vor einem produktiven Einsatz lohnt sich immer der Blick auf die aktuelle Mistral-Modellseite.
+Die Mistral-Modellpalette verändert sich laufend. Deshalb sind die konkreten Modellnamen als Stand Dezember 2026 zu verstehen – vor einem produktiven Einsatz lohnt sich immer der Blick auf die aktuelle Mistral-Modellseite.
 
 ---
 

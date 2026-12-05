@@ -310,7 +310,7 @@ profile = get_model_profile("openai:gpt-6-luna")
 profile = get_model_profile("openai:gpt-6.1-terra", print_profile=False)
 
 # Verschiedene Models vergleichen (mit Fehlerbehandlung)
-for model in ["openai:gpt-6-luna", "openai:gpt-6.1-terra", "openai:gpt-6.1-sol", "openai:gpt-6-astra"]:
+for model in ["openai:gpt-6-luna", "openai:gpt-6.1-terra", "openai:gpt-6.2-sol", "openai:gpt-6.2-astra"]:
     print(f"\n{model}:")
     profile = get_model_profile(model, print_profile=False)
 
@@ -477,7 +477,7 @@ Das `multimodal_rag`-Modul stellt ein vollständiges RAG-System bereit – mit U
 multimodal_rag
 ├── Text-Pipeline: OpenAI Embeddings + ChromaDB
 ├── Bild-Pipeline: CLIP Embeddings + ChromaDB
-├── Vision-LLM: gpt-6.1-sol (Rolle WORKER_PREMIUM) für Bildbeschreibungen (via init_chat_model)
+├── Vision-LLM: gpt-6.2-sol (Rolle WORKER_PREMIUM) für Bildbeschreibungen (via init_chat_model)
 └── Hybride Suche: Text ↔ Bild ↔ Bild
 ```
 
@@ -503,8 +503,8 @@ config = RAGConfig(
     chunk_size=300,
     chunk_overlap=50,
     clip_model='clip-ViT-B-32',
-    llm_model='gpt-6.1-sol',      # Standard: WORKER_PREMIUM aus model_config
-    vision_model='gpt-6.1-sol',
+    llm_model='gpt-6.2-sol',      # Standard: WORKER_PREMIUM aus model_config
+    vision_model='gpt-6.2-sol',
     db_path='./my_rag_db'
 )
 rag = init_rag_system(config)
@@ -513,7 +513,7 @@ rag = init_rag_system(config)
 **Was wird initialisiert:**
 - OpenAI Text-Embeddings
 - CLIP-Modell für Bild-Embeddings
-- `gpt-6.1-sol` (Rolle `WORKER_PREMIUM`) für Text und Vision (via `init_chat_model()` - LangChain 1.0+)
+- `gpt-6.2-sol` (Rolle `WORKER_PREMIUM`) für Text und Vision (via `init_chat_model()` - LangChain 1.0+)
 - ChromaDB mit zwei Collections (texts, images)
 - MarkItDown für Dokumentenkonvertierung
 
@@ -552,7 +552,7 @@ process_directory(rag, './files', auto_describe_images=False)
 **Features:**
 - automatische Dokumentenkonvertierung mit MarkItDown
 - Text-Chunking mit RecursiveCharacterTextSplitter
-- automatische Bildbeschreibung mit `gpt-6.1-sol` (Rolle `WORKER_PREMIUM`)
+- automatische Bildbeschreibung mit `gpt-6.2-sol` (Rolle `WORKER_PREMIUM`)
 - CLIP-Embeddings für Bilder
 - Fortschrittsanzeige
 
@@ -801,11 +801,11 @@ from genai_lib.model_config import BASELINE, WORKER, JUDGE, FRONTIER
 | `ROUTER` | `gpt-6-luna` | Einfache Routing- und Auswahlentscheidungen |
 | `WORKER` | `gpt-6.1-terra` | RAG-Synthese, strukturierte Ausgaben, Tool-Agenten |
 | `CODING` | `gpt-6.1-terra` | Code-Generierung, Refactoring, technische Agenten |
-| `JUDGE` | `gpt-6.1-sol` | Evaluation, Bewertung, LLM-as-Judge |
-| `PLANNER` | `gpt-6.1-sol` | Aufgabenzerlegung, Supervisor-Logik, Agentic RAG |
-| `WORKER_PREMIUM` | `gpt-6.1-sol` | Komplexe RAG, finale Reports |
-| `FRONTIER` | `gpt-6-astra` | Schwierige Coding-, Judge- und Agenten-Aufgaben |
-| `IMAGE_GENERATION` | `gpt-image-2` | Bildgenerierung |
+| `JUDGE` | `gpt-6.2-sol` | Evaluation, Bewertung, LLM-as-Judge |
+| `PLANNER` | `gpt-6.2-sol` | Aufgabenzerlegung, Supervisor-Logik, Agentic RAG |
+| `WORKER_PREMIUM` | `gpt-6.2-sol` | Komplexe RAG, finale Reports |
+| `FRONTIER` | `gpt-6.2-astra` | Schwierige Coding-, Judge- und Agenten-Aufgaben |
+| `IMAGE_GENERATION` | `gpt-image-2.6-flare` | Bildgenerierung |
 | `TRANSCRIPTION` | `gpt-transcribe` | Audio-Transkription |
 | `TRANSCRIPTION_SEGMENTS` | `whisper-1` | Audio-Transkription mit `verbose_json` und Segment-Zeitstempeln |
 | `EMBEDDINGS` | `text-embedding-3-small` | Retrieval, Chunk-Suche, Vektorindizes |
@@ -854,5 +854,5 @@ Die Module stehen unter der MIT-Lizenz und können frei für eigene Projekte ver
 ---
 
 **Version:** 3.4<br>
-**Stand:** November 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** Generative KI. Verstehen. Anwenden. Gestalten.

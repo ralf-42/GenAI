@@ -31,7 +31,7 @@ import uuid
 try:
     from genai_lib.model_config import WORKER_PREMIUM
 except ImportError:  # pragma: no cover
-    WORKER_PREMIUM = "openai:gpt-6.1-sol"
+    WORKER_PREMIUM = "openai:gpt-6.2-sol"
 _DEFAULT_LLM = WORKER_PREMIUM.split(":", 1)[-1]
 import base64
 import shutil

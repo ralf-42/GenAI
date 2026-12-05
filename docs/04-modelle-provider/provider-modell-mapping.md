@@ -65,18 +65,18 @@ Der wichtigste Grundsatz lautet:
 | ---------------------------------- | ------------------------ | ---------------------------------------------------- | ----------------------------- | ------------------------------- | ------------------------------------------------------------------- |
 | **Baseline / Demo**                | `gpt-6-luna`              | `mistral-small-2603`                                 | `gemini-3.5-flash-lite`       | `claude-haiku-5-5`              | schnell, günstig, gut für Grundlagen                                |
 | **Router / leichter Reasoner**     | `gpt-6-luna`              | `mistral-small-2603`                                 | `gemini-3.5-flash-lite`       | `claude-haiku-5-5`              | für Routing und einfache Auswahlentscheidungen                      |
-| **Judge / starker Reasoner**       | `gpt-6.1-sol`             | `mistral-medium-3-5` (hohes `reasoning_effort`)      | `gemini-4-argon`              | `claude-opus-5-5`                 | für Supervisor, Security, Bewertung                                 |
-| **Worker / Synthese**              | `gpt-6.1-terra`           | `mistral-medium-3-5`                                 | `gemini-3.8-flash`             | `claude-sonnet-5-5`               | Standard-Worker: starke Ausgabe, kostensensitiv                     |
-| **Worker / Synthese (hochwertig)** | `gpt-6.1-sol`             | `mistral-large-4` (Preview)                          | `gemini-4-argon`              | `claude-opus-5-5`                 | hohe Qualität: komplexe RAG, finale Reports                         |
-| **Frontier / maximale Qualität**   | `gpt-6-astra`             | `mistral-large-4` (Preview)                          | `gemini-4-argon`              | `claude-fable-5-1`                | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
-| **Coding-Worker**                  | `gpt-6.1-terra`           | `mistral-medium-3-5` oder `codestral-2508`           | `gemini-3.8-flash`             | `claude-sonnet-5-5`               | Mistral mit spezialisierten Coding-Modellen im Vorteil              |
+| **Judge / starker Reasoner**       | `gpt-6.2-sol`             | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-opus-5-5`                 | für Supervisor, Security, Bewertung                                 |
+| **Worker / Synthese**              | `gpt-6.1-terra`           | `mistral-large-4-0`                                  | `gemini-3.8-flash`             | `claude-sonnet-5-5`               | Standard-Worker: starke Ausgabe, kostensensitiv                     |
+| **Worker / Synthese (hochwertig)** | `gpt-6.2-sol`             | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-opus-5-5`                 | hohe Qualität: komplexe RAG, finale Reports                         |
+| **Frontier / maximale Qualität**   | `gpt-6.2-astra`             | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-fable-5-2`                | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
+| **Coding-Worker**                  | `gpt-6.1-terra`           | `mistral-large-4-0`                                  | `gemini-3.8-flash`             | `claude-sonnet-5-5`               | Codestral wird am 31.12.2026 abgeschaltet; Large 4 übernimmt Coding |
 | **Embeddings**                     | `text-embedding-3-small` | `mistral-embed`                                   | `gemini-embedding-2`              | externer Provider nötig         | Anthropic bietet hier im Kurskontext keinen direkten Standardersatz |
 
 > [!NOTE] Funktionsorientiert, nicht benchmark-orientiert<br>
 > Das Mapping ist bewusst funktionsorientiert, nicht benchmark-orientiert.
 > Ziel ist eine tragfähige Architekturentscheidung, kein absoluter Leistungsvergleich.
 
-Die Modell-IDs und Lifecycle-Angaben sind Momentaufnahmen, geprüft am 27. Oktober 2026. Google hat `gemini-embedding-2-preview` am 10. August 2026 abgeschaltet; verwende `gemini-embedding-2`. Prüfe vor einer Integration die verlinkten offiziellen Modellübersichten und Deprecation-Seiten erneut.
+Modellnamen: Stand Dezember 2026, geprüft am 05.12.2026 auf den verlinkten offiziellen Modellübersichten. Abschaltungen und Ersatzmodelle stehen auf den Deprecation-Seiten der Anbieter. Google hat `gemini-embedding-2-preview` am 10. August 2026 abgeschaltet; verwende `gemini-embedding-2`. Prüfe vor einer Integration die verlinkten offiziellen Modellübersichten und Deprecation-Seiten erneut.
 
 ---
 
@@ -101,8 +101,8 @@ OpenAI ist im Projekt derzeit der **Kurs-Default**:
 Mistral ist besonders interessant, wenn ein **breiter Single-Provider-Pfad** angestrebt wird:
 
 - Generalmodelle
-- Reasoning-Funktion im Generalmodell `mistral-medium-3-5`
-- Coding-Modelle (`codestral-2508`)
+- Generalmodelle `mistral-small-2603` und `mistral-large-4-0`; `mistral-medium-3-5` ist abgekündigt (Abschaltung 30.04.2027)
+- Coding: `codestral-2508` wird am 31.12.2026 abgeschaltet, ein Nachfolger ist nicht genannt
 - Audio-Modelle
 - Embeddings
 
@@ -116,9 +116,9 @@ Mistral ist besonders interessant, wenn ein **breiter Single-Provider-Pfad** ang
 Google Gemini eignet sich gut für **multimodale und skalierbare Workloads**:
 
 - Flash-Modelle für günstige, schnelle Läufe (`gemini-3.5-flash-lite`)
-- Starkes Reasoning- und Synthesemodell (`gemini-4-argon`)
+- Starkes Reasoning- und Synthesemodell (`gemini-4-carbon`)
 - Eigene Embedding-Modelle (`gemini-embedding-2`)
-- Langer Kontext (1 Mio. Tokens bei `gemini-4-argon`) für Dokument-Handoffs
+- Langer Kontext für Dokument-Handoffs
 
 **Geeignet, wenn**
 - multimodale Inhalte (Bild, Video, Audio) im Agenten-System verarbeitet werden
@@ -126,7 +126,7 @@ Google Gemini eignet sich gut für **multimodale und skalierbare Workloads**:
 - Google Cloud / Vertex AI als Deployment-Plattform geplant ist
 
 **Einschränkung**
-- kein spezialisiertes Coding-Modell (Mistral `codestral-2508` hat hier einen Vorteil)
+- kein spezialisiertes Coding-Modell
 - Preview-Modelle können sich ändern. Die [Gemini Deprecations-Seite](https://ai.google.dev/gemini-api/docs/deprecations) führt Abschaltungen und Ersatzmodelle auf.
 
 ### Anthropic
@@ -136,9 +136,9 @@ Anthropic passt oft sehr gut auf die **Rollenlogik** des Kurses:
 - Haiku als schnelle Baseline (`claude-haiku-5-5`)
 - Sonnet als starker Standard-Worker (`claude-sonnet-5-5`)
 - Opus als Judge / Supervisor / hochwertiger Worker (`claude-opus-5-5`)
-- Fable als Frontier-Modell für anspruchsvolle Aufgaben (`claude-fable-5-1`)
+- Fable als Frontier-Modell für anspruchsvolle Aufgaben (`claude-fable-5-2`)
 
-Anthropic führt diese Modell-IDs auf der [Model Deprecations-Seite](https://platform.claude.com/docs/en/about-claude/model-deprecations) als aktuell; laut Modellübersicht liegen die Retirement-Termine frühestens ab dem 1. September 2027.
+Anthropic führt diese Modell-IDs auf der [Model Deprecations-Seite](https://platform.claude.com/docs/en/about-claude/model-deprecations) als aktuell; laut Modellübersicht liegen die Retirement-Termine frühestens ab dem 22. September 2027.
 
 **Geeignet, wenn**
 - die Modellrollen aus dem OpenAI-Setup möglichst klar nachgebildet werden sollen
@@ -220,5 +220,5 @@ Beide Dokumente zusammen ergeben:
 ---
 
 **Version:** 2.1<br>
-**Stand:** Oktober 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** Generative KI. Verstehen. Anwenden. Gestalten.
