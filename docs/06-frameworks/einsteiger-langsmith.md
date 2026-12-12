@@ -134,7 +134,7 @@ Der schnellste Weg zum Verständnis: ein einfacher LLM-Aufruf. Unterstützte Lan
 from langchain.chat_models import init_chat_model
 
 # Normaler LLM-Setup (wie gewohnt)
-llm = init_chat_model("openai:gpt-6-luna")
+llm = init_chat_model(BASELINE)
 
 # Einfacher Aufruf – wird bei aktivem Tracing erfasst.
 response = llm.invoke("Erkläre LangSmith in einem Satz.")
@@ -234,7 +234,7 @@ result = chain.invoke({"topic": "Vektordatenbanken"})
 graph TB
     CHAIN[Chain Run - Gesamt<br/>Latenz: 1.5s]
     PROMPT[Prompt Run<br/>Template-Formatierung<br/>0.1s]
-    LLM[LLM Run - WORKER / gpt-6.1-terra<br/>Input: 'Erkläre Vektordatenbanken...'<br/>Output: 'Vektordatenbanken speichern...'<br/>Tokens: 245 in=12, out=233<br/>Latenz: 1.2s]
+    LLM[LLM Run - WORKER<br/>Input: 'Erkläre Vektordatenbanken...'<br/>Output: 'Vektordatenbanken speichern...'<br/>Tokens: 245 in=12, out=233<br/>Latenz: 1.2s]
     PARSER[Parser Run<br/>String-Extraktion<br/>0.2s]
 
     CHAIN --> PROMPT
@@ -255,7 +255,7 @@ graph TB
 ```
 Chain Run (Gesamt)
 ├─ Prompt Run (Template-Formatierung)
-├─ LLM Run (WORKER / gpt-6.1-terra Call)
+├─ LLM Run (WORKER-Call)
 │  ├─ Input: "Erkläre Vektordatenbanken für Einsteiger."
 │  ├─ Output: "Vektordatenbanken speichern..."
 │  ├─ Tokens: 245 (Input: 12, Output: 233)
@@ -889,7 +889,7 @@ leistungsstarke Filter — besonders nützlich, wenn das Projekt viele Runs enth
 - **Playground direkt aus Trace:** Trace öffnen → *"Open in Playground"* — Prompt live editieren, Modell wechseln, sofort testen
 - **Compare-Ansicht:** Zwei Runs auswählen → *"Compare"* — zeigt Input/Output/Latenz/Tokens nebeneinander; ideal für Vorher/Nachher nach einem Fix
 - **Trace-Baum navigieren:** Linke Seitenleiste zeigt verschachtelte Child-Runs; Klick auf einen Child-Run öffnet Input/Output/Latenz direkt
-- **Export:** Run-Tabelle (gefiltert) → *"Export"* → CSV (nur Tabellen-Spalten); einzelne Traces → JSON (natives Format, nicht änderbar). Für vollständige Daten: `client.list_runs()` + `pandas.DataFrame.to_csv()`
+- **Export:** Run-Tabelle (gefiltert) → *"Export"* → CSV (nur Tabellen-Spalten); einzelne Traces → JSON (natives Format, nicht änderbar). Für vollständige Daten: `client.runs.query()` (asynchron, mit Projekt-ID, Zeitfenster und `selects`) + `pandas.DataFrame.to_csv()`
 
 > 💡 **Tipp:** LangSmith-UI im zweiten Browser-Tab öffnen — so sind Traces direkt während der Entwicklung sichtbar, ohne den Notebook-Tab zu wechseln.
 

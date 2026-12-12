@@ -2,8 +2,8 @@
 
 <table>
   <tr>
-    <td><a href="./04_modul/requirements.txt"><img src="https://img.shields.io/badge/LangGraph-%3E%3D1.2.16-brightgreen" alt="LangGraph &gt;=1.2.16"></a></td>
-    <td><a href="https://smith.langchain.com"><img src="https://img.shields.io/badge/LangSmith_SDK-0.14.11%2B-blue" alt="LangSmith SDK 0.14.11+"></a></td>
+    <td><a href="./04_modul/requirements.txt"><img src="https://img.shields.io/badge/LangGraph-%3E%3D1.2.20-brightgreen" alt="LangGraph &gt;=1.2.20"></a></td>
+    <td><a href="https://smith.langchain.com"><img src="https://img.shields.io/badge/LangSmith_SDK-0.16.10%2B-blue" alt="LangSmith SDK 0.16.10+"></a></td>
     <td><a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-blue" alt="Python 3.11+"></a></td>
   </tr>
 </table>
@@ -47,15 +47,15 @@ GenAI/
 ## 🛠️ Technologie-Stack
 
 ### Kernframeworks
-- **OpenAI API** (>=2.0.0) - GPT-Modelle, Embeddings und multimodale APIs
-- **LangChain** (>=1.4.6) - Orchestrierung, Chains, Agents und RAG
-- **LangGraph** (>=1.2.16) - zustandsbasierte Workflows und Multi-Agent-Systeme
-- **LangSmith SDK** (>=0.14.11) - Tracing, Evaluation und Production-Monitoring
+- **OpenAI API** (>=2.45.0) - GPT-Modelle, Embeddings und multimodale APIs
+- **LangChain** (>=1.4.9) - Orchestrierung, Chains, Agents und RAG
+- **LangGraph** (>=1.2.20) - zustandsbasierte Workflows und Multi-Agent-Systeme
+- **LangSmith SDK** (>=0.16.10) - Tracing, Evaluation und Production-Monitoring
 - **Hugging Face** - Transformers und Community-Modelle
 
 ### Spezialisierte Tools
-- **ChromaDB** (>=1.0.0) - Vektordatenbank für RAG-Systeme
-- **Sentence Transformers** (>=5.0.0) - CLIP für multimodale Embeddings
+- **ChromaDB** (>=1.5.9) - Vektordatenbank für RAG-Systeme
+- **Sentence Transformers** (>=6.2.0) - CLIP für multimodale Embeddings
 - **Gradio** (optional, Modul M11) - UI-Entwicklung für KI-Apps
 - **Ollama** - Lokale Open-Source-Modelle
 - **genai_lib** (eigene Module in `04_modul/genai_lib/`) - Projektspezifische Bibliothek für Kursanwendungen
@@ -81,20 +81,22 @@ Für einfache Agenten reicht `create_agent()`. Ein eigener `StateGraph` wird gen
 
 Die Modellwahl richtet sich nach der Rolle im Workflow. Die Tabelle dient als Orientierung; maßgeblich ist die Konfiguration in [`model_config.py`](./04_modul/genai_lib/model_config.py).
 
-| Rolle (Konstante in `model_config.py`) | Modell | Einsatz |
-|-------|----------------|---------|
-| Baseline / Demo (`BASELINE`) | `gpt-6-luna` | kein `temperature`; Konzept vor Ausgabequalität |
-| Router (`ROUTER`) | `gpt-6-luna` | einfache Routing-Entscheidungen |
-| Worker / Synthese (`WORKER`) | `gpt-6.1-terra` | RAG-Synthese, strukturierte Ausgaben; `reasoning.effort` low–medium |
-| Coding-Worker (`CODING`) | `gpt-6.1-terra` | begrenzte Code-Generierung und Refactorings |
-| Judge / starker Reasoner (`JUDGE`) | `gpt-6.1-sol` | Supervisor, Security, Evaluation; `reasoning.effort` high–xhigh |
-| Planner (`PLANNER`) | `gpt-6.1-sol` | Aufgabenzerlegung, Schritt-Planung, Agentic RAG |
-| Worker Premium (`WORKER_PREMIUM`) | `gpt-6.1-sol` | komplexe RAG, finale Reports |
-| Frontier (`FRONTIER`) | `gpt-6-astra` | maximale Qualität für besonders schwierige Aufgaben |
-| Embeddings (`EMBEDDINGS`) | `text-embedding-3-small` | RAG, ChromaDB, Vektorindizes |
-| Bildgenerierung (`IMAGE_GENERATION`) | `gpt-image-2` | direkte OpenAI Images API, ohne Provider-Präfix |
-| Transkription (`TRANSCRIPTION`) | `gpt-transcribe` | Datei-Audiotranskription |
-| Transkription mit Segmenten (`TRANSCRIPTION_SEGMENTS`) | `whisper-1` | Legacy: Zeitstempel/Segmente; Ablösung bis 26.02.2027 erforderlich |
+| Rolle (Konstante in `model_config.py`) | Einsatz |
+|-------|---------|
+| Baseline / Demo (`BASELINE`) | kein `temperature`; Konzept vor Ausgabequalität |
+| Router (`ROUTER`) | einfache Routing-Entscheidungen |
+| Worker / Synthese (`WORKER`) | RAG-Synthese, strukturierte Ausgaben; `reasoning.effort` low–medium |
+| Coding-Worker (`CODING`) | begrenzte Code-Generierung und Refactorings |
+| Judge / starker Reasoner (`JUDGE`) | Supervisor, Security, Evaluation; `reasoning.effort` high–xhigh |
+| Planner (`PLANNER`) | Aufgabenzerlegung, Schritt-Planung, Agentic RAG |
+| Worker Premium (`WORKER_PREMIUM`) | komplexe RAG, finale Reports |
+| Frontier (`FRONTIER`) | maximale Qualität für besonders schwierige Aufgaben |
+| Embeddings (`EMBEDDINGS`) | RAG, ChromaDB, Vektorindizes |
+| Bildgenerierung (`IMAGE_GENERATION`) | direkte OpenAI Images API, ohne Provider-Präfix |
+| Transkription (`TRANSCRIPTION`) | Datei-Audiotranskription |
+| `TRANSCRIPTION_SEGMENTS` | veraltet, gleich `TRANSCRIPTION`; bleibt nur für bestehende Importlisten |
+
+Welches Modell hinter einer Rolle steht, nennt die Zuordnungstabelle in [`docs/04-modelle-provider/modellauswahl.md`](./docs/04-modelle-provider/modellauswahl.md).
 
 GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Bei einer eigenen `ChatOpenAI`-Konfiguration kann `use_responses_api=True` explizit gesetzt werden. `whisper-1` wird am 26. Februar 2027 abgeschaltet; die Segment-Zeitstempel benötigen eine gesonderte Migration.
 

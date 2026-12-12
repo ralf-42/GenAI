@@ -279,7 +279,7 @@ def load_and_process_document(file_path):
     chunks = text_splitter.split_documents(pages)
 
     # Embeddings erstellen und Vektorstore initialisieren
-    embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+    embeddings = OpenAIEmbeddings(model=EMBEDDINGS)
     vectorstore = Chroma.from_documents(
         documents=chunks,
         embedding=embeddings,
@@ -300,7 +300,7 @@ def setup_qa_chain(vectorstore):
         LCEL Chain für RAG mit Chat-History
     """
     # ✅ LLM mit init_chat_model (LangChain 1.0+ Standard)
-    llm = init_chat_model("openai:gpt-6-luna")
+    llm = init_chat_model(BASELINE)
 
     # Retriever konfigurieren
     retriever = vectorstore.as_retriever(

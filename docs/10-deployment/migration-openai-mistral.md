@@ -121,7 +121,7 @@ from langchain_openai import OpenAIEmbeddings
 
 def get_embeddings(provider: str = "openai", domain: str = "text"):
     if provider == "openai":
-        return OpenAIEmbeddings(model="text-embedding-3-small")
+        return OpenAIEmbeddings(model=EMBEDDINGS)
 
     if provider == "mistral" and domain == "text":
         return MistralAIEmbeddings(model="mistral-embed")

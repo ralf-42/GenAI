@@ -164,6 +164,8 @@ Um die Qualität der Embeddings zu überprüfen, werden oft qualitative Tests wi
 
 Hier ist eine tabellarische Übersicht, die ausgehend vom **Embedding-Modell** zeigt, welche **Tokenizer** und **Chunking-Strategien** zulässig oder üblich sind:
 
+*Modellnamen: Stand Dezember 2026. Im Kurs gilt das Modell hinter der Rolle `EMBEDDINGS`.*
+
 | **Embeddingmodell**         | **Zulässiger Tokenizer**                                                               | **Empfohlene Chunking-Strategie**                                               |
 | --------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `text-embedding-ada-002`    | `tiktoken.encoding_for_model("text-embedding-ada-002")`                                | Chunking nach **max. 8191 Tokens** (z. B. 800–1000 Tokens pro Chunk mit Puffer) |

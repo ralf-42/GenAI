@@ -131,6 +131,8 @@ Trotzdem sollte man Embeddings nicht überschätzen. Vektoren lösen nicht autom
 
 ### Verfügbare Embedding-Modelle
 
+*Modellnamen: Stand Dezember 2026. Im Kurs gilt das Modell hinter der Rolle `EMBEDDINGS`.*
+
 | Modell | Dimensionen | Kosten | Qualität |
 |--------|-------------|---------|----------|
 | `text-embedding-3-small` (OpenAI) | 1536 | ~$0.02/1M Tokens | ⭐⭐⭐⭐ |
@@ -728,7 +730,7 @@ RAG verbindet die Stärken von Retrieval-Systemen mit generativen LLMs:
 | **Embedding Model** | Text → Vektor | OpenAIEmbeddings |
 | **Vector Store** | Speicherung & Suche | ChromaDB, FAISS |
 | **Retriever** | Relevante Chunks finden | Retriever-Schnittstelle |
-| **LLM** | Antwort generieren | `WORKER` (`gpt-6.1-terra`) |
+| **LLM** | Antwort generieren | `WORKER` |
 
 **Typischer Workflow:**
 

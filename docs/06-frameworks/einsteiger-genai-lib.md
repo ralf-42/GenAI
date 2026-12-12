@@ -277,10 +277,10 @@ Ruft Model-Profile von models.dev ab und zeigt die wichtigsten Capabilities eine
 from genai_lib.utilities import get_model_profile
 
 # Formatierte Ausgabe aller wichtigen Capabilities
-profile = get_model_profile("openai:gpt-6-luna")
+profile = get_model_profile(BASELINE)
 
-# Output:
-# 🔍 Model Profile: openai:gpt-6-luna
+# Beispielausgabe (Werte hängen vom Modell hinter BASELINE ab):
+# 🔍 Model Profile: <Modell hinter BASELINE>
 # ============================================================
 #
 # 📋 Core Capabilities:
@@ -307,10 +307,10 @@ profile = get_model_profile("openai:gpt-6-luna")
 # ============================================================
 
 # Ohne Ausgabe (nur Profile-Dict zurückgeben)
-profile = get_model_profile("openai:gpt-6.1-terra", print_profile=False)
+profile = get_model_profile(WORKER, print_profile=False)
 
 # Verschiedene Models vergleichen (mit Fehlerbehandlung)
-for model in ["openai:gpt-6-luna", "openai:gpt-6.1-terra", "openai:gpt-6.2-sol", "openai:gpt-6.2-astra"]:
+for model in [BASELINE, WORKER, WORKER_PREMIUM, FRONTIER]:
     print(f"\n{model}:")
     profile = get_model_profile(model, print_profile=False)
 
@@ -477,7 +477,7 @@ Das `multimodal_rag`-Modul stellt ein vollständiges RAG-System bereit – mit U
 multimodal_rag
 ├── Text-Pipeline: OpenAI Embeddings + ChromaDB
 ├── Bild-Pipeline: CLIP Embeddings + ChromaDB
-├── Vision-LLM: gpt-6.2-sol (Rolle WORKER_PREMIUM) für Bildbeschreibungen (via init_chat_model)
+├── Vision-LLM: Rolle WORKER_PREMIUM für Bildbeschreibungen (via init_chat_model)
 └── Hybride Suche: Text ↔ Bild ↔ Bild
 ```
 
@@ -503,8 +503,7 @@ config = RAGConfig(
     chunk_size=300,
     chunk_overlap=50,
     clip_model='clip-ViT-B-32',
-    llm_model='gpt-6.2-sol',      # Standard: WORKER_PREMIUM aus model_config
-    vision_model='gpt-6.2-sol',
+    # llm_model und vision_model: Standard ist das Modell hinter WORKER_PREMIUM (model_config)
     db_path='./my_rag_db'
 )
 rag = init_rag_system(config)
@@ -513,7 +512,7 @@ rag = init_rag_system(config)
 **Was wird initialisiert:**
 - OpenAI Text-Embeddings
 - CLIP-Modell für Bild-Embeddings
-- `gpt-6.2-sol` (Rolle `WORKER_PREMIUM`) für Text und Vision (via `init_chat_model()` - LangChain 1.0+)
+- das Modell hinter der Rolle `WORKER_PREMIUM` für Text und Vision (via `init_chat_model()` - LangChain 1.0+)
 - ChromaDB mit zwei Collections (texts, images)
 - MarkItDown für Dokumentenkonvertierung
 
@@ -552,7 +551,7 @@ process_directory(rag, './files', auto_describe_images=False)
 **Features:**
 - automatische Dokumentenkonvertierung mit MarkItDown
 - Text-Chunking mit RecursiveCharacterTextSplitter
-- automatische Bildbeschreibung mit `gpt-6.2-sol` (Rolle `WORKER_PREMIUM`)
+- automatische Bildbeschreibung mit dem Modell hinter der Rolle `WORKER_PREMIUM`
 - CLIP-Embeddings für Bilder
 - Fortschrittsanzeige
 
@@ -758,7 +757,7 @@ langgraph-prebuilt>=1.1.1
 langgraph-sdk>=0.4.14
 
 # LangSmith
-langsmith>=0.14.17
+langsmith>=0.16.10
 
 # OpenAI
 openai>=2.45.0
@@ -778,7 +777,7 @@ requests>=2.34.2
 nbformat>=5.11.1
 ```
 
-Maßgeblich ist immer `04_modul/requirements.txt` im Repository; die Liste hier ist eine Abschrift mit Stand November 2026.
+Maßgeblich ist immer `04_modul/requirements.txt` im Repository; die Liste hier ist eine Abschrift mit Stand Dezember 2026.
 
 ---
 
@@ -807,7 +806,7 @@ from genai_lib.model_config import BASELINE, WORKER, JUDGE, FRONTIER
 | `FRONTIER` | `gpt-6.2-astra` | Schwierige Coding-, Judge- und Agenten-Aufgaben |
 | `IMAGE_GENERATION` | `gpt-image-2.6-flare` | Bildgenerierung |
 | `TRANSCRIPTION` | `gpt-transcribe` | Audio-Transkription |
-| `TRANSCRIPTION_SEGMENTS` | `whisper-1` | Audio-Transkription mit `verbose_json` und Segment-Zeitstempeln |
+| `TRANSCRIPTION_SEGMENTS` | wie `TRANSCRIPTION` | veraltet; bleibt nur für bestehende Importlisten, Zeitstempel entfallen |
 | `EMBEDDINGS` | `text-embedding-3-small` | Retrieval, Chunk-Suche, Vektorindizes |
 
 ---

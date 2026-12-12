@@ -67,7 +67,7 @@ def lookup_order(order_id: str) -> str:
 
 
 agent = create_agent(
-    model="openai:gpt-6.1-terra",
+    model=WORKER,
     tools=[lookup_order],
     system_prompt=(
         "Du bist ein Support-Agent. Nutze Tools nur, wenn konkrete "
