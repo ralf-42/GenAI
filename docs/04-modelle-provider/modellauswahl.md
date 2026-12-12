@@ -44,7 +44,7 @@ Die folgende Tabelle zeigt die zentralen Modellrollen aus `model_config.py`. Die
 | `FRONTIER`                 | `openai:gpt-6.2-astra`     | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
 | `IMAGE_GENERATION`         | `gpt-image-2.6-flare`            | Bildgenerierung                                                  |
 | `TRANSCRIPTION`            | `gpt-transcribe`          | Datei-Audiotranskription                                         |
-| `TRANSCRIPTION_SEGMENTS`   | `whisper-1`                | Legacy: `verbose_json` mit Segment-Zeitstempeln; Migration nötig |
+| `TRANSCRIPTION_SEGMENTS`   | wie `TRANSCRIPTION`        | veraltet; bleibt nur für bestehende Importlisten, Zeitstempel entfallen |
 | `EMBEDDINGS`               | `text-embedding-3-small` | Vektorsuche und RAG                                              |
 
 GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Bei einer eigenen `ChatOpenAI`-Konfiguration lässt sich `use_responses_api=True` explizit setzen. Das Modell hinter `TRANSCRIPTION_SEGMENTS` wird am 26. Februar 2027 abgeschaltet; die Segment-Zeitstempel benötigen eine gesonderte Migration.
@@ -106,7 +106,6 @@ Multimodale Aufgaben sind eine eigene Entscheidung. Ein Textmodell darf nicht pa
 | schwierige Coding-, Judge- oder Agenten-Aufgaben mit hohem Qualitätsanspruch | `FRONTIER` |
 | Bildgenerierung | `IMAGE_GENERATION` |
 | Audio-Transkription | `TRANSCRIPTION` |
-| Audio-Transkription mit Segment-Zeitstempeln | `TRANSCRIPTION_SEGMENTS` |
 | semantische Suche und RAG-Index | `EMBEDDINGS` |
 
 ## Entscheidungsbaum
