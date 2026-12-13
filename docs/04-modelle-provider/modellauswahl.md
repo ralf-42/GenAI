@@ -41,7 +41,7 @@ Die folgende Tabelle zeigt die zentralen Modellrollen aus `model_config.py`. Die
 | `JUDGE`                    | `openai:gpt-6.2-sol`     | Evaluation, Compliance, Sicherheits- und Qualitätsentscheidungen |
 | `PLANNER`                  | `openai:gpt-6.2-sol`     | Aufgabenzerlegung, Agentenplanung, komplexe Workflows            |
 | `WORKER_PREMIUM`           | `openai:gpt-6.2-sol`     | hochwertige Synthese, komplexe RAG-Aufgaben, finale Reports      |
-| `FRONTIER`                 | `openai:gpt-6.2-astra`     | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
+| `FRONTIER`                 | `openai:gpt-6.3-astra`     | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
 | `IMAGE_GENERATION`         | `gpt-image-2.6-flare`            | Bildgenerierung                                                  |
 | `TRANSCRIPTION`            | `gpt-transcribe`          | Datei-Audiotranskription                                         |
 | `TRANSCRIPTION_SEGMENTS`   | wie `TRANSCRIPTION`        | veraltet; bleibt nur für bestehende Importlisten, Zeitstempel entfallen |

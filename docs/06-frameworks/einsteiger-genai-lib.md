@@ -803,7 +803,7 @@ from genai_lib.model_config import BASELINE, WORKER, JUDGE, FRONTIER
 | `JUDGE` | `gpt-6.2-sol` | Evaluation, Bewertung, LLM-as-Judge |
 | `PLANNER` | `gpt-6.2-sol` | Aufgabenzerlegung, Supervisor-Logik, Agentic RAG |
 | `WORKER_PREMIUM` | `gpt-6.2-sol` | Komplexe RAG, finale Reports |
-| `FRONTIER` | `gpt-6.2-astra` | Schwierige Coding-, Judge- und Agenten-Aufgaben |
+| `FRONTIER` | `gpt-6.3-astra` | Schwierige Coding-, Judge- und Agenten-Aufgaben |
 | `IMAGE_GENERATION` | `gpt-image-2.6-flare` | Bildgenerierung |
 | `TRANSCRIPTION` | `gpt-transcribe` | Audio-Transkription |
 | `TRANSCRIPTION_SEGMENTS` | wie `TRANSCRIPTION` | veraltet; bleibt nur für bestehende Importlisten, Zeitstempel entfallen |
