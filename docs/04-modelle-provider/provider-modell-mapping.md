@@ -76,7 +76,7 @@ Der wichtigste Grundsatz lautet:
 > Das Mapping ist bewusst funktionsorientiert, nicht benchmark-orientiert.
 > Ziel ist eine tragfähige Architekturentscheidung, kein absoluter Leistungsvergleich.
 
-Modellnamen: Stand Dezember 2026, geprüft am 05.12.2026 auf den verlinkten offiziellen Modellübersichten. Abschaltungen und Ersatzmodelle stehen auf den Deprecation-Seiten der Anbieter. Google hat `gemini-embedding-2-preview` am 10. August 2026 abgeschaltet; verwende `gemini-embedding-2`. Prüfe vor einer Integration die verlinkten offiziellen Modellübersichten und Deprecation-Seiten erneut.
+Modellnamen: Stand Dezember 2026, geprüft am 13.12.2026 auf den verlinkten offiziellen Modellübersichten. Abschaltungen und Ersatzmodelle stehen auf den Deprecation-Seiten der Anbieter. Google hat `gemini-embedding-2-preview` am 10. August 2026 abgeschaltet; verwende `gemini-embedding-2`. Prüfe vor einer Integration die verlinkten offiziellen Modellübersichten und Deprecation-Seiten erneut.
 
 ---
 
