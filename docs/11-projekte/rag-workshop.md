@@ -446,6 +446,8 @@ def legal_rag_chat():
 
 ### Aufgabe 5.5: Mini-Evaluation für Legal RAG
 
+Teste im [RAG Retrieval & Reranking Explorer]({{ '/visualisierungen/rag_retrieval_reranking/' | relative_url }}){:target="_blank" rel="noopener"} mit Experiment 3, wie der Reranker mit einer verneinten Frage umgeht. Prüfe anschließend bei einer Frage zu einer rechtlichen Ausnahme, ob dein Retriever die passende Textstelle liefert.
+
 Ein Legal-RAG-System ist nicht schon brauchbar, weil eine Antwort plausibel klingt. Nach der ersten RAG-Chain wird ein kleines Testset angelegt, das Retrieval, Quellenbezug und Antwortgrenzen prüft.
 
 ```python

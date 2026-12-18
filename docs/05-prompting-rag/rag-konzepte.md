@@ -399,6 +399,8 @@ Beispiel:
 
 Reranking verbessert die Trefferqualität, indem ein zweiter Bewertungsschritt die ersten Ergebnisse noch einmal gegen die Frage prüft.
 
+Lade im [RAG Retrieval & Reranking Explorer]({{ '/visualisierungen/rag_retrieval_reranking/' | relative_url }}){:target="_blank" rel="noopener"} Experiment 2. Erhöhe Top-N von 4 auf 6 und lasse Top-K bei 3. Welcher Beleg erreicht jetzt die ersten drei Plätze? Prüfe im Vorher-nachher-Vergleich, wo er bei der Vektorsuche stand.
+
 ### Warum Reranking?
 
 Vektorsuchen sind schnell, aber nicht perfekt. Reranking arbeitet mit einem präziseren (und oft langsameren) Modell, das die Top-Ergebnisse neu sortiert.

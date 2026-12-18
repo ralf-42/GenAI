@@ -152,6 +152,7 @@ Retrieval Augmented Generation - Wissensabruf und Anreicherung
 | **Tokenizer**            | OpenAI Tokenizer - Token-Visualisierung                | [OpenAI Tokenizer](https://platform.openai.com/tokenizer)                                   |
 | **Tokenizer Playground** | Token-Visualisierung mit Kontextfenster                | [GPT Tokenizer Playground – Visualize Tokens for OpenAI Models](https://gpt-tokenizer.dev/) |
 | **RAG Chunking Explorer** | Chunking-Strategien für RAG im Vergleich | [RAG Chunking Explorer]({{ '/visualisierungen/rag_chunking_explorer/' | relative_url }}){:target="_blank" rel="noopener"} |
+| **Retrieval & Reranking** | Vektorsuche, BM25 und hybride Suche vergleichen und den Einfluss von Reranking und MMR auf Precision@K und Recall@K testen | [RAG Retrieval & Reranking Explorer]({{ '/visualisierungen/rag_retrieval_reranking/' | relative_url }}){:target="_blank" rel="noopener"} |
 
 ---
 
