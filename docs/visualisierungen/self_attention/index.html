@@ -1,276 +1,204 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transformer Self-Attention Simulator</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #141823;
-            color: #e2e8f0;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .container {
-            width: 100%;
-            max-width: 900px;
-            background: #1e2538;
-            border-radius: 12px;
-            padding: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            border: 1px solid #2d3748;
-        }
-        h1 { margin-top: 0; color: #fff; font-size: 24px; text-align: center; }
-        p.subtitle { color: #94a3b8; text-align: center; margin-top: -10px; margin-bottom: 25px; }
-        
-        .controls {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 25px;
-            background: #181d2c;
-            padding: 15px;
-            border-radius: 8px;
-        }
-        .control-group { display: flex; flex-direction: column; width: 100%; max-width: 400px; }
-        label { font-size: 13px; color: #a0aec0; margin-bottom: 8px; font-weight: 600; text-align: center; }
-        select {
-            background: #2d3748;
-            color: #fff;
-            border: 1px solid #4a5568;
-            padding: 10px 12px;
-            border-radius: 6px;
-            outline: none;
-            font-size: 14px;
-            cursor: pointer;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformer Self-Attention Simulator</title>
+  <style>
+    :root {
+      --bg-page: #080c14;
+      --bg-header: rgba(12, 18, 32, 0.94);
+      --bg-card: #0f172a;
+      --bg-subtle: #0a101d;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+    }
 
-        .visualization-space {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        svg {
-            background: #181d2c;
-            border-radius: 8px;
-            border: 1px solid #2d3748;
-        }
-        .info-box {
-            background: #232a3d;
-            border-left: 4px solid #4287f5;
-            padding: 20px;
-            border-radius: 0 8px 8px 0;
-            font-size: 14px;
-            line-height: 1.6;
-            min-height: 140px;
-        }
-        .matrix-cell:hover { stroke: #fff; stroke-width: 2px; cursor: pointer; }
-        .highlight-blue { color: #63b3ed; font-weight: bold; }
-        .highlight-orange { color: #f6ad55; font-weight: bold; }
-    </style>
+    html[data-theme="light"] {
+      --bg-page: #f4f7fb;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.1);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg-page); color: var(--text-main); min-height: 100vh; line-height: 1.5; }
+
+    header {
+      background: var(--bg-header); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+    }
+    @media (max-width: 760px) { header { position: static; } }
+    .header-inner { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand p { font-size: 0.77rem; color: var(--text-muted); }
+
+    .btn {
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main);
+      padding: 6px 12px; border-radius: 9px; font-size: 0.77rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .btn:hover { border-color: var(--indigo); }
+    .btn.active { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+
+    main { max-width: 1140px; margin: 0 auto; padding: 18px 20px 44px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+
+    .token-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tok-btn {
+      padding: 8px 13px; border-radius: 10px; border: 2px solid var(--border);
+      background: var(--bg-subtle); color: var(--text-main); font-family: var(--font-mono);
+      font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.16s;
+    }
+    .tok-btn:hover { border-color: var(--indigo); }
+    .tok-btn.selected { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+
+    .bar-list { display: flex; flex-direction: column; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: 115px 1fr 56px; gap: 10px; align-items: center; font-size: 0.82rem; }
+    .bar-track { height: 14px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--indigo), var(--emerald)); transition: width 0.25s ease; }
+
+    .formula {
+      font-family: var(--font-mono); font-size: 0.78rem; background: var(--bg-subtle);
+      border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; color: var(--indigo);
+    }
+  </style>
 </head>
 <body>
-
-<div class="container">
-    <h1>Transformer Self-Attention Simulator</h1>
-    <p class="subtitle">Echtzeit-Berechnung der mathematischen Wort-Beziehungen (Attention)</p>
-
-    <div class="controls">
-        <div class="control-group">
-            <label for="sentence-select">Beispielsatz auswählen:</label>
-            <select id="sentence-select">
-                <option value="0">AI can read text fast</option>
-                <option value="1">Attention is all you need for deep learning</option>
-            </select>
-        </div>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🧠 Transformer Self-Attention Simulator</h1>
+        <p>Klicke ein Wort (Query-Token) an und sieh, worauf das Modell im Satzkontext seine Aufmerksamkeit richtet</p>
+      </div>
+      <button class="btn" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+        <span id="theme-icon">☀️</span> <span id="theme-text">Hell</span>
+      </button>
     </div>
+  </header>
 
-    <div class="visualization-space">
-        <svg id="simulator-canvas" width="850" height="460"></svg>
-        
-        <div class="info-box" id="explanation">
-            💡 <strong>Erste Schritte:</strong> Beim Darüberfahren mit der Maus zeigt jedes Quadrat in der Matrix, wie intensiv zwei Wörter logisch und grammatikalisch vom KI-Modell miteinander verknüpft werden.
-        </div>
-    </div>
-</div>
+  <main>
+    <section class="card" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <span style="font-size:0.78rem; color:var(--text-muted); margin-right:4px;">Beispielsatz:</span>
+      <button id="s-0" class="btn active" type="button" onclick="selectSentence(0)">… weil <em>es</em> zu müde war</button>
+      <button id="s-1" class="btn" type="button" onclick="selectSentence(1)">… weil <em>sie</em> zu breit war</button>
+    </section>
 
-<script>
-    // Beispiel-Datensätze für den Simulator
-    const sentences = [
-        ["AI", "can", "read", "text", "fast"],
-        ["Attention", "is", "all", "you", "need", "for", "deep", "learning"]
+    <section class="card">
+      <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700; margin-bottom:8px;">
+        Query-Token auswählen (z. B. das Pronomen „es“ bzw. „sie“)
+      </div>
+      <div id="token-row" class="token-row"></div>
+      <p id="explain" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;"></p>
+      <div id="bar-list" class="bar-list"></div>
+    </section>
+
+    <section class="card">
+      <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700; margin-bottom:6px;">
+        Scaled Dot-Product Attention
+      </div>
+      <div class="formula">Attention(Q, K, V) = softmax( (Q · Kᵀ) / √d_k ) · V</div>
+      <p style="font-size:0.79rem; color:var(--text-muted); margin-top:8px;">
+        Jedes Token erzeugt einen <strong>Query-</strong>, <strong>Key-</strong> und <strong>Value-Vektor</strong>. Über das Skalarprodukt aus Query und allen Keys entstehen die Attention-Gewichte (Summe = 100 %), mit denen die Kontext-Informationen der übrigen Wörter gewichtet zusammengemischt werden.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const SENTENCES = [
+      {
+        tokens: ['Das', 'Tier', 'überquerte', 'die', 'Straße', 'nicht', 'weil', 'es', 'zu', 'müde', 'war'],
+        defaultIdx: 7,
+        note: 'Das Pronomen „es“ richtet seine stärkste Aufmerksamkeit auf „Tier“ und „müde“ – so löst der Transformer den Bezug eindeutig auf.',
+        weights: {
+          7: [0.04, 0.44, 0.06, 0.02, 0.05, 0.03, 0.04, 0.06, 0.03, 0.20, 0.03],
+          9: [0.02, 0.34, 0.05, 0.02, 0.04, 0.04, 0.04, 0.25, 0.06, 0.11, 0.03],
+          1: [0.14, 0.28, 0.18, 0.03, 0.07, 0.03, 0.03, 0.12, 0.02, 0.08, 0.02]
+        }
+      },
+      {
+        tokens: ['Das', 'Tier', 'überquerte', 'die', 'Straße', 'nicht', 'weil', 'sie', 'zu', 'breit', 'war'],
+        defaultIdx: 7,
+        note: 'Ein einziges geändertes Wort („breit“ statt „müde“): Jetzt verknüpft Self-Attention „sie“ primär mit „Straße“ und „breit“!',
+        weights: {
+          7: [0.02, 0.05, 0.05, 0.06, 0.46, 0.03, 0.04, 0.05, 0.03, 0.18, 0.03],
+          9: [0.02, 0.04, 0.04, 0.05, 0.38, 0.03, 0.04, 0.22, 0.05, 0.10, 0.03],
+          4: [0.03, 0.06, 0.16, 0.14, 0.24, 0.03, 0.03, 0.15, 0.02, 0.12, 0.02]
+        }
+      }
     ];
 
-    let currentSentenceIdx = 0;
-    const dkDivider = 4; // Der Skalierungsfaktor läuft unbemerkt und fest im Hintergrund weiter
+    let sIdx = 0;
+    let tokIdx = 7;
 
-    // Event-Listener für Satz-Auswahl
-    const select = document.getElementById('sentence-select');
-    const explanation = document.getElementById('explanation');
-
-    select.addEventListener('change', (e) => { currentSentenceIdx = parseInt(e.target.value); updateVisualization(); });
-
-    // Kern-Mathematik: Berechnet die Beziehungen unbemerkt im Hintergrund
-    function calculateAttention(words, divider) {
-        const n = words.length;
-        
-        let seed = 42;
-        function random() {
-            let x = Math.sin(seed++) * 10000;
-            return x - Math.floor(x);
-        }
-
-        let Q = words.map(() => Array.from({length: 4}, () => random() * 2));
-        let K = words.map(() => Array.from({length: 4}, () => random() * 2));
-
-        let scores = math.multiply(Q, math.transpose(K));
-
-        // Verleiht der Diagonale die realistische Grund-Aufmerksamkeit
-        for (let i = 0; i < n; i++) {
-            scores[i][i] += 1.8;
-        }
-
-        let scaledScores = math.divide(scores, divider);
-
-        let attentionMatrix = [];
-        for (let i = 0; i < n; i++) {
-            let row = scaledScores[i];
-            let exponents = row.map(val => Math.exp(val));
-            let sumExponents = exponents.reduce((a, b) => a + b, 0);
-            
-            let finalRow = exponents.map(exp => exp / sumExponents);
-            
-            // Verhindert optische Rundungsfehler, sodass für den Nutzer immer exakt 100% rauskommen
-            let roundedSum = finalRow.reduce((acc, val) => acc + Math.round(val * 100) / 100, 0);
-            let diff = 1.00 - roundedSum;
-            if (Math.abs(diff) > 0.001) {
-                let maxIdx = finalRow.indexOf(Math.max(...finalRow));
-                finalRow[maxIdx] += diff;
-            }
-
-            attentionMatrix.push(finalRow);
-        }
-
-        return attentionMatrix;
+    function getWeights(sent, idx) {
+      if (sent.weights[idx]) return sent.weights[idx];
+      const n = sent.tokens.length;
+      const raw = sent.tokens.map((_, i) => 1 / (1 + Math.abs(i - idx) * 0.9));
+      const sum = raw.reduce((a, b) => a + b, 0);
+      return raw.map(v => v / sum);
     }
 
-    // D3.js Render-Pipeline
-    function updateVisualization() {
-        const words = sentences[currentSentenceIdx];
-        const matrix = calculateAttention(words, dkDivider);
-        const n = words.length;
+    function render() {
+      [0, 1].forEach(i => document.getElementById('s-' + i).classList.toggle('active', i === sIdx));
+      const sent = SENTENCES[sIdx];
+      const w = getWeights(sent, tokIdx);
 
-        const svg = d3.select("#simulator-canvas");
-        svg.selectAll("*").remove(); 
+      document.getElementById('token-row').innerHTML = sent.tokens.map((t, i) => {
+        const alpha = i === tokIdx ? '' : `background: rgba(16, 185, 129, ${(w[i] * 0.75).toFixed(2)});`;
+        return `<button class="tok-btn ${i === tokIdx ? 'selected' : ''}" style="${alpha}" type="button" onclick="tokIdx=${i}; render();">${t}</button>`;
+      }).join('');
 
-        const margin = {top: 110, right: 140, bottom: 40, left: 140};
-        const width = 850 - margin.left - margin.right;
-        const height = 460 - margin.top - margin.bottom;
+      document.getElementById('explain').textContent = tokIdx === sent.defaultIdx
+        ? sent.note
+        : `Aktives Query-Token: „${sent.tokens[tokIdx]}“ – die Balken zeigen die normierte Attention-Verteilung über alle Wörter im Satz (Summe = 100 %).`;
 
-        const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
-        const cellSize = Math.min(width / n, height / n);
-
-        // Y-Achse (Queries - Zeilen)
-        g.selectAll(".y-label")
-            .data(words)
-            .enter().append("text")
-            .attr("x", -15)
-            .attr("y", (d, i) => i * cellSize + cellSize / 2)
-            .attr("text-anchor", "end")
-            .attr("dominant-baseline", "middle")
-            .attr("fill", "#a0aec0")
-            .style("font-size", "14px")
-            .text(d => d);
-
-        // X-Achse (Keys - Spalten)
-        g.selectAll(".x-label")
-            .data(words)
-            .enter().append("text")
-            .attr("transform", (d, i) => `translate(${i * cellSize + cellSize / 2}, -15) rotate(-45)`)
-            .attr("text-anchor", "end")
-            .attr("fill", "#a0aec0")
-            .style("font-size", "14px")
-            .text(d => d);
-
-        // Achsenbeschriftungen vereinfacht und eingedeutscht für Einsteiger
-        g.append("text")
-            .attr("x", -15)
-            .attr("y", -15)
-            .attr("text-anchor", "end")
-            .attr("fill", "#63b3ed")
-            .style("font-size", "11px")
-            .style("font-weight", "bold")
-            .text("Wort im Fokus (Query) ⬇");
-
-        g.append("text")
-            .attr("x", (n * cellSize) / 2)
-            .attr("y", -55)
-            .attr("text-anchor", "middle")
-            .attr("fill", "#4287f5")
-            .style("font-size", "11px")
-            .style("font-weight", "bold")
-            .text("Bezug zu Wort (Key) ➔");
-
-        // Matrix-Zellen zeichnen
-        for (let r = 0; r < n; r++) {
-            for (let c = 0; c < n; c++) {
-                const weight = matrix[r][c];
-                
-                const cell = g.append("rect")
-                    .attr("class", "matrix-cell")
-                    .attr("x", c * cellSize)
-                    .attr("y", r * cellSize)
-                    .attr("width", cellSize - 2)
-                    .attr("height", cellSize - 2)
-                    .attr("rx", 5)
-                    .attr("fill", d3.interpolateBlues(weight * 1.5 + 0.1))
-                    .style("transition", "all 0.15s");
-
-                // Hover-Effekt mit verständlichem, analogen Feedback
-                cell.on("mouseover", function() {
-                    d3.select(this).attr("stroke", "#63b3ed").attr("stroke-width", "2.5px");
-                    
-                    let pct = Math.round(weight * 100);
-                    let restPct = 100 - pct;
-                    let textContent = "";
-
-                    if (r === c) {
-                        textContent = `<strong>Was bedeutet das für dieses Wort?</strong><br><br>
-                        <strong>Bezug zu sich selbst (Self-Attention):</strong> Ausgewählt ist ein Quadrat auf der Hauptdiagonale. Diese <span class="highlight-blue">${pct}%</span> zeigen, wie stark das Wort unbeeinflusst im Raum steht. Das Modell sagt damit: <em>"Um das Wort '${words[r]}' zu verstehen, ist seine eigene Grundbedeutung zu ${pct}% wichtig."</em><br><br>
-                        <strong>Der Kontext-Fokus (${restPct}%):</strong> Die verbleibenden <span class="highlight-orange">${restPct}%</span> der Aufmerksamkeit fließen in die restlichen Wörter des Satzes, damit '${words[r]}' seine Bedeutung an die Umgebung anpassen kann.`;
-                    } else {
-                        textContent = `<strong>Was bedeutet das für diese Verknüpfung?</strong><br><br>
-                        <strong>Beziehung im Satz (Kontext-Verknüpfung):</strong> Das KI-Modell verbindet zwei unterschiedliche Wörter. Diese <span class="highlight-blue">${pct}%</span> zeigen die Stärke ihrer Beziehung. Das Modell sagt: <em>"Um die genaue Rolle von '${words[r]}' im Satz zu verstehen, muss ich zu ${pct}% den Kontext des Wortes '${words[c]}' hinzuziehen."</em><br><br>
-                        <strong>Der restliche Fokus (${restPct}%):</strong> Die verbleibenden <span class="highlight-orange">${restPct}%</span> der Aufmerksamkeit nutzt das Wort '${words[r]}', um sich auf sich selbst oder andere Satzglieder zu konzentrieren.`;
-                    }
-                    
-                    explanation.innerHTML = textContent;
-                }).on("mouseout", function() {
-                    d3.select(this).attr("stroke", "none");
-                });
-
-                if (cellSize > 30) {
-                    g.append("text")
-                        .attr("x", c * cellSize + cellSize / 2)
-                        .attr("y", r * cellSize + cellSize / 2)
-                        .attr("text-anchor", "middle")
-                        .attr("dominant-baseline", "middle")
-                        .attr("fill", weight > 0.4 ? "#fff" : "#718096")
-                        .style("font-size", "11px")
-                        .style("pointer-events", "none")
-                        .text(weight.toFixed(2));
-                }
-            }
-        }
+      const pairs = sent.tokens.map((t, i) => ({ t, v: w[i], i })).sort((a, b) => b.v - a.v);
+      document.getElementById('bar-list').innerHTML = pairs.map(p => `
+        <div class="bar-row">
+          <strong style="font-family:var(--font-mono);">${p.t}${p.i === tokIdx ? ' (Q)' : ''}</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round(p.v * 100)}%;"></div></div>
+          <span style="font-family:var(--font-mono); text-align:right;">${Math.round(p.v * 100)} %</span>
+        </div>
+      `).join('');
     }
 
-    updateVisualization();
-</script>
+    function selectSentence(i) {
+      sIdx = i;
+      tokIdx = SENTENCES[i].defaultIdx;
+      render();
+    }
 
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('theme-text').textContent = theme === 'light' ? 'Dunkel' : 'Hell';
+      try { localStorage.setItem('self_attention_theme', theme); } catch (_) {}
+    }
+
+    function toggleTheme() { applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); }
+
+    (function init() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('self_attention_theme') || 'light'; } catch (_) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      render();
+    })();
+  </script>
 </body>
 </html>

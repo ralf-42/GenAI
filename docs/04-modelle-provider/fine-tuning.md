@@ -30,7 +30,7 @@ Fine-Tuning ist selten der erste sinnvolle Schritt. Bessere Prompts, stabileres 
 
 In der Praxis relevant, wenn: Das Modell soll kein neues Faktenwissen aufnehmen, sondern ein Verhalten zuverlässig wiederholen. Typische Beispiele sind feste Antwortformate, domänenspezifischer Stil, Klassifikationsentscheidungen oder wiederkehrende Extraktionsaufgaben. Für wechselndes Faktenwissen ist Retrieval robuster, weil Trainingsdaten nach dem Fine-Tuning nicht automatisch aktuell bleiben.
 
-Interaktive Demo: [LLM-Training (Pre-Training, SFT, RL & Evaluation)]({{ '/visualisierungen/llm_training/' | relative_url }}){:target="_blank" rel="noopener"}, [Entscheidungshilfe Modellsteuerung]({{ '/visualisierungen/modellsteuerung/' | relative_url }}){:target="_blank" rel="noopener"} und [Verfahren zur Modelloptimierung]({{ '/visualisierungen/modellsteuerung_optimierung/' | relative_url }}){:target="_blank" rel="noopener"} – zeigen den Weg vom Pre-Training über SFT und RL bis zur Evaluation und ordnen Prompting, RAG, Fine-Tuning sowie Quantisierung im Vergleich ein.
+Interaktive Demo: [LLM-Training (Pre-Training, SFT, RL & Evaluation)]({{ '/visualisierungen/llm_training/' | relative_url }}){:target="_blank" rel="noopener"} und [Entscheidungshilfe Modellsteuerung]({{ '/visualisierungen/modellsteuerung/' | relative_url }}){:target="_blank" rel="noopener"} – zeigen den Weg vom Pre-Training über SFT und RL bis zur Evaluation und ordnen Prompting, RAG, Fine-Tuning sowie Quantisierung im Vergleich ein.
 
 # Einsatzkriterien
 

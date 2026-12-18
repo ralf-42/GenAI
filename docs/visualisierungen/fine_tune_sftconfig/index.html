@@ -1,17 +1,233 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.js"></script>
-    
-    
-    
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta charset="utf-8" />
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervised Fine-Tuning (SFTConfig) – Parameter-Explorer</title>
+  <style>
+    :root {
+      --bg-page: #080c14;
+      --bg-header: rgba(12, 18, 32, 0.94);
+      --bg-card: #0f172a;
+      --bg-subtle: #0a101d;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+    }
 
-  </head>
-  <body>
-    <main>
-    </main>
-    <script src="sketch.js"></script>
-  </body>
+    html[data-theme="light"] {
+      --bg-page: #f4f7fb;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.1);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #be123c;
+      --rose-soft: rgba(190, 18, 60, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg-page); color: var(--text-main); min-height: 100vh; line-height: 1.5; }
+
+    header {
+      background: var(--bg-header); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+    }
+    @media (max-width: 760px) { header { position: static; } }
+    .header-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand p { font-size: 0.77rem; color: var(--text-muted); }
+
+    .btn {
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main);
+      padding: 6px 12px; border-radius: 9px; font-size: 0.77rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .btn:hover { border-color: var(--indigo); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 18px 20px 44px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; }
+    @media (max-width: 880px) { main { grid-template-columns: 1fr; } }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 13px; }
+    .param-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .param-row { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+    .param-row code { font-family: var(--font-mono); color: var(--indigo); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--indigo); }
+    .param-hint { font-size: 0.71rem; color: var(--text-muted); margin-top: 3px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .kpi-label { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; margin-top: 2px; color: var(--indigo); }
+
+    .alert { padding: 10px 12px; border-radius: 9px; font-size: 0.8rem; border: 1px solid; }
+    .alert-ok { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .alert-warn { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .alert-bad { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+
+    .code-box {
+      font-family: var(--font-mono); font-size: 0.76rem; background: var(--bg-subtle);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px; white-space: pre; overflow-x: auto; line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>⚙️ Supervised Fine-Tuning (SFTConfig) Explorer</h1>
+        <p>Wie Learning Rate, Batch Size, Gradient Accumulation, Epochen &amp; Sequenzlänge Training, VRAM und Stabilität steuern</p>
+      </div>
+      <button class="btn" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+        <span id="theme-icon">☀️</span> <span id="theme-text">Hell</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="param-box">
+        <div class="param-row"><span>Learning Rate</span><code id="v-lr">2e-4</code></div>
+        <input id="s-lr" type="range" min="1" max="5" step="1" value="3" oninput="render()">
+        <div class="param-hint">Zu hoch → instabil/Vergessen · Zu niedrig → kaum Lernfortschritt.</div>
+      </div>
+
+      <div class="param-box">
+        <div class="param-row"><span>per_device_train_batch_size</span><code id="v-bs">4</code></div>
+        <input id="s-bs" type="range" min="1" max="16" step="1" value="4" oninput="render()">
+        <div class="param-hint">Erhöht VRAM direkt; kleinere Werte mit Gradient Accumulation kombinieren.</div>
+      </div>
+
+      <div class="param-box">
+        <div class="param-row"><span>gradient_accumulation_steps</span><code id="v-ga">4</code></div>
+        <input id="s-ga" type="range" min="1" max="16" step="1" value="4" oninput="render()">
+        <div class="param-hint">Simuliert größere Batches ohne zusätzlichen VRAM-Bedarf.</div>
+      </div>
+
+      <div class="param-box">
+        <div class="param-row"><span>num_train_epochs</span><code id="v-ep">3</code></div>
+        <input id="s-ep" type="range" min="1" max="10" step="1" value="3" oninput="render()">
+        <div class="param-hint">Bei kleinen SFT-Datensätzen (500–2.000 Beispiele) oft 2–4 Epochen optimal.</div>
+      </div>
+
+      <div class="param-box">
+        <div class="param-row"><span>max_seq_length (Tokens)</span><code id="v-seq">2048</code></div>
+        <input id="s-seq" type="range" min="512" max="4096" step="512" value="2048" oninput="render()">
+        <div class="param-hint">Steigert Aktivierungs-Speicher deutlich; an reale Prompt-Längen anpassen.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Effektive Batch-Size</div><div id="k-eff" class="kpi-val">16</div></div>
+        <div class="kpi"><div class="kpi-label">Schritte (bei 1.000 Beisp.)</div><div id="k-steps" class="kpi-val">188</div></div>
+        <div class="kpi"><div class="kpi-label">Geschätzter VRAM (7B QLoRA)</div><div id="k-vram" class="kpi-val">~10.8 GB</div></div>
+        <div class="kpi"><div class="kpi-label">Stabilitäts-Check</div><div id="k-status" class="kpi-val">Ausgewogen</div></div>
+      </div>
+
+      <div id="alert-box" class="alert alert-ok"></div>
+
+      <div>
+        <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700; margin-bottom:6px;">Generierte TRL SFTConfig (Python)</div>
+        <div id="code-box" class="code-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const LR_MAP = { 1: '2e-5', 2: '5e-5', 3: '2e-4', 4: '5e-4', 5: '1e-3' };
+
+    function render() {
+      const lrIdx = parseInt(document.getElementById('s-lr').value, 10);
+      const lr = LR_MAP[lrIdx];
+      const bs = parseInt(document.getElementById('s-bs').value, 10);
+      const ga = parseInt(document.getElementById('s-ga').value, 10);
+      const ep = parseInt(document.getElementById('s-ep').value, 10);
+      const seq = parseInt(document.getElementById('s-seq').value, 10);
+
+      document.getElementById('v-lr').textContent = lr;
+      document.getElementById('v-bs').textContent = bs;
+      document.getElementById('v-ga').textContent = ga;
+      document.getElementById('v-ep').textContent = ep;
+      document.getElementById('v-seq').textContent = seq;
+
+      const eff = bs * ga;
+      const steps = Math.ceil((1000 / eff) * ep);
+      const vram = 5.4 + bs * (seq / 1024) * 0.72;
+
+      document.getElementById('k-eff').textContent = eff;
+      document.getElementById('k-steps').textContent = steps;
+      document.getElementById('k-vram').textContent = `~${vram.toFixed(1)} GB`;
+
+      const warnings = [];
+      if (lrIdx >= 5) warnings.push('Sehr hohe Learning Rate (1e-3) – hohes Risiko für instabiles Training / Catastrophic Forgetting.');
+      if (ep >= 6) warnings.push(`${ep} Epochen erhöhen bei kleinen SFT-Datensätzen das Overfitting-Risiko.`);
+      if (vram > 22) warnings.push('Geschätzter VRAM übersteigt eine 24-GB-GPU – Batch-Size oder max_seq_length reduzieren.');
+      if (eff < 4) warnings.push('Sehr kleine effektive Batch-Size – Gradienten können stark rauschen (gradient_accumulation_steps erhöhen).');
+
+      const alertBox = document.getElementById('alert-box');
+      if (warnings.length === 0) {
+        alertBox.className = 'alert alert-ok';
+        alertBox.textContent = '✓ Solide Konfiguration für QLoRA-SFT auf einem typischen 7B-Instruct-Modell (Richtwert).';
+        document.getElementById('k-status').textContent = 'Ausgewogen';
+      } else if (lrIdx >= 5 || vram > 22) {
+        alertBox.className = 'alert alert-bad';
+        alertBox.textContent = '⚠️ ' + warnings.join(' ');
+        document.getElementById('k-status').textContent = 'Kritisch';
+      } else {
+        alertBox.className = 'alert alert-warn';
+        alertBox.textContent = 'ℹ️ ' + warnings.join(' ');
+        document.getElementById('k-status').textContent = 'Prüfen';
+      }
+
+      document.getElementById('code-box').textContent =
+`from trl import SFTConfig
+
+config = SFTConfig(
+    output_dir="./sft_model",
+    learning_rate=${lr},
+    per_device_train_batch_size=${bs},
+    gradient_accumulation_steps=${ga},   # effektive Batch-Size = ${eff}
+    num_train_epochs=${ep},
+    max_seq_length=${seq},
+    bf16=True,
+    logging_steps=10,
+)`;
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('theme-text').textContent = theme === 'light' ? 'Dunkel' : 'Hell';
+      try { localStorage.setItem('sftconfig_theme', theme); } catch (_) {}
+    }
+
+    function toggleTheme() { applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); }
+
+    (function init() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('sftconfig_theme') || 'light'; } catch (_) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      render();
+    })();
+  </script>
+</body>
 </html>

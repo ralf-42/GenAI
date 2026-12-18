@@ -1,17 +1,231 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.js"></script>
-    
-    
-    
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta charset="utf-8" />
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio-Quantisierung – Bit-Tiefe &amp; Quantisierungsfehler</title>
+  <style>
+    :root {
+      --bg-page: #080c14;
+      --bg-header: rgba(12, 18, 32, 0.94);
+      --bg-card: #0f172a;
+      --bg-subtle: #0a101d;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+    }
 
-  </head>
-  <body>
-    <main>
-    </main>
-    <script src="sketch.js"></script>
-  </body>
+    html[data-theme="light"] {
+      --bg-page: #f4f7fb;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.1);
+      --emerald: #047857;
+      --rose: #be123c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg-page); color: var(--text-main); min-height: 100vh; line-height: 1.5; }
+
+    header {
+      background: var(--bg-header); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+    }
+    @media (max-width: 760px) { header { position: static; } }
+    .header-inner { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand p { font-size: 0.77rem; color: var(--text-muted); }
+
+    .btn {
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main);
+      padding: 6px 11px; border-radius: 9px; font-size: 0.77rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .btn:hover { border-color: var(--indigo); }
+    .btn.active { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+
+    main { max-width: 1140px; margin: 0 auto; padding: 18px 20px 44px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .kpi { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .kpi-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .kpi-val { font-family: var(--font-mono); font-size: 1rem; font-weight: 800; margin-top: 2px; color: var(--indigo); }
+
+    canvas { width: 100%; height: 320px; display: block; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-subtle); }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.76rem; color: var(--text-muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🎚️ Audio-Quantisierung – Bit-Tiefe &amp; Treppensignal</h1>
+        <p>Wie die Bit-Tiefe (1–8 Bit) ein kontinuierliches Signal in diskrete Stufen rundet und Quantisierungsrauschen erzeugt</p>
+      </div>
+      <button class="btn" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+        <span id="theme-icon">☀️</span> <span id="theme-text">Hell</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card controls">
+      <div class="btn-row">
+        <span style="font-size:0.78rem; color:var(--text-muted); margin-right:4px;">Bit-Tiefe:</span>
+        <div id="bit-btns" class="btn-row"></div>
+      </div>
+      <div class="btn-row">
+        <span style="font-size:0.78rem; color:var(--text-muted); margin-right:4px;">Signal:</span>
+        <div id="wave-btns" class="btn-row"></div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Bit-Tiefe</div><div id="k-bits" class="kpi-val">3 Bit</div></div>
+      <div class="kpi"><div class="kpi-label">Diskrete Stufen (2^b)</div><div id="k-levels" class="kpi-val">8</div></div>
+      <div class="kpi"><div class="kpi-label">Max. Rundungsfehler</div><div id="k-err" class="kpi-val">±0.143</div></div>
+      <div class="kpi"><div class="kpi-label">Theor. SNR (≈ 6,02·b dB)</div><div id="k-snr" class="kpi-val">~19,8 dB</div></div>
+    </section>
+
+    <section class="card">
+      <canvas id="cv"></canvas>
+      <div class="legend">
+        <span><strong style="color:#6366f1;">━━</strong> Originalsignal (kontinuierlich)</span>
+        <span><strong style="color:#10b981;">━━</strong> Quantisiertes Treppensignal</span>
+        <span><strong style="color:#f43f5e;">━━</strong> Quantisierungsfehler (Differenz)</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let bits = 3;
+    let wave = 'sine';
+
+    function origAt(x) {
+      const p = x * 2 * Math.PI * 1.5;
+      if (wave === 'sine') return Math.sin(p);
+      if (wave === 'tri') return (2 / Math.PI) * Math.asin(Math.sin(p));
+      return 2 * ((x * 1.5) % 1) - 1;
+    }
+
+    function quantize(v, b) {
+      const levels = Math.pow(2, b) - 1;
+      const norm = (v + 1) / 2;
+      const q = Math.round(norm * levels) / levels;
+      return q * 2 - 1;
+    }
+
+    function draw() {
+      const cv = document.getElementById('cv');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = cv.getBoundingClientRect();
+      const w = Math.round(rect.width), h = 320;
+      cv.width = w * dpr; cv.height = h * dpr;
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const isLight = document.documentElement.dataset.theme === 'light';
+      ctx.fillStyle = isLight ? '#f8fafc' : '#0a101d';
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = 28, usableH = h - pad * 2;
+      const toY = (v) => pad + (1 - (v + 1) / 2) * usableH;
+
+      // Quantization grid lines
+      const levels = Math.pow(2, bits);
+      ctx.strokeStyle = isLight ? 'rgba(100,116,139,0.16)' : 'rgba(148,163,184,0.12)';
+      ctx.lineWidth = 1;
+      if (levels <= 32) {
+        for (let i = 0; i < levels; i++) {
+          const y = toY((i / (levels - 1)) * 2 - 1);
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+      }
+
+      // Original signal
+      ctx.strokeStyle = '#6366f1'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let px = 0; px < w; px++) {
+        const y = toY(origAt(px / w));
+        if (px === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+      }
+      ctx.stroke();
+
+      // Quantized step signal
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let px = 0; px < w; px++) {
+        const y = toY(quantize(origAt(px / w), bits));
+        if (px === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+      }
+      ctx.stroke();
+
+      // Error signal
+      ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let px = 0; px < w; px++) {
+        const o = origAt(px / w);
+        const q = quantize(o, bits);
+        const y = toY(o - q);
+        if (px === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+      }
+      ctx.stroke();
+    }
+
+    function render() {
+      document.getElementById('bit-btns').innerHTML = [1,2,3,4,5,6,8].map(b =>
+        `<button class="btn ${b === bits ? 'active' : ''}" type="button" onclick="bits=${b}; render();">${b} Bit</button>`
+      ).join('');
+
+      document.getElementById('wave-btns').innerHTML = [
+        ['sine','Sinus'], ['tri','Dreieck'], ['saw','Sägezahn']
+      ].map(([id, lbl]) =>
+        `<button class="btn ${id === wave ? 'active' : ''}" type="button" onclick="wave='${id}'; render();">${lbl}</button>`
+      ).join('');
+
+      const levels = Math.pow(2, bits);
+      const maxErr = 1 / (levels - 1);
+      const snr = (6.02 * bits + 1.76).toFixed(1);
+      document.getElementById('k-bits').textContent = `${bits} Bit`;
+      document.getElementById('k-levels').textContent = `${levels}`;
+      document.getElementById('k-err').textContent = `±${maxErr.toFixed(3)}`;
+      document.getElementById('k-snr').textContent = `~${snr} dB`;
+      draw();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('theme-text').textContent = theme === 'light' ? 'Dunkel' : 'Hell';
+      try { localStorage.setItem('quant_audio_theme', theme); } catch (_) {}
+      draw();
+    }
+
+    function toggleTheme() { applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); }
+    window.addEventListener('resize', draw);
+
+    (function init() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('quant_audio_theme') || 'light'; } catch (_) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      render();
+    })();
+  </script>
+</body>
 </html>
