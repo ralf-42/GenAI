@@ -26,6 +26,39 @@
             --connection-active: #00d4aa;
         }
 
+        html[data-theme="light"] {
+            --bg-primary: #f4f7fb;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-forward: #059669;
+            --accent-backward: #db2777;
+            --accent-neutral: #2563eb;
+            --connection: #cbd5e1;
+        }
+
+        .theme-toggle-btn {
+            position: fixed;
+            top: 14px;
+            right: 16px;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--bg-tertiary);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent-neutral); }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
@@ -342,6 +375,7 @@
     </style>
 </head>
 <body>
+<button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">☀️</span><span id="theme-label">Hell</span></button>
 <div class="container">
     <header>
         <h1>Training eines Neuronalen Netzes</h1>
@@ -716,20 +750,21 @@ function drawWeightLabel(x, y, weight, active, type, delta) {
     const tw = ctx.measureText(text).width;
     const bw = tw+8, bh = 16;
 
+    const _isLight = document.documentElement.dataset.theme === 'light';
     ctx.fillStyle = active
         ? (type==='update' ? 'rgba(243,156,18,0.95)' : type==='backward' ? 'rgba(255,107,157,0.95)' : 'rgba(0,212,170,0.95)')
-        : 'rgba(26,37,64,0.95)';
+        : (_isLight ? 'rgba(241,245,249,0.96)' : 'rgba(26,37,64,0.95)');
     ctx.beginPath();
     ctx.roundRect(x-bw/2, y-bh/2, bw, bh, 4);
     ctx.fill();
 
     ctx.strokeStyle = active
         ? (type==='update' ? '#f39c12' : type==='backward' ? '#ff6b9d' : '#00d4aa')
-        : '#3d4a6a';
+        : (_isLight ? '#cbd5e1' : '#3d4a6a');
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    ctx.fillStyle = active ? '#0a0e17' : '#a8b8d8';
+    ctx.fillStyle = active ? '#0a0e17' : (_isLight ? '#0f172a' : '#a8b8d8');
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(text, x, y);
 
@@ -907,11 +942,12 @@ function drawLossChart() {
     const w=lossCanvas.width, h=lossCanvas.height;
     const pad={top:10,right:10,bottom:25,left:45};
     lossCtx.clearRect(0,0,w,h);
-    lossCtx.fillStyle='#0d1219';
+    const _isLightLoss = document.documentElement.dataset.theme === 'light';
+    lossCtx.fillStyle = _isLightLoss ? '#f8fafc' : '#0d1219';
     lossCtx.fillRect(pad.left,pad.top,w-pad.left-pad.right,h-pad.top-pad.bottom);
 
     if (!lossHistory.length) {
-        lossCtx.fillStyle='#5a6a8a'; lossCtx.font='12px Outfit'; lossCtx.textAlign='center';
+        lossCtx.fillStyle = _isLightLoss ? '#64748b' : '#5a6a8a'; lossCtx.font='12px Outfit'; lossCtx.textAlign='center';
         lossCtx.fillText('Training starten, um den Verlauf zu sehen', w/2, h/2);
         return;
     }
@@ -919,7 +955,7 @@ function drawLossChart() {
     const cw=w-pad.left-pad.right, ch=h-pad.top-pad.bottom;
     const maxLoss=Math.max(...lossHistory,0.1);
 
-    lossCtx.strokeStyle='#1a2540'; lossCtx.lineWidth=1;
+    lossCtx.strokeStyle = _isLightLoss ? '#e2e8f0' : '#1a2540'; lossCtx.lineWidth=1;
     for (let i=0;i<=4;i++) {
         const y=pad.top+(ch/4)*i;
         lossCtx.beginPath(); lossCtx.moveTo(pad.left,y); lossCtx.lineTo(w-pad.right,y); lossCtx.stroke();
@@ -1366,6 +1402,24 @@ lrSlider.addEventListener('input', function(e) {
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 })(); // Ende IIFE
+</script>
+<script>
+(function(){
+  const KEY = 'nn_training_neu_theme';
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    const i = document.getElementById('theme-icon');
+    const l = document.getElementById('theme-label');
+    if(i && l){ i.textContent = t === 'light' ? '🌙' : '☀️'; l.textContent = t === 'light' ? 'Dunkel' : 'Hell'; }
+    try { localStorage.setItem(KEY, t); } catch(_) {}
+    try { if (typeof drawLossChart === 'function') drawLossChart(); } catch(_) {}
+    try { if (typeof draw === 'function') draw(); } catch(_) {}
+  }
+  window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); };
+  let saved = 'dark';
+  try { saved = localStorage.getItem(KEY) || 'dark'; } catch(_) {}
+  apply(saved === 'light' ? 'light' : 'dark');
+})();
 </script>
 </body>
 </html>
