@@ -45,6 +45,53 @@
   --radius-lg: 12px;
 }
 
+html[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #0f172a;
+  --surface2: #1e293b;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --hint: #64748b;
+  --purple: #a5b4fc;
+  --purple-light: rgba(99,102,241,0.18);
+  --purple-mid: #818cf8;
+  --teal: #5eead4;
+  --teal-light: rgba(20,184,166,0.16);
+  --teal-mid: #2dd4bf;
+  --coral: #fda4af;
+  --coral-light: rgba(244,63,94,0.16);
+  --amber: #fcd34d;
+  --amber-light: rgba(245,158,11,0.16);
+  --amber-mid: #f59e0b;
+  --code-bg: #0f172a;
+  --code-border: #1e293b;
+  --code-text: #e2e8f0;
+  --syn-kw: #f472b6;
+  --syn-fn: #c084fc;
+  --syn-st: #7dd3fc;
+  --syn-cm: #64748b;
+  --syn-nu: #fbbf24;
+  --syn-cl2: #60a5fa;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.theme-toggle-btn:hover { border-color: var(--purple-mid); }
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -428,6 +475,7 @@ pre.code {
     <div class="logo">Lang<span>Graph</span></div>
     <span style="font-size:12px; color:var(--muted); font-weight: 500;">| Grundlogik für Python-Entwickler: State · Nodes · Edges · Loop</span>
     <span class="step-counter" id="step-counter">Schritt 1 von 5</span>
+    <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">🌙</span><span id="theme-label">Dunkel</span></button>
   </header>
 
   <div class="main">
@@ -575,7 +623,7 @@ node_return = {
       {
         badge: 'agent_node (Sprachmodell aufrufen)',
         cls: 'badge-purple',
-        text: '<code>agent_node(state)</code> schickt <code>state["messages"]</code> an das LLM. Über <code>.bind_tools(tools)</code> weiß das LLM, dass es bei Bedarf das Werkzeug <code>check_project_document</code> anfordern darf.'
+        text: '<code>agent_node(state)</code> schickt <code>state["messages"]</code> an das LLM. Über <code>.bind_tools(tools)</code> weiß das LLM, dass es bei Bedarf das Werkzeug <code>find_project_source</code> anfordern darf.'
       },
       {
         badge: 'tool_node (Werkzeug ausführen)',
@@ -592,12 +640,12 @@ node_return = {
       { t: '' },
       { t: '<span class="cm"># ① Normale Python-Funktion mit @tool als Werkzeug markieren</span>', c: 'hl-teal' },
       { t: '@<span class="fn">tool</span>', c: 'hl-teal' },
-      { t: '<span class="kw">def</span> <span class="fn">check_project_document</span>(topic: str) -> str:', c: 'hl-teal' },
+      { t: '<span class="kw">def</span> <span class="fn">find_project_source</span>(topic: str) -> str:', c: 'hl-teal' },
       { t: '    <span class="st">"""Prüft, ob zu einem Thema ein Projektdokument vorliegt, und nennt die Fundstelle."""</span>', c: 'hl-teal' },
       { t: '    <span class="kw">return</span> <span class="fn">f</span><span class="st">"Fundstelle zu {topic}: risikoliste_v1.pdf, protokoll_steuerkreis.pdf"</span>', c: 'hl-teal' },
       { t: '' },
       { t: '<span class="cm"># ② Sprachmodell initialisieren und Werkzeug bekannt machen</span>', c: 'hl-purple' },
-      { t: 'tools = [check_project_document]', c: 'hl-purple' },
+      { t: 'tools = [find_project_source]', c: 'hl-purple' },
       { t: 'llm_with_tools = <span class="fn">init_chat_model</span>(BASELINE).<span class="fn">bind_tools</span>(tools)', c: 'hl-purple' },
       { t: '' },
       { t: '<span class="cm"># ③ Node 1: Nimmt state entgegen und gibt geänderte Felder als dict zurück</span>', c: 'hl-purple' },
@@ -730,11 +778,11 @@ checkpoint_store[<span class="sv">"pmo_session_1"</span>] = {
       { t: '    step: int' },
       { t: '' },
       { t: '@<span class="fn">tool</span>', id: 'c-tool' },
-      { t: '<span class="kw">def</span> <span class="fn">check_project_document</span>(topic: str) -> str:', id: 'c-tool2' },
+      { t: '<span class="kw">def</span> <span class="fn">find_project_source</span>(topic: str) -> str:', id: 'c-tool2' },
       { t: '    <span class="st">"""Prüft, ob zu einem Thema ein Projektdokument vorliegt, und nennt die Fundstelle."""</span>' },
       { t: '    <span class="kw">return</span> <span class="fn">f</span><span class="st">"Fundstelle zu {topic}: risikoliste_v1.pdf, protokoll_steuerkreis.pdf"</span>', id: 'c-tool3' },
       { t: '' },
-      { t: 'tools = [check_project_document]' },
+      { t: 'tools = [find_project_source]' },
       { t: 'llm_with_tools = <span class="fn">init_chat_model</span>(BASELINE).<span class="fn">bind_tools</span>(tools)' },
       { t: '' },
       { t: '<span class="kw">def</span> <span class="fn">agent_node</span>(state: <span class="cl2">BriefingState</span>) -> dict:', id: 'c-chat1' },
@@ -1007,12 +1055,12 @@ state = {
   {
     node: 'agent',
     lines: ['c-chat1', 'c-chat2', 'c-chat3', 'c-route1', 'c-route2'],
-    status: '▶ Phase 2/5 (agent → router): agent_node erhöht step auf 1 und fordert check_project_document an → router wählt "tools".',
+    status: '▶ Phase 2/5 (agent → router): agent_node erhöht step auf 1 und fordert find_project_source an → router wählt "tools".',
     stateHtml: `<span class="sc"># Phase 2/5 – State nach agent_node (Runde 1):</span>
 state = {
   <span class="sk">"messages"</span>: [
     <span class="sv">HumanMessage("Welchen Status hat Risiko R2?")</span>,
-    <span class="sv">AIMessage(tool_calls=[check_project_document("Risiko R2")])</span>
+    <span class="sv">AIMessage(tool_calls=[find_project_source("Risiko R2")])</span>
   ],
   <span class="sk">"step"</span>: <span class="sn">1</span>  <span class="sc"># ← überschrieben (0 → 1)</span>
 }`
@@ -1135,6 +1183,22 @@ function navigate(dir) {
 }
 
 renderStep(0);
+</script>
+<script>
+(function(){
+  const KEY = 'langgraph_explainer_theme';
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    const i = document.getElementById('theme-icon');
+    const l = document.getElementById('theme-label');
+    if(i && l){ i.textContent = t === 'dark' ? '☀️' : '🌙'; l.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+    try { localStorage.setItem(KEY, t); } catch(_) {}
+  }
+  window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+  let saved = 'light';
+  try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+  apply(saved === 'dark' ? 'dark' : 'light');
+})();
 </script>
 </body>
 </html>
