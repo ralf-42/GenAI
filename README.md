@@ -2,8 +2,8 @@
 
 <table>
   <tr>
-    <td><a href="./04_modul/requirements.txt"><img src="https://img.shields.io/badge/LangGraph-%3E%3D1.2.20-brightgreen" alt="LangGraph &gt;=1.2.20"></a></td>
-    <td><a href="https://smith.langchain.com"><img src="https://img.shields.io/badge/LangSmith_SDK-0.16.10%2B-blue" alt="LangSmith SDK 0.16.10+"></a></td>
+    <td><a href="./04_modul/requirements.txt"><img src="https://img.shields.io/badge/LangGraph-%3E%3D1.3.5-brightgreen" alt="LangGraph &gt;=1.3.5"></a></td>
+    <td><a href="https://smith.langchain.com"><img src="https://img.shields.io/badge/LangSmith_SDK-0.18.2%2B-blue" alt="LangSmith SDK 0.18.2+"></a></td>
     <td><a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-blue" alt="Python 3.11+"></a></td>
   </tr>
 </table>
@@ -47,15 +47,15 @@ GenAI/
 ## 🛠️ Technologie-Stack
 
 ### Kernframeworks
-- **OpenAI API** (>=2.45.0) - GPT-Modelle, Embeddings und multimodale APIs
-- **LangChain** (>=1.4.9) - Orchestrierung, Chains, Agents und RAG
-- **LangGraph** (>=1.2.20) - zustandsbasierte Workflows und Multi-Agent-Systeme
-- **LangSmith SDK** (>=0.16.10) - Tracing, Evaluation und Production-Monitoring
+- **OpenAI API** (>=3.74.1) - GPT-Modelle, Embeddings und multimodale APIs
+- **LangChain** (>=1.7.1) - Orchestrierung, Chains, Agents und RAG
+- **LangGraph** (>=1.3.5) - zustandsbasierte Workflows und Multi-Agent-Systeme
+- **LangSmith SDK** (>=0.18.2) - Tracing, Evaluation und Production-Monitoring
 - **Hugging Face** - Transformers und Community-Modelle
 
 ### Spezialisierte Tools
 - **ChromaDB** (>=1.5.9) - Vektordatenbank für RAG-Systeme
-- **Sentence Transformers** (>=6.2.0) - CLIP für multimodale Embeddings
+- **Sentence Transformers** (>=6.3.0) - CLIP für multimodale Embeddings
 - **Gradio** (optional, Modul M11) - UI-Entwicklung für KI-Apps
 - **Ollama** - Lokale Open-Source-Modelle
 - **genai_lib** (eigene Module in `04_modul/genai_lib/`) - Projektspezifische Bibliothek für Kursanwendungen

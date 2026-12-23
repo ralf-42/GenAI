@@ -430,7 +430,7 @@ Streaming-Varianten:
 
 Empfehlung: **updates**.
 
-**Tipp für später:** Ab LangGraph v1.2 gibt es zusätzlich `stream_events(version="v3")` mit getrennten Kanälen (`run.values`, `run.messages`, `run.lifecycle`, `run.subgraphs`). Die v3-API ist experimentell und kann sich ändern; für den Einstieg reicht `stream(..., stream_mode=...)` aus. [LangGraph-Referenz: `stream_events`](https://reference.langchain.com/python/langgraph/pregel/main/Pregel/stream_events)
+**Hinweis:** Das in LangGraph v1.2 eingeführte `stream_events(version="v3")` ist seit v1.3 abgekündigt und entfällt in v1.4.0. Mehrere Ereignisarten gleichzeitig liefert `stream(..., stream_mode=["updates", "messages"], version="v2")`: Jedes Element nennt dann in `part["type"]` den Stream-Modus. [Migrationsleitfaden Event-Streaming](https://docs.langchain.com/oss/python/migrate/event-streaming)
 
 ---
 
@@ -696,5 +696,5 @@ LangGraph lohnt sich, wenn ein LLM-Workflow echten Zustand, Routing oder Unterbr
 ---
 
 **Version:** 2.2<br>
-**Stand:** November 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** Generative KI. Verstehen. Anwenden. Gestalten.

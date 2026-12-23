@@ -33,13 +33,9 @@
         }
 
         .header h1 {
-            color: #333;
-            font-size: 2.5em;
+            color: #0f172a;
+            font-size: 2.1em;
             margin-bottom: 10px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
         .header p {
@@ -294,10 +290,26 @@
                 align-items: center;
             }
         }
+
+        .theme-controls { display:flex; justify-content:flex-end; margin-bottom:8px; }
+        .theme-toggle-btn { --bg:#f2f5fa; --line:#d6e0ea; --ink:#172944; --accent:#2456bf; }
+        .theme-toggle-btn{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:7px 11px;border-radius:8px;font:600 .82rem/1.45 system-ui,sans-serif;cursor:pointer;flex-shrink:0}
+        .theme-toggle-btn:hover{border-color:var(--accent)}
+        [data-theme="dark"] { color-scheme:dark; }
+        [data-theme="dark"] .theme-toggle-btn { --bg:#101926; --line:#374a62; --ink:#edf5ff; --accent:#98bbff; }
+        [data-theme="dark"] body { background:#101926; color:#edf5ff; }
+        [data-theme="dark"] .container { background:#192639; }
+        [data-theme="dark"] :is(.header h1,.context-visualizer h3,.context-stat .value) { color:#edf5ff; }
+        [data-theme="dark"] :is(.header p,.control-group label,.context-stat .label) { color:#b6c6d9; }
+        [data-theme="dark"] :is(.control-group,.chat-container,.context-visualizer) { background:#21324a; border-color:#374a62; }
+        [data-theme="dark"] :is(.chat-messages,.context-stat,.memory-visualization,input) { background:#101926; color:#edf5ff; border-color:#476382; }
+        [data-theme="dark"] :is(.message.bot,.memory-slot,.context-bar) { background:#293f5d; color:#edf5ff; }
+        [data-theme="dark"] input:focus { border-color:#98bbff; }
     </style>
 </head>
 <body>
     <div class="container">
+        <div class="theme-controls"><button type="button" class="theme-toggle-btn" id="theme" aria-label="Farbschema umschalten"><span id="theme-icon" aria-hidden="true">🌙</span><span id="theme-label">Dunkel</span></button></div>
         <div class="header">
             <h1>🤖 Chatbot Kontext-Verlust Demo</h1>
             <p>Die Demo zeigt, wie ein Chatbot bei begrenzter Kontextkapazität ältere Informationen "vergisst"</p>
@@ -573,6 +585,16 @@
         function resetChat() {
             chatDemo.resetChat();
         }
+    </script>
+    <script>
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
+  document.getElementById('theme-label').textContent = theme === 'dark' ? 'Hell' : 'Dunkel';
+  try { localStorage.setItem('kontextfenster_theme', theme); } catch {}
+}
+document.getElementById('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+try { setTheme(localStorage.getItem('kontextfenster_theme') || 'light'); } catch { setTheme('light'); }
     </script>
 </body>
 </html>

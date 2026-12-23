@@ -248,10 +248,8 @@ from langchain.agents.middleware import PIIMiddleware
 
 # PII automatisch erkennen und entfernen
 middleware = [
-    PIIMiddleware(
-        patterns=["email", "phone", "ssn"],
-        redact=True
-    )
+    PIIMiddleware("email", strategy="redact"),  # ein PII-Typ je Instanz
+    PIIMiddleware("phone", detector=r"(?<![\d+])(?:\+49 ?|0)[1-9][\d /-]{6,}\d", strategy="mask"),  # eigener Typ braucht detector=
 ]
 ```
 
@@ -319,5 +317,5 @@ def test_agent_with_tools():
 ---
 
 **Version:** 2.2<br>
-**Stand:** November 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** Generative KI. Verstehen. Anwenden. Gestalten.

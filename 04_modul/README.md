@@ -36,9 +36,9 @@ Die Bibliothek besteht aus modularen Hilfsdateien im `genai_lib/` Verzeichnis:
 
 Vollständige Liste in `requirements.txt`. Wichtigste Pakete:
 
-- `langchain` (>=1.4.9), `langchain-openai`, `langchain-chroma`, `pypdf`
-- `langgraph` (>=1.2.20)
-- `langsmith` (>=0.16.10)
+- `langchain` (>=1.7.1), `langchain-openai`, `langchain-chroma`, `pypdf`
+- `langgraph` (>=1.3.5)
+- `langsmith` (>=0.18.2)
 - `chromadb`
 
 ## 4. Funktionen (utilities.py)
