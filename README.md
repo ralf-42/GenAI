@@ -12,6 +12,12 @@ Ein deutschsprachiger, praxisorientierter Einsteigerkurs zu Generative-KI-Techno
 
 Die primäre Entwicklungsumgebung ist **Google Colab**; dort steht **Gemini** als integrierte Unterstützung für Verständnisfragen, Code-Erklärungen, Debugging und Variantenbildung zur Verfügung. Gemini ist als Lern- und Arbeitsassistenz vorgesehen, ersetzt aber nicht die gemeinsame Einordnung, Diskussion und Reflexion im Kurs.
 
+## 🚀 Kursordner einrichten
+
+**[→ Kursordner in Google Drive einrichten (Colab)](https://colab.research.google.com/github/ralf-42/GenAI/blob/main/01_notebook/M90_Kursordner_einrichten.ipynb)**
+
+Das Notebook legt Notebooks, Daten, Folien und Prompts im eigenen Google Drive ab, ohne Herunterladen und Entpacken. Die [Anleitung](https://ralf-42.github.io/GenAI/02-orientierung/kursordner-einrichten.html) zeigt jeden Schritt.
+
 ## 🌐 Kurs-Website
 
 **[→ GenAI Kurs-Website (GitHub Pages)](https://ralf-42.github.io/GenAI/)**
@@ -147,7 +153,8 @@ Die Notebooks sind nach Themen geordnet. Einzelne Aufgaben können je nach Kursv
 ### Hilfs-Notebooks
 | Datei | Zweck |
 | ----- | ----- |
-| `M90_API_Keys_einrichten_und_testen.ipynb` | Secrets in Colab anlegen und OpenAI- und Hugging-Face-Zugang testen |
+| `M90_Kursordner_einrichten.ipynb` | Alle Kursdateien im eigenen Google Drive ablegen |
+| `M91_API_Keys_einrichten_und_testen.ipynb` | Secrets in Colab anlegen und OpenAI- und Hugging-Face-Zugang testen |
 | `A00_snippets_genai.ipynb` | Wiederverwendbare Snippets und Referenzbausteine |
 | `quick_template.ipynb` | Vorlage für Aufgaben und neue Notebook-Bausteine |
 

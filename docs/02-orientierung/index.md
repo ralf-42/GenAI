@@ -19,3 +19,4 @@ In diesem Bereich geht es darum, GenAI-Vorhaben sauber einzuordnen: Passt das Th
 | Wie reif ist die Organisation für KI-Einsatz? | [KI-Reifegradmodell](./ki-reifegradmodell.html) |
 | Welcher Praxis-Use-Case verbindet den Kurs? | [Legal-RAG Leitaufgabe](./legal-rag-leitaufgabe.html) |
 | Wann passt Python, wann eine No-Code-Plattform? | [Python oder No-Code](./python-statt-no-code.html) |
+| Wie kommen die Kursdateien ins eigene Google Drive? | [Kursordner einrichten](./kursordner-einrichten.html) |
