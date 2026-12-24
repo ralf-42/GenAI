@@ -28,7 +28,37 @@
             text-align: center;
             margin-bottom: 40px;
             color: white;
+            position: relative;
         }
+        .theme-toggle-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            color: #ffffff;
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .theme-toggle-btn:hover { background: rgba(255, 255, 255, 0.30); }
+        html[data-theme="dark"] body { background: #0f172a; color: #e2e8f0; }
+        html[data-theme="dark"] .architecture-card:not(.active),
+        html[data-theme="dark"] .details-panel,
+        html[data-theme="dark"] .interactive-demo { background: #1e293b; color: #e2e8f0; box-shadow: 0 15px 35px rgba(0,0,0,0.45); border: 1px solid #334155; }
+        html[data-theme="dark"] .use-case-item { background: #0f172a; color: #cbd5e1; border-left-color: #38bdf8; }
+        html[data-theme="dark"] .model-tag { background: #334155; color: #e2e8f0; }
+        html[data-theme="dark"] .comparison-table { background: #0f172a; color: #e2e8f0; }
+        html[data-theme="dark"] .comparison-table th { background: #334155; color: #f8fafc; }
+        html[data-theme="dark"] .comparison-table td { border-color: #334155; color: #cbd5e1; }
+        html[data-theme="dark"] .demo-input { background: #0f172a; border-color: #475569; color: #f8fafc; }
+        html[data-theme="dark"] .demo-output { background: #0f172a; border-color: #334155; color: #e2e8f0; }
 
         h1 {
             font-size: 3rem;
@@ -270,11 +300,120 @@
                 padding: 20px;
             }
         }
-    </style>
+    
+    .viz-header-actions.viz-header-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 10px; z-index: 1000; }
+    .viz-header-actions .theme-toggle-btn { position: static; }
+
+    /* === Einheitlicher Verfahren-Info-Tooltip === */
+    .viz-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .viz-info-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .viz-info-btn {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: inherit;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.25;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .viz-info-btn:hover,
+    .viz-info-wrap.open .viz-info-btn {
+      border-color: #6366f1;
+      background: rgba(99, 102, 241, 0.16);
+    }
+    .viz-info-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(360px, calc(100vw - 28px));
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      z-index: 1000;
+      text-align: left;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      pointer-events: none;
+    }
+    html[data-theme="light"] .viz-info-popover,
+    body[data-theme="light"] .viz-info-popover {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+    }
+    .viz-info-wrap.open .viz-info-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    @media (hover: hover) {
+      .viz-info-wrap:hover .viz-info-popover {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+    }
+    .viz-info-popover h4 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin: 0 0 7px 0;
+      color: #818cf8;
+    }
+    html[data-theme="light"] .viz-info-popover h4,
+    body[data-theme="light"] .viz-info-popover h4 {
+      color: #4f46e5;
+    }
+    .viz-info-popover p {
+      margin: 0 0 6px 0;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .viz-info-popover p:last-child { margin-bottom: 0; }
+    html[data-theme="light"] .viz-info-popover p,
+    body[data-theme="light"] .viz-info-popover p {
+      color: #334155;
+    }
+    .viz-info-popover strong {
+      color: #f8fafc;
+    }
+    html[data-theme="light"] .viz-info-popover strong,
+    body[data-theme="light"] .viz-info-popover strong {
+      color: #0f172a;
+    }
+
+  </style>
 </head>
 <body>
     <div class="container">
         <header>
+            <span class="viz-header-actions"><span class="viz-info-wrap" id="viz-info-wrap"><button class="viz-info-btn" id="viz-info-btn" type="button" aria-expanded="false" aria-controls="viz-info-popover" aria-label="Kurze Erläuterung zum Verfahren">ℹ️ Info</button><div class="viz-info-popover" id="viz-info-popover" role="tooltip"><h4>Transformer-Architektur (Self-Attention)</h4><p><strong>Wofür nutzt man das?</strong> Erklärt das Grundprinzip hinter allen modernen Sprachmodellen (GPT, Claude, Gemini): Wie versteht ein Modell, welche Wörter im Satz zusammengehören?</p><p><strong>Wie funktioniert es?</strong> Über den Attention-Mechanismus setzt jedes Wort sich gleichzeitig mit allen anderen Wörtern in Beziehung – so erkennt das Modell Bezüge auch über lange Sätze hinweg.</p><p><strong>Worauf achten?</strong> Weil alle Wörter parallel verarbeitet werden können, lassen sich Transformer viel effizienter auf riesigen Datenmengen trainieren als ältere Netze.</p></div></span><button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">🌙</span><span id="theme-label">Dunkel</span></button></span>
             <h1>🤖 Transformer Architekturen</h1>
             <p class="subtitle">Die drei grundlegenden Transformer-Architektur-Typen im Überblick</p>
         </header>
@@ -641,5 +780,43 @@
             document.querySelector('.architecture-card').click();
         });
     </script>
+    <script>
+        (function(){
+            const KEY = 'transformer_theme';
+            function apply(t){
+                document.documentElement.dataset.theme = t;
+                const i = document.getElementById('theme-icon');
+                const l = document.getElementById('theme-label');
+                if(i && l){ i.textContent = t === 'dark' ? '☀️' : '🌙'; l.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+                try { localStorage.setItem(KEY, t); } catch(_) {}
+            }
+            window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+            let saved = 'light';
+            try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+            apply(saved === 'dark' ? 'dark' : 'light');
+        })();
+    </script>
+
+  <script id="viz-info-script">
+    (function () {
+      const wrap = document.getElementById('viz-info-wrap');
+      const btn = document.getElementById('viz-info-btn');
+      if (!wrap || !btn) return;
+      const setOpen = (open) => {
+        wrap.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!wrap.classList.contains('open'));
+      });
+      document.addEventListener('click', (e) => {
+        if (wrap.classList.contains('open') && !wrap.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && wrap.classList.contains('open')) setOpen(false);
+      });
+    })();
+  </script>
 </body>
 </html>

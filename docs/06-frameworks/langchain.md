@@ -16,4 +16,7 @@ LangChain bildet die Grundlage für alle Chain- und Agent-Implementierungen im K
 |---|---|
 | [Einsteiger LangChain](./einsteiger-langchain.html) | Erste lauffähige Chain mit LCEL, Prompts und Output-Parsing |
 | [LangChain Best Practices](./langchain-best-practices.html) | Pflichtpatterns, verbotene Patterns und Konfigurationsregeln |
-| [Cheatsheet](./langchain-langgraph-cheatsheet.html) | Wann LangChain reicht und wann State, Routing oder Memory nach LangGraph gehören |
+
+## Weiterführend
+
+Das [Cheatsheet](./langchain-langgraph-cheatsheet.html) zeigt, wann LangChain reicht und wann sich LangGraph für State, Routing oder Memory anbietet.

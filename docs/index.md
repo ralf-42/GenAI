@@ -38,6 +38,26 @@ Der Gestaltungsteil beginnt dort, wo aus Einzelfunktionen ein System wird. Dann 
 Der Kurs richtet sich damit nicht nur an Personen, die "mehr über KI" lesen wollen, sondern an alle, die einschätzen möchten, wo die Technik trägt, wo sie überfordert ist und wie aus einem Notebook eine Anwendung wird, die sich vorführen, prüfen und verbessern lässt.
 
 
+## Themen
+
+| Bereich | Inhalt |
+|---|---|
+| [Zuerst lesen](zuerst-lesen.html) | Erste Schritte in der Dokumentation |
+| [Lernpfade](lernpfade.html) | Je nach Vorkenntnissen und Ziel passende Themen auswählen |
+| [Orientierung](02-orientierung/) | Kursüberblick, Anwendungsfälle und Leitaufgabe |
+| [Grundlagen](03-grundlagen/) | Sprachmodelle, Tokenisierung, Embeddings und strukturierte Ausgaben |
+| [Modelle & Provider](04-modelle-provider/) | Modelle auswählen und Anbietern zuordnen |
+| [Prompting & RAG](05-prompting-rag/) | Prompts gestalten und Wissensquellen einbinden |
+| [Qualität & Sicherheit](07-qualitaet-sicherheit/) | Antworten bewerten und Anwendungen absichern |
+| [Agenten](08-agenten/) | Werkzeuge, Agentenarchitekturen und Model Context Protocol |
+| [Multimodal](09-multimodal/) | Bild und Audio verarbeiten |
+| [Deployment](10-deployment/) | Anwendungen integrieren und in Betrieb nehmen |
+| [Projekte](11-projekte/) | Legal-RAG-Workshop und KI-Challenge |
+| [Regulatorik & Verantwortung](12-regulatorik-verantwortung/) | EU AI Act, Datenschutz und digitale Souveränität |
+| [Frameworks](06-frameworks/) | LangChain, LangGraph, LangSmith und weitere Werkzeuge |
+| [Ressourcen](13-ressourcen/) | Code-Standards, lokale Arbeitsumgebung, Visualisierungen und Links |
+| [Rechtliches](14-rechtliches/) | Lizenzen, Impressum und Datenschutzhinweise |
+
 > [!Note] Hinweis zur Entstehung<br>
 > Bei der Erstellung dieser Unterlagen wurden KI-Werkzeuge unterstützend eingesetzt, unter anderem für Recherche, Strukturierung, Formulierung und einzelne Medien. Die Inhalte wurden anschließend fachlich geprüft, eingeordnet und redaktionell überarbeitet.
 
@@ -46,5 +66,5 @@ Der Kurs richtet sich damit nicht nur an Personen, die "mehr über KI" lesen wol
 ---
 
 **Version:** 1.1<br>
-**Stand:** Juni 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** Generative KI. Verstehen. Anwenden. Gestalten.

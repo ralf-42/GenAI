@@ -14,5 +14,5 @@ Dieser Bereich enthält Einstiegs-Guides für ergänzende Tools, die im Kurs neb
 
 | Dokument | Inhalt |
 |---|---|
-| [Einsteiger ChromaDB](./einsteiger-chromadb.html) | Vektordatenbank für RAG — Setup, Indexierung, Retrieval |
-| [Einsteiger GenAI-Lib](./einsteiger-genai-lib.html) | Kurs-eigene Hilfsbibliothek für Modellkonfiguration |
+| [ChromaDB](./einsteiger-chromadb.html) | Vektordatenbank für RAG — Setup, Indexierung, Retrieval |
+| [GenAI_Lib](./einsteiger-genai-lib.html) | Kurs-eigene Hilfsbibliothek für Modellkonfiguration |
