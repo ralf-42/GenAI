@@ -836,13 +836,14 @@ Ohne LangSmith-Trace wäre der Grund für die erhöhte Latenz nicht erkennbar ge
 **Programmatische Pattern-Analyse mit `show_trace()`:**
 
 ```python
+import os
 from genai_lib.utilities import show_trace
 
 # Letzte 3 Runs anzeigen
-show_trace("m06_rag_chain", limit=3)
+show_trace(os.environ["LANGSMITH_PROJECT"], limit=3)
 
 # Mit Step-Analyse des letzten Runs (zeigt alle Retrieval-Schritte)
-show_trace("m06_rag_chain", show_steps=True)
+show_trace(os.environ["LANGSMITH_PROJECT"], show_steps=True)
 ```
 
 `show_steps=True` listet alle Child-Runs (Typ, Name, Status, Dauer) — ideal um

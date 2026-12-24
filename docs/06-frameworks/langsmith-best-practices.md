@@ -40,7 +40,7 @@ os.environ["LANGSMITH_PROJECT"] = "m02_langchain101"
 
 Projekt-, Run-, Experiment-, Dataset- und Prompt-Namen folgen im Kurs dem Muster m##_snake_case. Verwende die Modul-ID des Notebooks. Für EU- und APAC-Accounts wird zusätzlich der passende LANGSMITH_ENDPOINT gesetzt, etwa https://eu.api.smith.langchain.com oder https://ap.api.smith.langchain.com.
 
-Das Beispiel verwendet das LangChain-Notebook M02 und setzt daher LANGSMITH_PROJECT auf m02_langchain101.
+Das Beispiel gehört zum Notebook „LangChain 101“ und setzt daher `LANGSMITH_PROJECT=m02_langchain101`.
 
 ### Selektives Tracing
 
@@ -65,7 +65,7 @@ Run-Namen, Tags und Metadaten erleichtern das Filtern und Vergleichen von Ausfü
 run_config = {
     "run_name": "m02_langchain_chain",
     "tags": ["langchain", "course"],
-    "metadata": {"module": "m02"},
+    "metadata": {"notebook": "langchain_101"},
 }
 
 result = chain.invoke(

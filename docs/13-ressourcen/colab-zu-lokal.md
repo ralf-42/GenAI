@@ -136,11 +136,11 @@ Die meisten GenAI-Notebooks greifen auf Dateien relativ zum Arbeitsverzeichnis z
 | `M17_Multimodal_RAG.ipynb` | Lege die Text- und Bilddateien im Ordner `files` ab. Der persistente Vektorstore liegt standardmäßig unter `multimodal_rag_db`. |
 | `M18_Multimodal_Audio.ipynb` | Lege die verwendeten Audiodateien im Arbeitsverzeichnis ab. |
 
-Google Drive wird in den aktiven Kursnotebooks nur für den Datei-Zugriff im MCP-Beispiel M10 eingebunden. Für die lokale Ausführung zeige `NOTEBOOK_ROOT` auf den geklonten Ordner. Die übrigen genannten Datenpfade werden lokal verwaltet.
+Google Drive wird in den aktiven Kursnotebooks nur zum Einrichten des Kursordners und für den Datei-Zugriff im MCP-Beispiel eingebunden. Für die lokale Ausführung zeige `NOTEBOOK_ROOT` auf den geklonten Ordner. Die übrigen genannten Datenpfade werden lokal verwaltet.
 
 ### GPU und lokale Modelle
 
-Die OpenAI-API-Notebooks benötigen keine lokale GPU. Das Modell-Notebook M12 nutzt lokal ausgeführte Ollama-Modelle; passende Hardware beschleunigt die Inferenz. M13 Fine-Tuning setzt eine kompatible NVIDIA-GPU mit CUDA und ausreichend Speicher voraus. Für weitere Bild- und Embedding-Aufgaben hängt eine GPU-Empfehlung vom jeweiligen Arbeitsschritt ab.
+Die OpenAI-API-Notebooks benötigen keine lokale GPU. Das Notebook zu lokalen Open-Source-Modellen nutzt lokal ausgeführte Ollama-Modelle; passende Hardware beschleunigt die Inferenz. Das Fine-Tuning-Notebook setzt eine kompatible NVIDIA-GPU mit CUDA und ausreichend Speicher voraus. Für weitere Bild- und Embedding-Aufgaben hängt eine GPU-Empfehlung vom jeweiligen Arbeitsschritt ab.
 
 ## Weg 2: Colab-Oberfläche mit lokalem Jupyter verbinden
 
