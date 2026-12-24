@@ -13,7 +13,7 @@ Dieser Bereich enthält Hilfsmittel für die praktische Arbeit im Kurs — Setup
 
 | Frage | Dokument | Inhalt |
 |---|---|---|
-| **Welche** Code- und Dokumentationsstandards gelten im Kurs? | [Standards](./standards.html) | Verbindliche Konventionen und positive Beispiele |
-| **Wie** führe ich Notebooks lokal aus? | [Colab zu Lokal](./colab-zu-lokal.html) | Einrichtung einer lokalen Jupyter-Umgebung und Colab-Runtime |
+| **Welche** Code- und Dokumentationsstandards gelten im Kurs? | [Code Standards](./standards.html) | Verbindliche Konventionen und positive Beispiele |
+| **Wie** führe ich Notebooks lokal aus? | [Von Colab zu Local](./colab-zu-lokal.html) | Einrichtung einer lokalen Jupyter-Umgebung und Colab-Runtime |
 | **Wie** lassen sich Konzepte interaktiv nachvollziehen? | [Interaktive Visualisierungen](./interaktive-visualisierungen.html) | Plotly, Widgets und Gradio in Colab und lokal |
-| **Wo** finde ich Vertiefung und offizielle Quellen? | [Links & Quellen](./links.html) | Dokumentationen, Benchmarks, Sicherheit und Community-Ressourcen |
+| **Wo** finde ich Vertiefung und offizielle Quellen? | [Links](./links.html) | Dokumentationen, Benchmarks, Sicherheit und Community-Ressourcen |

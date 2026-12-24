@@ -13,5 +13,5 @@ Dieser Bereich behandelt GenAI-Anwendungen jenseits von Text — Bildanalyse, Bi
 
 | Frage | Dokument |
 |---|---|
-| Wie werden Bilder analysiert und generiert? | [Multimodal — Bild](./multimodal-bild.html) |
-| Wie wird Audio transkribiert und verarbeitet? | [Multimodal — Audio](./multimodal-audio.html) |
+| Wie werden Bilder analysiert und generiert? | [Multimodal: Bild](./multimodal-bild.html) |
+| Wie wird Audio transkribiert und verarbeitet? | [Multimodal: Audio](./multimodal-audio.html) |

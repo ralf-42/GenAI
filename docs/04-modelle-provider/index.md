@@ -14,5 +14,5 @@ Dieser Bereich behandelt die Entscheidungen rund um Modellwahl und Provider-Anbi
 | Frage | Dokument |
 |---|---|
 | Welches Modell passt zu welcher Aufgabe im Kurs? | [Modellauswahl](./modellauswahl.html) |
-| Welche Provider und Modelle stehen zur Verfügung? | [Provider & Modell-Mapping](./provider-modell-mapping.html) |
+| Welche Provider und Modelle stehen zur Verfügung? | [Provider-Modell-Mapping](./provider-modell-mapping.html) |
 | Wann lohnt sich Fine-Tuning gegenüber Prompting? | [Fine-Tuning](./fine-tuning.html) |
