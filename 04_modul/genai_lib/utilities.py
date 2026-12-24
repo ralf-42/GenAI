@@ -9,6 +9,8 @@ import sys
 import warnings
 import subprocess
 import importlib
+import inspect
+import json
 import re
 from typing import Tuple, Any
 from pathlib import Path
@@ -234,6 +236,102 @@ def mprint(text=""):
         display(Markdown(text))
     except Exception:
         print(text)
+
+
+def check(condition, label: str, detail=None) -> bool:
+    """Zeigt das Ergebnis einer Prüfung als ✅/❌ an, ohne den Lauf abzubrechen.
+
+    Für Demonstrations- und Selbstprüfzellen, von deren Ergebnis keine spätere
+    Zelle abhängt. Wo ein Abbruch gewollt ist (abhängige oder teure
+    Folgeschritte, Eingabeprüfung in Funktionen), bleibt `assert`.
+
+    Parameter:
+    ----------
+    condition : Wahrheitswert der Prüfung
+    label : str
+        Beschreibung der Erwartung, z. B. "Manipulierter Verweis erkannt"
+    detail : optional
+        Zusatzinformation, die nur bei einer verletzten Erwartung erscheint
+
+    Rückgabe:
+    ---------
+    bool : Ergebnis der Prüfung, zum Sammeln für eine Sammelauswertung
+
+    Beispiel:
+    ---------
+    >>> results = [check(score >= 0.8, "Score mindestens 0.8", detail=score)]
+    >>> if not all(results):
+    ...     print("Mindestens eine Erwartung ist verletzt.")
+    """
+    passed = bool(condition)
+    suffix = "" if passed or detail is None else f" — {detail}"
+    print(("✅ " if passed else "❌ ") + label + suffix)
+    return passed
+
+
+def show_class(cls):
+    """Zeigt die Definition einer Klasse samt eigener Basisklassen, damit geerbte Felder sichtbar werden.
+
+    Gedacht für States und Schemas, die auf einer Basisklasse aus einem Paket
+    aufbauen: Nach der eigenen Definition zeigt der Aufruf die Klasse
+    vollständig, von der obersten Basisklasse bis zur eigenen. Klassen aus
+    Python, typing und pydantic (TypedDict, dict, BaseModel) werden nicht
+    gezeigt. Ist der Quellcode einer Klasse nicht verfügbar (z. B. für
+    Klassen aus einer Notebook-Zelle), erscheint eine nachgebaute Definition
+    mit ihren eigenen Feldern und Typen, ohne Kommentare.
+
+    Parameter:
+    ----------
+    cls : type
+        Die anzuzeigende Klasse, z. B. ein TypedDict-State oder ein Pydantic-Modell
+
+    Beispiel:
+    ---------
+    >>> class QualityState(PMOCoreState):
+    ...     draft: str
+    >>> show_class(QualityState)   # zeigt PMOCoreState, dann QualityState
+    """
+    library = ("builtins", "typing", "typing_extensions", "pydantic", "abc")
+
+    def bases_of(c):
+        # TypedDict-Unterklassen nennen ihre Basis nur in __orig_bases__, __bases__ ist dort (dict,)
+        return c.__dict__.get("__orig_bases__", c.__bases__)
+
+    def type_name(typ):
+        # Annotated[list, add_messages]: Reducer-Funktionen nur mit Namen statt <function … at 0x…>;
+        # LangGraph liefert add_messages als innere Funktion _add_messages, der Unterstrich entfällt
+        if hasattr(typ, "__metadata__"):
+            meta = [getattr(m, "__name__", repr(m)).lstrip("_") if callable(m) else repr(m)
+                    for m in typ.__metadata__]
+            return f"Annotated[{type_name(typ.__origin__)}, {', '.join(meta)}]"
+        if isinstance(typ, type) and not hasattr(typ, "__origin__"):
+            return typ.__name__
+        text = repr(typ).replace("typing.", "")
+        return re.sub(r"<function (?:[\w<>]+\.)*_*(\w+) at 0x[0-9a-fA-F]+>", r"\1", text)
+
+    chain = []
+    while isinstance(cls, type) and cls.__module__.split(".")[0] not in library:
+        chain.append(cls)
+        own_bases = [b for b in bases_of(cls) if isinstance(b, type)]
+        cls = own_bases[0] if own_bases else None
+    for c in reversed(chain):
+        try:
+            print(inspect.getsource(c))
+            continue
+        except (OSError, TypeError):
+            pass
+        # Ersatz ohne Quellcode: Kopfzeile und eigene Felder, geerbte stehen schon in der Basisklasse
+        inherited = set()
+        for b in bases_of(c):
+            inherited |= set(getattr(b, "__annotations__", {}))
+        fields = {k: v for k, v in inspect.get_annotations(c).items() if k not in inherited}
+        names = ", ".join(getattr(b, "__name__", str(b)) for b in bases_of(c))
+        print(f"class {c.__name__}({names}):   # nachgebaut, Quellcode nicht verfügbar")
+        for name, typ in fields.items():
+            print(f"    {name}: {type_name(typ)}")
+        if not fields:
+            print("    pass")
+        print()
 
 
 def mermaid(code: str, width=None, height=None):
@@ -599,8 +697,8 @@ def show_trace(project_name: str, limit: int = 5, show_steps: bool = False, days
     Beispiel:
     ---------
     >>> from genai_lib.utilities import show_trace
-    >>> show_trace("m08_agenten", limit=3)
-    >>> show_trace("m08_agenten", show_steps=True)
+    >>> show_trace("mXX_mein_projekt", limit=3)
+    >>> show_trace("mXX_mein_projekt", show_steps=True)
     """
     try:
         from langsmith import Client
@@ -846,7 +944,7 @@ def load_prompt(path, mode="T"):
         Bitte fasse folgenden Text zusammen: {text}
 
     Unterstützt:
-      - lokale Pfade (z. B. '05_prompt/m07_sql_prompt.md')
+      - lokale Pfade (z. B. '05_prompt/mXX_sql_prompt.md')
       - GitHub-Tree-Links (automatische Umwandlung in Raw-Link)
       - GitHub-Blob-Links (automatische Umwandlung in Raw-Link)
       - direkte Raw-Links
@@ -943,13 +1041,13 @@ def copy_from_github(
     >>> from genai_lib.utilities import copy_from_github
     >>>
     >>> # Alle Notebooks aus dem Root eines Repos
-    >>> copy_from_github("ralf-42/GenAI", "./lokal", mask="*.ipynb")
+    >>> copy_from_github("ralf-42/<Projekt>", "./lokal", mask="*.ipynb")
     >>>
     >>> # Nur ein Unterverzeichnis, alle Dateien
-    >>> copy_from_github("ralf-42/GenAI/04_modul", "./module")
+    >>> copy_from_github("ralf-42/<Projekt>/04_modul", "./module")
     >>>
     >>> # Vorschau ohne Dateien zu kopieren
-    >>> copy_from_github("ralf-42/GenAI", "./ziel", dry_run=True)
+    >>> copy_from_github("ralf-42/<Projekt>", "./ziel", dry_run=True)
     """
     # Token aus Umgebungsvariable, falls nicht übergeben
     if token is None:

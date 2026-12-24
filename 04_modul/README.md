@@ -58,6 +58,8 @@ flowchart LR
 
 - `mprint(text="")` - Rendert Markdown in Jupyter/Colab; ohne Argument und außerhalb von Jupyter sicher mit Text-Fallback
 - `mermaid(code, width=None, height=None)` - Rendert Mermaid-Diagramme via CDN
+- `check(condition, label, detail=None)` - Zeigt das Ergebnis einer Prüfung als ✅/❌ an, ohne den Lauf abzubrechen
+- `show_class(cls)` - Zeigt eine Klasse samt eigener Basisklassen, damit geerbte Felder sichtbar werden
 
 ### Umgebung und API-Keys
 
