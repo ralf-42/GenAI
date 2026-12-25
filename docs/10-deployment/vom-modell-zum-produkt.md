@@ -78,10 +78,7 @@ agent = create_agent(
 result = agent.invoke(
     {
         "messages": [
-            {
-                "role": "human",
-                "content": "Wie ist der Status von Bestellung A-1024?",
-            }
+            ("user", "Wie ist der Status von Bestellung A-1024?")
         ]
     }
 )

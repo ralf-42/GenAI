@@ -86,7 +86,7 @@ agent = create_agent(
     system_prompt="Beantworte Fragen zu Bestellungen. Nutze das Tool für Statusabfragen.",
 )
 result = agent.invoke(
-    {"messages": [{"role": "user", "content": "Prüfe Bestellung A-104."}]}
+    {"messages": [("user", "Prüfe Bestellung A-104.")]}
 )
 ~~~
 

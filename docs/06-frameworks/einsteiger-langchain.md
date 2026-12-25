@@ -333,7 +333,7 @@ agent = create_agent(
 
 ## 4. Aufruf
 messages = [
-    {"role": "human", "content": "Multipliziere 12 mit 8."},
+    ("user", "Multipliziere 12 mit 8."),
 ]
 
 result = agent.invoke({"messages": messages})
@@ -366,7 +366,7 @@ agent = create_agent(
 )
 
 response = agent.invoke({
-    "messages": [{"role": "human", "content": "Recherchiere die Bevölkerung von Berlin"}]
+    "messages": [("user", "Recherchiere die Bevölkerung von Berlin")]
 })
 
 # Strukturierte Antwort liegt im Agent-State.

@@ -275,7 +275,7 @@ config = {
 }
 
 response = agent.invoke(
-    {"messages": [{"role": "human", "content": "Hallo!"}]},
+    {"messages": [("user", "Hallo!")]},
     config=config,
 )
 ```
@@ -314,7 +314,7 @@ agent = create_agent(
 
 # Agent ausführen - komplexe Frage
 response = agent.invoke({
-    "messages": [{"role": "human", "content": "Berechne (5 * 8) + 3"}]
+    "messages": [("user", "Berechne (5 * 8) + 3")]
 })
 ```
 
@@ -398,7 +398,7 @@ from langsmith.evaluation import evaluate
 def predict(inputs: dict) -> dict:
     """Wrapper für Agent-Aufruf"""
     response = agent.invoke({
-        "messages": [{"role": "human", "content": inputs["question"]}]
+        "messages": [("user", inputs["question"])]
     })
     # Antwort aus letzter Message extrahieren
     return {"answer": response["messages"][-1].text}
@@ -442,7 +442,7 @@ client = Client(api_url=os.environ["LANGSMITH_ENDPOINT"])
 def agent_ausfuehren(frage: str) -> dict:
     """Gibt die Antwort und die ID dieses Trace-Runs zurück."""
     response = agent.invoke({
-        "messages": [{"role": "human", "content": frage}]
+        "messages": [("user", frage)]
     })
     run = get_current_run_tree()
     if run is None:
@@ -542,7 +542,7 @@ chat_agent = chat_builder.compile(checkpointer=checkpointer)
 # Ausführen – wird bei aktivem Tracing erfasst.
 config = {"configurable": {"thread_id": "demo-session"}}
 result = chat_agent.invoke(
-    {"messages": [{"role": "human", "content": "Hallo!"}]},
+    {"messages": [("user", "Hallo!")]},
     config=config,
 )
 ```
