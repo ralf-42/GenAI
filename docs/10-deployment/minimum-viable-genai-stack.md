@@ -24,28 +24,28 @@ has_toc: true
 
 ## Überblick
 
-Eine produktive GenAI-Anwendung ist nicht nur ein Notebook mit einem API-Key. Ein einfacher Chatbot braucht Inferenz und vielleicht RAG. Sobald Tools, längere Abläufe, Zustandsverwaltung, persistenter Speicher oder Freigabeprozesse hinzukommen, entstehen eigene Infrastrukturprobleme.
+Eine produktive GenAI-Anwendung braucht mehr als ein Notebook mit einem API-Key. Ein einfacher Chatbot braucht Inferenz und vielleicht RAG. Sobald Tools, längere Abläufe, Zustandsverwaltung, persistenter Speicher oder Freigabeprozesse hinzukommen, entstehen eigene Infrastrukturprobleme.
 
-Faustregel: Komplexität wird hinzugefügt, wenn etwas Bestimmtes kaputtgeht — nicht vorher.
+Faustregel: Eine Komponente kommt erst hinzu, wenn ein konkretes Problem sie nötig macht.
 
 ### Die sechs Schichten
 
 ```
 1 · Models & Inference    →  Closed APIs · Open-weight APIs · Self-hosted
-2 · Protocols & Tools     →  MCP · Browser Use · ACP / A2A
+2 · Protocols & Tools     →  MCP · Browser Use · A2A
 3 · Memory & Knowledge    →  pgvector · Pinecone · Neo4j · Mem0
 4 · Frameworks & SDKs     →  LangGraph · OpenAI SDK · CrewAI · ADK
 5 · Eval & Observability  →  LangSmith · Langfuse · Braintrust · Arize
-6 · Guardrails & Safety   →  NeMo Guardrails · OWASP MCP Top 10
+6 · Guardrails & Safety   →  NeMo Guardrails · OWASP Agentic Top 10
 ```
 
 ### Übersichtstabelle
 
-| Schicht                     | Hier beginnen                                   | Wann aktualisieren                                               |
+| Schicht                     | Hier beginnen                                   | Wann wechseln                                               |
 | --------------------------- | ----------------------------------------------- | ---------------------------------------------------------------- |
-| **Model Serving**           | Anthropic oder OpenAI API                       | Selbst-hosten, wenn Kosten oder Latenz es erfordern              |
-| **Protokolle & Werkzeuge**  | MCP                                             | Nicht aktualisieren — es ist der Standard                        |
-| **Speicher & Wissen**       | Postgres (pgvector) + In-Context-Speicher       | Dedizierte Vektor-DB ab 10M+ Embeddings                          |
+| **Model Serving**           | Anthropic oder OpenAI API                       | Selbst hosten, wenn Kosten oder Latenz es erfordern              |
+| **Protokolle & Werkzeuge**  | MCP                                             | Kein Wechsel nötig, MCP ist Standard                        |
+| **Speicher & Wissen**       | Postgres (pgvector) + In-Context-Speicher       | Wenn Latenz, Speicherbedarf oder Indexaufbau nicht mehr reichen                          |
 | **Frameworks**              | Provider SDK (einfach) oder LangGraph (komplex) | Wenn das SDK zu eng wird                                         |
 | **Eval & Observability**    | Langfuse oder Braintrust                        | Wenn benutzerdefinierte Evals im großen Maßstab gebraucht werden |
 | **Guardrails & Sicherheit** | NeMo Guardrails + eigene Richtlinienschicht     | Wenn die Agentenzahl die manuelle Überprüfung übersteigt         |
@@ -54,113 +54,117 @@ Faustregel: Komplexität wird hinzugefügt, wenn etwas Bestimmtes kaputtgeht —
 
 Bei der Werkzeugauswahl auf jeder Schicht helfen drei Fragen:
 
-**Wie viel Zustand muss verwaltet werden?** Ein stateless Tool Caller und ein Multi-Session-Agent, der im Laufe der Zeit lernt, sind unterschiedliche technische Probleme. Die Schichten, in denen das Zustandsmanagement am schwierigsten ist — Speicher und Frameworks —, sind die Bereiche, an denen die meisten Teams hängen bleiben.
+**Wie viel Zustand muss verwaltet werden?** Ein zustandsloser Tool-Aufruf und ein Agent mit mehreren Sitzungen stellen unterschiedliche technische Anforderungen. Soll Zustand über mehrere Schritte oder Sitzungen erhalten bleiben, kommt es besonders auf Speicher und Framework an.
 
-**Wie viel Vendor-Lock-in ist tolerierbar?** MCP ist ein offener Standard, Provider-SDKs sind es nicht. Jede Werkzeugwahl erhöht oder verringert, wie schmerzhaft die nächste Migration sein wird.
+**Wie viel Vendor-Lock-in ist tolerierbar?** MCP ist ein offener Standard, Provider-SDKs sind es nicht. Jede Werkzeugwahl beeinflusst, wie aufwendig die nächste Migration wird.
 
-**Wie groß ist die Lücke zwischen Demo und Produktion?** Einige Schichten (Modell-Serving) haben fast keinen Spalt. Andere (Bewertung, Leitplanken) haben eine erhebliche. Die Schicht, in der die Lücke am deutlichsten spürbar ist, verdient die erste Investition.
+**Wie groß ist die Lücke zwischen Demo und Produktion?** Beim Modell-Serving ist sie sehr klein, bei Bewertung und Leitplanken erheblich. Der Ausbau sollte bei der Schicht mit der größten Lücke beginnen.
 
 ---
 
 ## Schicht 1: Modelle & Inferenz
 
-Wie das Modell ausgeführt wird, das den Agenten antreibt: API-Aufruf, verwalteter Open-Weight-Anbieter oder selbst gehostet.
+Diese Schicht legt fest, wie das Modell ausgeführt wird: per API-Aufruf, über einen verwalteten Open-Weight-Anbieter oder selbst gehostet.
 
-| Ansatz | Key Players | Am besten für |
+| Ansatz | Anbieter | Am besten für |
 |---|---|---|
 | **Closed APIs** | OpenAI, Anthropic, Google | Schnellster Start, neueste Fähigkeiten |
 | **Open-weight APIs** | Together AI, Fireworks, Groq | Günstigere Kosten, offene Modelle auf verwalteter Infrastruktur |
-| **Self-hosted** | vLLM, SGLang, Ollama | Volle Kontrolle, niedrigste Stückkosten bei Skalierung |
+| **Self-hosted** | vLLM, SGLang, Ollama | Volle Kontrolle, niedrigste Kosten pro Aufruf bei hohem Volumen |
 
-Diese Schicht wird zur Ware gemacht. Modellunterschiede sind jedes Quartal weniger wichtig — die eigentliche Entscheidung ist die Abwägung von Kosten und Latenz, nicht welches Modell "am klügsten" ist. API-Aufrufe sind zustandslos und damit die am einfachsten zu verwaltende Schicht. Das Lock-in-Risiko ist bei geschlossenen APIs hoch (ein Anbieterwechsel bedeutet, Prompts neu abzustimmen und die Eval-Suite erneut zu testen) und bei Open-Weight niedrig. Die Lücke zwischen Demo und Produktion ist die kleinste im Stack: der Demo-API-Aufruf ist identisch mit dem Produktions-Aufruf.
+Für viele Aufgaben kommen mehrere Modelle infrage. Bei der Auswahl zählt neben der Qualität vor allem die Abwägung von Kosten und Latenz. API-Aufrufe sind zustandslos, das macht diese Schicht am einfachsten zu verwalten. Bei geschlossenen APIs ist das Lock-in-Risiko hoch, weil nach einem Anbieterwechsel Prompts neu abgestimmt und die Eval-Suite erneut ausgeführt werden müssen. Bei Open-Weight-Modellen ist es niedrig. Die Lücke zwischen Demo und Produktion ist hier am kleinsten: Der API-Aufruf ist in beiden Fällen derselbe.
 
-> [!TIP] Fazit<br>
-> Selbsthosten lohnt sich, wenn der Umfang der Agentenanrufe API-Preise unmöglich macht oder wenn Latenzen unter 100 ms benötigt werden, die API-Roundtrips nicht liefern können.
+> [!TIP] Modellschicht<br>
+> Eigenes Hosting lohnt sich, wenn API-Preise bei der Zahl der Aufrufe nicht mehr tragbar sind oder sehr niedrige Latenzen nötig sind, die ein API-Roundtrip nicht erreicht.
 
 ---
 
 ## Schicht 2: Protokolle & Werkzeuge
 
-Wie der Agent externe Tools und APIs aufruft — über MCP-Server, Browser-Automatisierung oder Agent-zu-Agent-Protokolle.
+Diese Schicht regelt, wie die Anwendung externe Tools und APIs aufruft: über MCP-Server, Browser-Automatisierung oder Agent-zu-Agent-Protokolle.
 
-| Protokoll / Tool | Key Players | Besonderheit |
+| Protokoll / Tool | Einsatz | Einordnung |
 |---|---|---|
-| **MCP** | Agent-to-tool connectivity (universal standard) | 97M+ monatliche SDK-Downloads. Linux Foundation. |
-| **Function Calling** | Provider-spezifische Tool-Nutzung | Weiterhin notwendig für manche Patterns. Nicht die Richtung. |
-| **Browser Use** | Web-Automatisierungs-Agenten | 78K GitHub-Sterne. Breakout-Kategorie 2025–2026. |
-| **ACP / A2A** | Agent-zu-Agent-Kommunikation | IBM (ACP) und Google (A2A). Entstehend, noch kein Standard. |
+| **MCP** | Agenten mit externen Tools verbinden | Offener Standard unter dem Dach der Linux Foundation; Server und Berechtigungen müssen geprüft werden. |
+| **Function Calling** | Tools über die jeweilige Modell-API aufrufen | Abhängig von Modell und Provider. |
+| **Browser Use** | Webseiten über einen Browser bedienen | Nur mit klar begrenzten Aktionen und Berechtigungen einsetzen. |
+| **A2A** | Agenten über definierte Nachrichten kommunizieren lassen | Offener Standard, in dem auch ACP aufgegangen ist. Implementierungen und Kompatibilität vor der Nutzung prüfen. |
 
-Die Debatte über das Protokoll ist vorbei: MCP hat gewonnen. Die einzige offene Frage ist, wie MCP-Server abgesichert werden, bevor sie ausgenutzt werden. Zustandsverwaltung entfällt auf dieser Schicht vollständig — der Agent ruft ein Tool an, bekommt eine Antwort, fertig. Das Lock-in-Risiko ist gering, weil MCP ein offener Standard ist. Die Demo-Produktions-Lücke ist mittel: ein Demo-MCP-Server funktioniert problemlos, bis jemand eine bösartige Werkzeugbeschreibung schickt.
+MCP ist der verbreitete Standard für die Verbindung zwischen Agent und Tool. Sicherheitsfragen löst die Protokollwahl nicht: Server, Tool-Beschreibungen, Eingaben und Berechtigungen müssen in der Anwendung geprüft werden, denn auch eine Tool-Beschreibung kann bösartig sein. Die Zustandsverwaltung liegt in einer übergeordneten Framework- oder Anwendungsschicht, zumal der Protokollkern seit der [Spezifikation vom 28. Juli 2026](https://blog.modelcontextprotocol.io/posts/2026-07-28/) zustandslos ist. Das Lock-in-Risiko ist gering, weil MCP ein offener Standard ist.
 
-> [!TIP] Fazit<br>
-> MCP hat standardisiert, wie Agenten Werkzeuge nutzen. Für Agent-zu-Agent-Kommunikation (ACP, A2A) hat noch keiner die kritische Masse erreicht. Wer heute Multi-Agenten-Koordination braucht, baut sie auf der Framework-Ebene selbst.
+> [!TIP] Protokollschicht<br>
+> Für Agent-zu-Agent-Kommunikation ist A2A der passende Ausgangspunkt. Das Agent Communication Protocol (ACP) von IBM wurde im August 2025 [mit A2A zusammengeführt](https://lfaidata.foundation/?p=7689) und wird nicht mehr eigenständig entwickelt. Innerhalb eines Systems genügt oft die Koordination über das Framework.
 
 ---
 
 ## Schicht 3: Gedächtnis & Wissen
 
-Wie der Agent speichert und abruft, was er weiß — In-Context-Zustand, Vektorsuche oder persistente Speicher über Sitzungen hinweg. Alle drei Stufen führen in denselben Bereich: das Kontextfenster, das der Agent bei jedem Aufruf sieht.
+Diese Schicht regelt, wie die Anwendung Wissen speichert und abruft: als In-Context-Zustand, per Vektorsuche oder in persistenten Speichern über Sitzungen hinweg. In allen drei Fällen landet das Ergebnis im Kontextfenster, das bei jedem Aufruf mitgegeben wird.
 
-| Stufe | Key Players | Am besten für |
+| Stufe | Beispiele | Am besten für |
 |---|---|---|
 | **In-context memory** | Memory blocks, System-Prompt-Zustand | Strukturierter Zustand, der bei jeder Runde gelesen und geschrieben wird |
-| **External recall** | pgvector, Pinecone, Qdrant, Neo4j GraphRAG | Relevanten Kontext auf Abruf abrufen (RAG) |
-| **Persistent learned state** | Mem0, Zep, Letta | Agenten, die Nutzer und Aufgaben über Sitzungen hinweg erinnern |
+| **External recall** | pgvector, Pinecone, Qdrant, Neo4j GraphRAG | Relevanten Kontext bei Bedarf abrufen (RAG) |
+| **Persistent learned state** | Mem0, Zep, Letta | Agenten, die sich über Sitzungen hinweg an Nutzer und Aufgaben erinnern |
 
-Die meisten Teams verkomplizieren das Gedächtnis zu früh. Der Einstieg gelingt mit dem Gesprächsverlauf in Postgres und einem strukturierten Systemprompt — Vektorsuche kommt hinzu, wenn die Historie die Kontextgrenzen überschreitet, agentisches Speichermanagement erst dann, wenn sitzungsübergreifendes Lernen gefordert ist. Diese Schicht hat die höchste Zustandskomplexität im gesamten Stack. Das Lock-in-Risiko ist mittel: pgvector ist portabel (es ist im Kern nur Postgres), spezialisierte Tools wie Mem0 oder Zep sind schwerer zu verlassen. Die Demo-Produktions-Lücke ist groß — Demo-Speicher funktioniert, weil die Kontextfenster groß genug sind; in der Produktion bricht das Gedächtnis, wenn Gespräche lang werden.
+Für den Anfang genügen der Gesprächsverlauf in Postgres und ein strukturierter Systemprompt. Vektorsuche kommt hinzu, wenn die Historie die Kontextgrenzen überschreitet, agentisches Speichermanagement erst, wenn sitzungsübergreifendes Lernen gefordert ist. Eine feste Zahl von Embeddings, ab der sich eine dedizierte Vektordatenbank lohnt, gibt es nicht. Maßgeblich sind Messungen mit den eigenen Daten. Das Lock-in-Risiko ist mittel: pgvector ist als Postgres-Erweiterung portabel, spezialisierte Tools wie Mem0 oder Zep sind schwerer zu ersetzen. Die Lücke zwischen Demo und Produktion ist groß, weil lange Gespräche das Kontextfenster erst im Betrieb überschreiten.
 
-> [!TIP] Fazit<br>
-> Dedizierte Speicherinfrastruktur (Letta, Zep, Mem0) verdient sich dort, wo Agenten Speicher zwischen Instanzen teilen oder den Zustand zwischen Modellanbieter-Wechseln aufrechterhalten müssen.
+> [!TIP] Speicherschicht<br>
+> Dedizierte Speicherinfrastruktur (Letta, Zep, Mem0) lohnt sich, wenn mehrere Agenteninstanzen einen Speicher teilen oder der Zustand einen Wechsel des Modellanbieters überstehen muss. Die Projekte verändern sich schnell: [Letta](https://github.com/letta-ai/letta) hat seinen V1-Server eingestellt und entwickelt in `letta-code` weiter. [Zep](https://github.com/getzep/zep) ist ein Cloud-Dienst, quelloffen ist das zugrunde liegende Framework Graphiti.
 
 ---
 
 ## Schicht 4: Frameworks & SDKs
 
-Wie Modellaufrufe, Werkzeugnutzung und Steuerfluss miteinander verbunden werden — über das integrierte Toolkit eines Anbieters, ein graphbasiertes Framework wie LangGraph oder Rohcode.
+Diese Schicht verbindet Modellaufrufe, Werkzeugnutzung und Steuerfluss: über das SDK eines Anbieters, ein graphbasiertes Framework wie LangGraph oder eigenen Code.
 
-| Ansatz | Key Players | Am besten für |
+| Ansatz | Beispiele | Am besten für |
 |---|---|---|
-| **Provider SDKs** (neu 2025–26) | OpenAI Agents SDK, Google ADK | Niedrigste Einstiegshürde, auf einen Provider festgelegt |
-| **Graph-based orchestration** | LangGraph (90M monatl. Downloads, v1.0 Okt. 2025) | Stateful Production-Workflows, komplexes Branching |
-| **Multi-agent frameworks** | CrewAI, AutoGen/AG2, Smolagents | Rollenbasierte Kollaboration, Multi-Agenten-Systeme |
-| **Memory-first** | Letta | Agenten, die über Sitzungen hinweg lernen |
+| **Provider SDKs** | OpenAI Agents SDK, Google ADK | Schneller Einstieg beim jeweiligen Anbieter; andere Modelle lassen sich über Adapter einbinden. |
+| **Graph-based orchestration** | LangGraph | Zustandsbehaftete Abläufe und explizite Verzweigungen |
+| **Multi-agent frameworks** | CrewAI, Microsoft Agent Framework, AG2, Smolagents | Rollenbasierte Kollaboration, Multi-Agenten-Systeme |
+| **Memory-first** | Letta (`letta-code`) | Agenten, die über Sitzungen hinweg lernen |
 | **Build-it-yourself** | Provider API + MCP + thin wrapper | Einfache Agenten, maximale Kontrolle |
 
 > [!WARNING] LangChain ≠ LangGraph<br>
-> LangChain ist die Integrationsschicht (Modellkonnektoren, Werkzeugaufrufe, Prompt-Vorlagen). LangGraph ist die Orchestrierungs-Engine (Zustand, Steuerfluss, Graphen). Die meisten Produktionsteams verwenden beides zusammen — die Agentenlogik liegt dabei in LangGraph.
+> LangChain ist die Integrationsschicht (Modellkonnektoren, Werkzeugaufrufe, Prompt-Vorlagen). LangGraph bildet Zustand und Steuerfluss ab. Beide lassen sich kombinieren; ob das sinnvoll ist, hängt vom Ablauf und den benötigten Integrationen ab.
 
-Die meisten Teams wählen zu viel Framework. Wenn der Agent ein Modell und einige Tools aufruft, wird kein LangGraph benötigt — ein Provider-SDK und ein paar Tool-Calls führen schneller in die Produktion als jeder Graph. Das Framework-Lock-in-Risiko ist das höchste im Stack: Orchestrierungscode portiert nicht, ein für CrewAI umgeschriebener LangGraph-Agent ist eine neue Codebasis. Die Demo-Produktions-Lücke ist groß, weil in der Demo nichts schiefgeht — Produktion bedeutet Werkzeugausfälle, Wiederholungen und Auszeiten.
+Ruft der Agent ein Modell und einige Tools auf, genügt meist ein Provider-SDK. LangGraph wird interessant, wenn Zustand, Verzweigungen, Wiederaufnahme oder menschliche Freigaben explizit gesteuert werden sollen. Das Lock-in-Risiko ist hier am höchsten: Orchestrierungscode lässt sich kaum übertragen, ein Wechsel etwa von LangGraph zu CrewAI bedeutet weitgehend eine neue Codebasis. Die Lücke zwischen Demo und Produktion ist groß, weil Werkzeugausfälle, Wiederholungen und Timeouts in einer Demo selten auftreten.
 
-> [!TIP] Fazit<br>
-> Das gewählte Framework bestimmt die Migrationskosten. MCP ist die eine Schicht, die über alle Framework-Lager hinweg übertragen wird.
+> [!TIP] Framework-Schicht<br>
+> Die Wahl des Frameworks beeinflusst die Migrationskosten. MCP-Anbindungen lassen sich eher übernehmen als Orchestrierungscode. Auch die Lebensdauer zählt: [AutoGen](https://github.com/microsoft/autogen) wurde im November 2026 archiviert, Nachfolger ist das [Microsoft Agent Framework](https://github.com/microsoft/agent-framework).
 
 ---
 
 ## Schicht 5: Bewertung & Beobachtbarkeit
 
-Wie gemessen wird, ob der Agent seine Arbeit erfüllt — Läufe nachverfolgen, Ergebnisse bewerten und Regressionen erkennen, bevor Nutzer es tun.
+Auf dieser Schicht wird gemessen, ob die Anwendung ihre Aufgabe erfüllt. Dazu werden Läufe nachverfolgt, Ergebnisse bewertet und Regressionen erkannt, bevor sie Nutzern auffallen.
 
-Die meisten Teams überspringen die Bewertung, bis in der Produktion etwas kaputtgeht. Bis dahin wird blind debuggt. Die LangChain State of Agent Engineering-Umfrage ergab, dass 89 % der Teams mit Produktionsagenten Observability implementiert haben, aber nur 52 % Evaluierungen vorweisen — diese 37-Punkte-Lücke ist der Punkt, an dem Produktionsqualität stirbt. Das Zustandsproblem auf dieser Schicht: ein Agent führt 12 Schritte durch, wählt in Schritt 3 das falsche Werkzeug, und die Schritte 4–12 waren von da an zum Scheitern verurteilt. Wer nur das Endergebnis prüft, findet die Ursache nie. Das Lock-in-Risiko ist moderat, weil die meisten Tools OpenTelemetrie-Traces exportieren. Die Demo-Produktions-Lücke ist die größte aller Schichten.
+Evaluation ist inzwischen verbreitet: In der LangChain-Umfrage [2027 State of Agent Engineering](https://www.langchain.com/state-of-agent-engineering) (1.106 Antworten, November bis Dezember 2026) nutzen 87 % der Teams Evals, im Vorjahr waren es 71 %. Regressionen in der Produktion zuverlässig zu erkennen, trauen sich die meisten trotzdem nicht zu. Bei Agenten sind Fehler auch schwer zu sehen: Ein Lauf kann zwölf Schritte ausführen, in Schritt 3 das falsche Werkzeug wählen und danach trotzdem sauber weiterlaufen. Am Endergebnis allein ist die Ursache kaum zu erkennen. Das Lock-in-Risiko ist moderat, weil viele Tools OpenTelemetry-Traces exportieren. Eigentümerwechsel sollten trotzdem eingeplant werden: 2026 gingen [Langfuse an ClickHouse](https://langfuse.com/blog/joining-clickhouse) und [Arize an Dynatrace](https://www.dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize/). Die Lücke zwischen Demo und Produktion ist auf dieser Schicht besonders groß.
 
-> [!TIP] Fazit<br>
-> Aktuelle Evaluierungswerkzeuge sind am stärksten für Einzelrunden- und Werkzeugaufruf-Bewertungen. Multi-Agenten-Bewertung und Long-Horizon-Task-Assessment sind ungelöste Probleme — wer diese Anforderungen hat, braucht eine maßgeschneiderte Evaluierungsinfrastruktur.
+> [!TIP] Evaluierungsschicht<br>
+> Aktuelle Werkzeuge bewerten Werkzeugaufrufe und einzelne Gesprächsrunden, LangSmith auch [ganze Gespräche](https://docs.langchain.com/langsmith/online-evaluations-multi-turn). Für Multi-Agenten-Systeme und Aufgaben mit sehr vielen Schritten (Long-Horizon Tasks) gibt es noch keine etablierte Standardlösung. Dort ist meist eine eigene Evaluierungsinfrastruktur nötig.
 
 ---
 
 ## Schicht 6: Leitplanken & Sicherheit
 
-Wie der Agent davon abgehalten wird, Dinge zu tun, die er nicht sollte — Eingaben filtern, Toolaufrufe autorisieren und Ausgaben validieren.
+Diese Schicht verhindert unerwünschte Aktionen: Eingaben werden gefiltert, Tool-Aufrufe autorisiert und Ausgaben validiert.
 
-Dies ist die am wenigsten ausgereifte Schicht im Stack. Es gibt kein dominantes Rahmenwerk, keine etablierten Muster. Im Jahr 2024 bedeuteten Leitplanken Ein-/Ausgabefilter bei einem Modell. Im Jahr 2026 ruft der Agent Werkzeuge auf, gibt Geld aus und ergreift Maßnahmen — Leitplanken bedeuten jetzt, Werkzeugaufrufe zu autorisieren, Ratenbegrenzungen durchzusetzen und zu validieren, was der Agent tatsächlich getan hat. OWASP veröffentlichte die MCP Top 10 (Beta) als erste echte Sicherheitscheckliste für tool-verbundene Agenten. Das Zustandsproblem: Leitplanken müssen wissen, was der Agent gerade tut, um zu entscheiden, was er als Nächstes nicht tun sollte — das erfordert Echtzeit-Statusverfolgung. Das Lock-in-Risiko ist gering (individuelle Richtlinien, selbst geschrieben). Die Demo-Produktions-Lücke ist unendlich: die Demo hat keine Schutzmechanismen, weil niemand versucht, sie zu zerstören.
+Diese Schicht ist die am wenigsten ausgereifte im Stack. Es gibt noch kein dominantes Framework und nur wenige breit etablierte Muster. 2024 bedeuteten Leitplanken oft Ein- und Ausgabefilter bei einem Modell. 2026 ruft ein Agent Werkzeuge auf, verändert Daten und startet Prozesse. Leitplanken müssen deshalb Tool-Aufrufe autorisieren, ihre Häufigkeit begrenzen und prüfen, was der Agent tatsächlich getan hat. Dafür müssen sie zur Laufzeit verfolgen, was er gerade tut. Als Sicherheitscheckliste eignen sich die [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/). Speziell für MCP gibt es die [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/), die noch im Beta-Stadium sind.
 
-> [!TIP] Fazit<br>
-> Bei Multi-Agenten-Workflows, bei denen Agenten sich gegenseitig delegieren, ist die Leitplanken-Propagation über Agentengrenzen hinweg ein ungelöstes Problem. Es braucht benutzerdefinierte Autorisierungslogik.
+NeMo Guardrails kann in [Version 0.25.0](https://docs.nvidia.com/nemo/guardrails/latest/about/release-notes.html) auch Argumente und Ergebnisse einzelner Tool-Aufrufe prüfen. Die ältere `LLMRails`-Engine und Colang gelten als veraltet und sollen frühestens mit Version 0.27.0 entfallen. Neue Projekte sollten darauf nicht mehr aufbauen.
+
+Das Lock-in-Risiko ist bei selbst geschriebenen Richtlinien gering. Die Lücke zwischen Demo und Produktion ist sehr groß, weil Demos meist ohne Schutzmechanismen laufen.
+
+> [!TIP] Sicherheitsschicht<br>
+> Wenn Agenten Aufgaben aneinander delegieren, werden Leitplanken nicht automatisch weitergegeben. Dafür gibt es noch keine allgemeine Lösung, die Autorisierung muss selbst entwickelt werden.
 
 ---
 
 ## Stack nach Anwendungstyp
 
-Der Anwendungstyp bestimmt, in welche Schichten investiert wird und welche Werkzeuge jeweils gewählt werden:
+Der Anwendungstyp bestimmt, welche Schichten Aufwand brauchen und welche Werkzeuge infrage kommen:
 
 ```mermaid
 flowchart TD
@@ -200,24 +204,24 @@ class T1,T2,T3,T4 target;
 
 ---
 
-## Cheat Sheet
+## Schichten im Vergleich
 
-| Schicht | Zustandsverwaltung | Lock-in-Risiko | Demo → Prod Gap |
+| Schicht | Zustandsverwaltung | Lock-in-Risiko | Lücke Demo → Produktion |
 |---|---|---|---|
 | **Models & Inference** | Keine. Zustandslose API-Aufrufe. | Hoch (closed) / Niedrig (open-weight) | Kleinste |
 | **Protocols & Tools** | Keine. Aufruf und Antwort. | Niedrig. MCP ist offen. | Mittel. Sicherheit ist die Lücke. |
-| **Memory & Knowledge** | Höchste. Das IST die State Layer. | Mittel. pgvector ist portabel. | Groß. Kontextfenster maskieren es. |
-| **Frameworks & SDKs** | Kommt auf das Lager an. SDKs abstrahieren es. | Höchste. Code portiert nicht. | Groß. Fehler nur in Prod. |
-| **Eval & Observability** | Jeden Schritt tracen oder blind debuggen. | Moderat. OTel hilft. | Größte. Die meisten haben null Evals. |
-| **Guardrails & Safety** | Muss selbst gebaut werden. | Niedrig. Eigener Policy-Code. | Unendlich. Demos haben keine. |
+| **Memory & Knowledge** | Höchste. Hier liegt der Zustand. | Mittel. pgvector ist portabel. | Groß. Kurze Demos verdecken sie. |
+| **Frameworks & SDKs** | Je nach Framework unterschiedlich. | Höchste. Code ist kaum übertragbar. | Groß. Fehler zeigen sich erst im Betrieb. |
+| **Eval & Observability** | Jeder Schritt sollte im Trace stehen. | Moderat. OpenTelemetry hilft. | Sehr groß. Regressionen bleiben leicht unentdeckt. |
+| **Guardrails & Safety** | Muss selbst gebaut werden. | Niedrig. Eigener Policy-Code. | Sehr groß. Demos haben meist keine. |
 
 ---
 
-## Das große Ganze
+## Schichten im Betrieb
 
-Teams, die produktionsreife GenAI-Anwendungen erfolgreich ausliefern, haben drei Dinge gemeinsam: Sie führen bei jedem Einsatz Bewertungen durch, nicht einmal pro Quartal. Ihre Leitplanken sitzen auf der Werkzeugaufruf-Ebene, nicht auf der Ausgangsebene. Ihre Speicherarchitektur wurde bewusst entworfen — nicht von dem übernommen, was das Framework standardmäßig verwendet.
+Für den Betrieb braucht es regelmäßige Evaluation bei jedem Einsatz, Leitplanken direkt an den Werkzeugaufrufen und eine bewusst gewählte Speicherarchitektur. Die Voreinstellung eines Frameworks reicht dafür nicht immer aus.
 
-Der Stack wird sich konsolidieren. Provider-SDKs integrieren bereits Speicher, Tool-Calling und grundlegende Evaluierung in eine einzige API. Anfang 2027 werden die meisten Teams jede Schicht nicht mehr separat bauen. Aber auch dann muss bekannt sein, welche Schicht ausgefallen ist, wenn etwas in der Produktion ausfällt — dafür ist dieses Dokument da.
+Anbieter und Frameworks verändern ihre Schnittstellen laufend, und Provider-SDKs übernehmen zunehmend Aufgaben mehrerer Schichten. Bei einer Störung hilft die Schichtentrennung trotzdem, die Ursache einzugrenzen: Modell, Tool, Speicher, Orchestrierung oder Evaluation.
 
 ---
 
@@ -232,6 +236,6 @@ Der Stack wird sich konsolidieren. Provider-SDKs integrieren bereits Speicher, T
 
 ---
 
-**Version:** 1.0<br>
-**Stand:** Mai 2026<br>
+**Version:** 1.1<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** Generative KI. Verstehen. Anwenden. Gestalten.

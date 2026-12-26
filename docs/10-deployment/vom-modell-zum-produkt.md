@@ -222,7 +222,7 @@ Diese Architektur ist nicht wegen der Anzahl der Bausteine produktionsreif. Sie 
 
 ## Alternativen
 
-LangChain ist nicht immer die beste Wahl. LlamaIndex ist stark, wenn die Anwendung fast vollständig um Daten, Indizes und Retrieval kreist. Haystack passt gut zu Enterprise-Search-Szenarien. Semantic Kernel liegt nahe, wenn .NET und Azure den Stack bestimmen. CrewAI und AutoGen adressieren Multi-Agent-Muster mit anderen Abstraktionen.
+LangChain ist nicht immer die beste Wahl. LlamaIndex ist stark, wenn die Anwendung fast vollständig um Daten, Indizes und Retrieval kreist. Haystack passt gut zu Enterprise-Search-Szenarien. Das [Microsoft Agent Framework](https://github.com/microsoft/agent-framework), Nachfolger von Semantic Kernel und AutoGen, liegt nahe, wenn .NET und Azure den Stack bestimmen. CrewAI adressiert Multi-Agent-Muster mit anderen Abstraktionen.
 
 Entscheidend ist nicht die Anzahl der Frameworks, sondern der dominante Engpass. Wenn Datenaufbereitung und Retrievalqualität das Problem sind, löst ein Agent-Framework wenig. Wenn Tool-Orchestrierung, Freigaben und lange Laufzeiten im Vordergrund stehen, reicht ein reines RAG-Framework nicht aus.
 
@@ -275,6 +275,6 @@ Der Weg vom Modell zur Anwendung führt über Architektur. LangChain macht Agent
 
 ---
 
-**Version:** 1.2<br>
-**Stand:** November 2026<br>
+**Version:** 1.3<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** Generative KI. Verstehen. Anwenden. Gestalten.
