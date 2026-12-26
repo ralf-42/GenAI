@@ -37,11 +37,11 @@ has_toc: true
 
 
 
-Sprachmodelle sind stark im Formulieren, Zusammenfassen und Interpretieren von Text. Sie haben aber klare Grenzen. Sie kennen nicht automatisch aktuelle Informationen, können nicht zuverlässig rechnen, greifen nicht selbst auf Dateien zu und führen keine Aktionen in externen Systemen aus. Genau an dieser Stelle beginnt Tool Use.
+Sprachmodelle sind stark im Formulieren, Zusammenfassen und Interpretieren von Text. Sie kennen aber nicht automatisch aktuelle Informationen, können nicht zuverlässig rechnen, greifen nicht selbst auf Dateien zu und führen keine Aktionen in externen Systemen aus.
 
 
 
-Werkzeuge erweitern die Fähigkeiten eines Modells über reines Sprachwissen hinaus. Das Modell entscheidet, ob ein Werkzeug gebraucht wird und welche Parameter dafür sinnvoll sind. Der eigentliche Aufruf wird danach von der Anwendung oder dem Agentensystem ausgeführt.
+Diese Lücken lassen sich mit Werkzeugen schließen. Das Modell entscheidet, ob ein Werkzeug gebraucht wird und welche Parameter dafür sinnvoll sind. Den eigentlichen Aufruf führt danach die Anwendung oder das Agentensystem aus.
 
 
 
@@ -63,11 +63,11 @@ Werkzeuge erweitern die Fähigkeiten eines Modells über reines Sprachwissen hin
 
 
 
-Ein Assistent soll die Anfrage `Multipliziere 7 mit 8` beantworten. Ohne Tool könnte das Modell korrekt antworten, aber die Antwort wäre nicht verlässlich aus einer kontrollierten Operation abgeleitet. Mit Tool Use erkennt das Modell, dass eine Berechnung nötig ist, erzeugt einen Aufruf an ein Rechenwerkzeug und nutzt das Ergebnis danach in der Antwort.
+Ein Assistent soll die Anfrage `Multipliziere 7 mit 8` beantworten. Ohne Tool könnte das Modell zwar korrekt antworten, die Antwort wäre aber nicht verlässlich aus einer kontrollierten Operation abgeleitet. Mit Tool Use erkennt das Modell, dass eine Berechnung nötig ist, erzeugt einen Aufruf an ein Rechenwerkzeug und nutzt das Ergebnis danach in der Antwort.
 
 
 
-Genau dieses Muster skaliert später auf realere Fälle: Datenbankabfragen, Websuche, Dateilesen oder Freigabeprozesse.
+Datenbankabfragen, Websuche, Dateilesen oder Freigabeprozesse folgen später demselben Muster.
 
 
 
@@ -75,7 +75,7 @@ Genau dieses Muster skaliert später auf realere Fälle: Datenbankabfragen, Webs
 
 
 
-Function Calling ist der Mechanismen, mit dem ein Modell strukturiert angibt, welches Tool mit welchen Parametern ausgeführt werden soll. Das Modell formuliert also nicht nur freien Text, sondern einen maschinenlesbaren Aufruf.
+Function Calling ist der Mechanismus, mit dem ein Modell strukturiert angibt, welches Tool mit welchen Parametern ausgeführt werden soll. Statt freien Texts erzeugt das Modell einen maschinenlesbaren Aufruf.
 
 
 
@@ -136,7 +136,7 @@ sequenceDiagram
 
 
 
-Für das Modell ist ein Tool letztlich ein Schema mit Name, Beschreibung und Parametern. Anhand dieser Informationen entscheidet es, ob ein Tool passt.
+Für das Modell ist ein Tool ein Schema mit Name, Beschreibung und Parametern. Anhand dieser Informationen entscheidet es, ob ein Tool passt.
 
 
 
@@ -149,7 +149,7 @@ Für das Modell ist ein Tool letztlich ein Schema mit Name, Beschreibung und Par
 
 
 
-**Typischer Fehler:** Zu denken, dass das Modell damit bereits sicher und korrekt gehandelt hat. In Wahrheit beginnt Sicherheit erst bei Validierung, Begrenzung und kontrollierter Ausführung.
+**Typischer Fehler:** Zu denken, dass das Modell damit bereits sicher und korrekt gehandelt hat. Sicherheit entsteht erst durch Validierung, Begrenzung und kontrollierte Ausführung.
 
 
 
@@ -157,7 +157,7 @@ Für das Modell ist ein Tool letztlich ein Schema mit Name, Beschreibung und Par
 
 
 
-Ein Tool ist mehr als eine technische Funktion. Für das Modell ist vor allem das sichtbare Schema relevant: Name, Beschreibung, Parameter und erwartete Rückgabe. Die konkrete Implementierung kann sich je nach Framework ändern; das architektonische Prinzip bleibt gleich.
+Für das Modell zählt vor allem das sichtbare Schema eines Tools: Name, Beschreibung, Parameter und erwartete Rückgabe. Die konkrete Implementierung kann sich je nach Framework ändern, das architektonische Prinzip bleibt gleich.
 
 
 
@@ -189,7 +189,7 @@ def search_documents(query: str, max_results: int = 5) -> str:
 
 
 
-Dieses Minimalprinzip zeigt bereits zwei Grundregeln: Das Tool-Schema ist eine Spezifikation, und die Beschreibung ist Steuerungsinformation für das Modell.
+Zwei Grundregeln sind hier bereits sichtbar: Das Tool-Schema ist eine Spezifikation, und die Beschreibung ist Steuerungsinformation für das Modell.
 
 
 
@@ -197,7 +197,7 @@ Dieses Minimalprinzip zeigt bereits zwei Grundregeln: Das Tool-Schema ist eine S
 
 
 
-Das Modell wählt ein Tool nicht aufgrund des internen Codes, sondern auf Basis von Name, Beschreibung und Parametern. Eine schlechte Beschreibung führt deshalb oft zu falscher oder ausbleibender Tool-Nutzung, selbst wenn die Implementierung technisch korrekt ist.
+Den internen Code sieht das Modell nicht; die Wahl eines Tools beruht auf Name, Beschreibung und Parametern. Eine schlechte Beschreibung führt deshalb oft zu falscher oder ausbleibender Tool-Nutzung, selbst wenn die Implementierung technisch korrekt ist.
 
 
 
@@ -217,7 +217,7 @@ In der Praxis relevant, wenn mehrere ähnliche Tools verfügbar sind und das Mod
 
 
 
-Sobald ein Agent mehrere ähnliche Werkzeuge verwaltet, entsteht leicht Tool-Overlap. Zwei Tools "suchen" beide etwas, aber in unterschiedlichen Datenräumen. Ohne klare Ausschlüsse kann das Modell schwer entscheiden, welches Werkzeug gemeint ist.
+Sobald ein Agent mehrere ähnliche Werkzeuge verwaltet, überschneiden sich deren Aufgaben leicht (Tool-Overlap). Zwei Tools "suchen" dann beide etwas, aber in unterschiedlichen Datenräumen. Ohne klare Ausschlüsse kann das Modell schwer entscheiden, welches Werkzeug gemeint ist.
 
 
 
@@ -230,7 +230,7 @@ Sobald ein Agent mehrere ähnliche Werkzeuge verwaltet, entsteht leicht Tool-Ove
 
 
 
-Gerade bei Agenten mit vielen Tools ist diese Negativabgrenzung kein Zusatz, sondern ein wichtiges Architekturmittel. Sie reduziert Fehlgriffe des Modells deutlich.
+Bei Agenten mit vielen Tools gehört diese Negativabgrenzung zum Architekturentwurf. Sie reduziert Fehlgriffe des Modells deutlich.
 
 
 
@@ -261,7 +261,7 @@ Ohne klares Schema weiß das Modell nicht zuverlässig, welche Parameter es lief
 
 
 
-Bei produktionsnäheren Tools reicht eine einfache Beschreibung oft nicht aus. Dann wird ein explizites Datenmodell zur eigentlichen Spezifikations-Schicht. Es definiert zugleich das Schema, validiert die Eingaben und macht Übergaben zwischen Komponenten konsistent.
+Bei produktionsnäheren Tools reicht eine einfache Beschreibung oft nicht aus. Die Spezifikation übernimmt dann ein explizites Datenmodell: Es definiert das Schema, validiert die Eingaben und macht Übergaben zwischen Komponenten konsistent.
 
 
 
@@ -274,7 +274,7 @@ Bei produktionsnäheren Tools reicht eine einfache Beschreibung oft nicht aus. D
 
 
 
-Der Vorteil liegt darin, dass Schema und Validierung nicht auseinanderdriften. Genau deshalb ist eine explizite Spezifikations-Schicht für höherwertige Tool-Schnittstellen oft sinnvoll.
+Schema und Validierung stammen damit aus derselben Definition und driften nicht auseinander. Für höherwertige Tool-Schnittstellen ist eine explizite Spezifikations-Schicht deshalb oft sinnvoll.
 
 
 
@@ -282,7 +282,7 @@ Der Vorteil liegt darin, dass Schema und Validierung nicht auseinanderdriften. G
 
 
 
-Ein Tool kann fehlschlagen: Datei nicht gefunden, Datenbank nicht erreichbar, Eingabe ungültig. Gute Tools liefern deshalb nicht nur einen Absturz, sondern eine verständliche Rückmeldung, mit der der Agent weiterarbeiten kann.
+Ein Tool kann fehlschlagen: Datei nicht gefunden, Datenbank nicht erreichbar, Eingabe ungültig. Gute Tools liefern deshalb statt eines Absturzes eine verständliche Rückmeldung, mit der der Agent weiterarbeiten kann.
 
 
 
@@ -317,7 +317,7 @@ def search_database(query: str) -> str:
 
 
 
-**Typischer Fehler:** Nur einen technischen Fehlerstring zurückzugeben. Ein Agent braucht eine informative Fehlermeldung, sonst kann er weder sinnvoll erklären noch sinnvoll weiterfragen.
+**Typischer Fehler:** Nur einen technischen Fehlerstring zurückzugeben. Ein Agent braucht eine informative Fehlermeldung, sonst kann er den Fehler weder erklären noch gezielt nachfragen.
 
 
 
@@ -325,7 +325,7 @@ def search_database(query: str) -> str:
 
 
 
-Was ein Werkzeug zurückgibt, ist nicht automatisch das, was in den Agenten-Kontext fließen sollte. Rohe API-Antworten enthalten oft Statusfelder, verschachtelte Metadaten oder große Mengen irrelevanter Daten. Fließt all das ungefiltert in das Kontextfenster, verbraucht es Token, kann das Modell ablenken und erhöht das Risiko, dass nachfolgende Entscheidungen auf Nebeninformationen statt auf dem Kern basieren.
+Nicht alles, was ein Werkzeug zurückgibt, gehört in den Agenten-Kontext. Rohe API-Antworten enthalten oft Statusfelder, verschachtelte Metadaten oder große Mengen irrelevanter Daten. Fließt all das ungefiltert in das Kontextfenster, verbraucht es Token, kann das Modell ablenken und erhöht das Risiko, dass nachfolgende Entscheidungen auf Nebeninformationen statt auf dem Kern basieren.
 
 
 
@@ -368,7 +368,7 @@ def search_web(query: str) -> str:
 
 
 
-Das Filterverhalten gehört zur Tool-Implementierung, nicht zur Prompt-Gestaltung. Eine saubere Abgrenzung zwischen dem, was die externe API liefert, und dem, was der Agent für seine Entscheidung braucht, ist Teil des Harness-Designs.
+Gefiltert wird in der Tool-Implementierung, nicht im Prompt. Die Abgrenzung zwischen dem, was die externe API liefert, und dem, was der Agent für seine Entscheidung braucht, ist Teil des Harness-Designs.
 
 
 
@@ -390,7 +390,7 @@ Bevor ein Tool an einen Agenten gebunden wird, sollte es einzeln geprüft werden
 
 
 
-Gerade in Entwicklerprojekten spart dieser Zwischenschritt viel Zeit, weil unklare Schemata oder fehlerhafte Parameter nicht erst im Agentenverbund auffallen.
+Das spart viel Zeit, weil unklare Schemata oder fehlerhafte Parameter nicht erst im Agentenverbund auffallen.
 
 
 
@@ -398,7 +398,7 @@ Gerade in Entwicklerprojekten spart dieser Zwischenschritt viel Zeit, weil unkla
 
 
 
-Sobald Werkzeuge definiert sind, können sie an ein Modell oder einen Agenten gebunden werden. Das Modell entscheidet dann selbst, ob ein Tool sinnvoll ist. Wichtig ist: Die Tool-Absicht ist noch keine Tool-Ausführung. Erst die Agentenlaufzeit oder Anwendung validiert und führt den Aufruf wirklich aus.
+Sobald Werkzeuge definiert sind, können sie an ein Modell oder einen Agenten gebunden werden. Das Modell entscheidet dann selbst, ob ein Tool sinnvoll ist. Die Tool-Absicht ist aber noch keine Tool-Ausführung. Erst die Agentenlaufzeit oder Anwendung validiert und führt den Aufruf wirklich aus.
 
 
 
@@ -442,7 +442,7 @@ response = agent.invoke(
 
 
 
-Diese Trennung ist zentral für Debugging und Sicherheit.
+Für Debugging und Sicherheit ist diese Trennung wichtig.
 
 
 
@@ -522,7 +522,7 @@ Nicht geeignet, wenn Tool-Auswahl generell durch Zwang gesteuert wird. Erzwungen
 
 
 
-In der Praxis relevant, wenn ein Agent auf viele Werkzeuge zugreifen soll, diese aber nicht alle gleichzeitig braucht. Statt alle Tools auf einmal bereitzustellen, kann man dem Agenten zunächst nur wenige, klar beschriebene Einstiegs-Tools geben. Die vollständigen Parameter-Beschreibungen oder spezialisierte Werkzeuge werden erst dann in den Kontext injiziert, wenn der Agent durch einen ersten Tool-Aufruf signalisiert, in welche Richtung er arbeitet.
+In der Praxis relevant, wenn ein Agent auf viele Werkzeuge zugreifen soll, diese aber nicht alle gleichzeitig braucht. Statt alle Tools auf einmal bereitzustellen, erhält der Agent zunächst nur wenige, klar beschriebene Einstiegs-Tools. Die vollständigen Parameter-Beschreibungen oder spezialisierte Werkzeuge werden erst dann in den Kontext injiziert, wenn der Agent durch einen ersten Tool-Aufruf signalisiert, in welche Richtung er arbeitet.
 
 
 
@@ -571,7 +571,7 @@ domain_tools: dict[str, list] = {"suche": [search_documents], "export": [export_
 
 
 
-Dieses Prinzip reduziert den Token-Verbrauch, verringert mehrdeutige Tool-Auswahlen und macht das Debugging einfacher.
+Das reduziert den Token-Verbrauch, verringert mehrdeutige Tool-Auswahlen und macht das Debugging einfacher.
 
 
 
@@ -579,11 +579,11 @@ Dieses Prinzip reduziert den Token-Verbrauch, verringert mehrdeutige Tool-Auswah
 
 
 
-Für einen ersten Agenten reichen meist **wenige, klar benannte Werkzeuge** mit guten Beschreibungen, klaren Schemata und sauberer Fehlerbehandlung. Zu viele Tools auf einmal überfordern nicht nur das Modell, sondern auch das eigene Debugging. Ein kleines, klar abgegrenztes Toolset ist fast immer der bessere Start.
+Für einen ersten Agenten reichen meist **wenige, klar benannte Werkzeuge** mit guten Beschreibungen, klaren Schemata und sauberer Fehlerbehandlung. Zu viele Tools auf einmal überfordern das Modell und erschweren das eigene Debugging.
 
 
 
-Entwickler unterschätzen oft, dass Tool Use nicht nur neue Fähigkeiten bringt, sondern auch neue Verantwortung. Sobald ein Agent lesen, suchen, schreiben oder externe Systeme verändern kann, wird Tool-Design zur Sicherheitsfrage.
+Mit den neuen Fähigkeiten wächst auch die Verantwortung. Sobald ein Agent lesen, suchen, schreiben oder externe Systeme verändern kann, wird Tool-Design zur Sicherheitsfrage.
 
 
 

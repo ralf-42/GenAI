@@ -23,13 +23,13 @@ has_toc: true
 
 ---
 
-## Einleitung: Die Neuvermessung der digitalen Weltordnung
+## Einleitung
 
-In der ersten Dekade des 21. Jahrhunderts war das Internet noch vor allem durch die Vision eines globalen, grenzenlosen Raumes geprägt: als Sphäre der Freiheit, die sich staatlicher Kontrolle entzog und durch dezentrale Vernetzung Demokratisierung sowie Wohlstand fördern sollte. Spätestens seit den 2020er Jahren ist aus dieser utopischen Perspektive eine spürbare realpolitische Ernüchterung geworden. Der digitale Raum hat sich zu einem zentralen Austragungsort geopolitischer Rivalitäten, geoökonomischer Machtkämpfe und sicherheitspolitischer Auseinandersetzungen entwickelt. In diesem veränderten Kontext ist der Begriff der „Digitalen Souveränität“ längst aus der akademischen Nische herausgetreten und zu einem leitenden Paradigma der europäischen Technologie- und Industriepolitik geworden.
+Zu Beginn des 21. Jahrhunderts galt das Internet noch vor allem als globaler, grenzenloser Raum, der sich staatlicher Kontrolle entzog und durch dezentrale Vernetzung Demokratisierung und Wohlstand fördern sollte. Spätestens seit den 2020er Jahren ist diese Erwartung gedämpft. Im digitalen Raum werden heute geopolitische, wirtschaftliche und sicherheitspolitische Konflikte ausgetragen. „Digitale Souveränität“ ist dadurch von einem akademischen Begriff zu einem Leitbild der europäischen Technologie- und Industriepolitik geworden.
 
-Der Ausgangspunkt dafür ist auch eine grundlegende Asymmetrie: Europa verfügt über einen der größten und kaufkräftigsten Binnenmärkte der Welt und spielt eine führende Rolle in der industriellen Fertigung (Operational Technology, OT). In der digitalen Basisinfrastruktur (Information Technology, IT) ist Europa hingegen in eine tiefgreifende Abhängigkeit geraten. Ob bei Halbleitern, Cloud-Infrastrukturen, Betriebssystemen oder KI-Modellen – die Wertschöpfungsketten werden vielfach von Hyperscalern aus den USA und Hardware-Giganten aus Asien dominiert. Diese Abhängigkeit ist nicht mehr nur ein wirtschaftlicher Nachteil, sondern ein systemisches Risiko: für die staatliche Handlungsfähigkeit, für die Sicherheit kritischer Infrastrukturen und für die demokratische Selbstbestimmung.
+Ausgangspunkt ist ein Ungleichgewicht: Europa verfügt über einen der größten und kaufkräftigsten Binnenmärkte der Welt und ist in der industriellen Fertigung (Operational Technology, OT) führend. In der digitalen Basisinfrastruktur (Information Technology, IT) ist es dagegen stark abhängig. Bei Halbleitern, Cloud-Infrastrukturen, Betriebssystemen und KI-Modellen dominieren vielfach Hyperscaler aus den USA und Hardware-Konzerne aus Asien. Das ist wirtschaftlich nachteilig und gefährdet auch die staatliche Handlungsfähigkeit, die Sicherheit kritischer Infrastrukturen und die demokratische Selbstbestimmung.
 
-Für generative KI wird digitale Souveränität besonders greifbar. Eine GenAI-Anwendung hängt häufig gleichzeitig von Modellanbieter, Cloud-Infrastruktur, Embedding-Modell, Vektordatenbank, Logging, Tracing, Datenresidenz (geografischer Speicherort der Daten) und API-Verträgen ab. Souveränität bedeutet deshalb nicht zwingend, jede Komponente selbst zu betreiben. Entscheidend ist vielmehr, bewusst steuern zu können, welche Daten und Funktionen in welcher Umgebung verarbeitet werden – und wie ein Wechsel des Anbieters auch tatsächlich möglich bleibt.
+Bei generativer KI lässt sich das konkret zeigen. Eine GenAI-Anwendung hängt häufig gleichzeitig von Modellanbieter, Cloud-Infrastruktur, Embedding-Modell, Vektordatenbank, Logging, Tracing, Datenresidenz (geografischer Speicherort der Daten) und API-Verträgen ab. Souveränität bedeutet deshalb nicht zwingend, jede Komponente selbst zu betreiben. Es muss aber steuerbar sein, welche Daten und Funktionen in welcher Umgebung verarbeitet werden, und ein Anbieterwechsel muss tatsächlich möglich bleiben.
 
 ```mermaid
 graph TD
@@ -56,19 +56,19 @@ graph TD
     class OPS output;
 ```
 
-## Konzeptionelle Grundlagen und Begriffsbestimmung
+## Grundlagen und Begriffe
 
-### Genese und Definition: Mehr als nur ein Schlagwort
+### Herkunft und Definition
 
-Der Begriff der Souveränität geht auf die Staatsrechtslehre des 16. Jahrhunderts zurück (Jean Bodin). Im westfälischen System bezeichnete er die höchste, unteilbare Gewalt eines Staates nach innen sowie seine Unabhängigkeit nach außen. Die Übertragung auf den digitalen Raum ist jedoch besonders anspruchsvoll, weil Datenströme und Infrastrukturen territoriale Grenzen weder physisch noch logisch von selbst respektieren.
+Der Begriff der Souveränität geht auf die Staatsrechtslehre des 16. Jahrhunderts zurück (Jean Bodin). Im westfälischen System bezeichnete er die höchste, unteilbare Gewalt eines Staates nach innen sowie seine Unabhängigkeit nach außen. Auf den digitalen Raum lässt sich das nur schwer übertragen, weil Datenströme und Infrastrukturen territoriale Grenzen weder physisch noch logisch von selbst respektieren.
 
-In der aktuellen Debatte wird Digitale Souveränität meist als die Fähigkeit verstanden, selbstbestimmt im digitalen Raum zu handeln und zu entscheiden. Der Branchenverband Bitkom beschreibt dies als die Kompetenz, die digitale Transformation aktiv mitzugestalten – statt sie nur passiv „über sich ergehen zu lassen“.1 Das setzt voraus, dass Akteure ihre Daten kontrollieren, die genutzten Infrastrukturen absichern und zwischen Anbietern wechseln können, ohne in eine Abhängigkeit („Vendor Lock-in“) zu geraten.
+In der aktuellen Debatte wird Digitale Souveränität meist als die Fähigkeit verstanden, selbstbestimmt im digitalen Raum zu handeln und zu entscheiden. Der Branchenverband Bitkom beschreibt dies als die Kompetenz, die digitale Transformation aktiv mitzugestalten, statt sie nur passiv „über sich ergehen zu lassen“.1 Das setzt voraus, dass Akteure ihre Daten kontrollieren, die genutzten Infrastrukturen absichern und zwischen Anbietern wechseln können, ohne in eine Abhängigkeit („Vendor Lock-in“) zu geraten.
 
-Das Bundesministerium für Wirtschaft und Klimaschutz (BMWK) sowie verschiedene europäische Institutionen heben zudem die Dimension der „Vertrauenswürdigkeit“ hervor. In diesem Verständnis bedeutet Souveränität nicht nur funktionierende Systeme, sondern auch Systeme ohne Hintertüren („Backdoors“), die fremde Staaten für Spionage oder Sabotage nutzen könnten. Die „Berliner Erklärung zur Digitalen Gesellschaft und wertorientierter digitaler Verwaltung“ vom Dezember 2020 und ihre Nachfolgedokumente – darunter die Deklaration vom November 2025 – betonen, dass digitale Souveränität kein Selbstzweck ist, sondern dem Erhalt demokratischer Werte und zugleich der Wettbewerbsfähigkeit dient.2
+Das Bundesministerium für Wirtschaft und Klimaschutz (BMWK) sowie verschiedene europäische Institutionen betonen außerdem die „Vertrauenswürdigkeit“. Systeme müssen demnach funktionieren und zugleich frei von Hintertüren („Backdoors“) sein, die fremde Staaten für Spionage oder Sabotage nutzen könnten. Die „Berliner Erklärung zur Digitalen Gesellschaft und wertorientierter digitaler Verwaltung“ vom Dezember 2020 und ihre Nachfolgedokumente – darunter die Deklaration vom November 2025 – nennen als Zweck den Erhalt demokratischer Werte und die Wettbewerbsfähigkeit.2
 
 ### Abgrenzung: Souveränität, Autonomie und Autarkie
 
-Eine saubere Trennung der Begriffe ist wichtig, um Fehlinterpretationen zu vermeiden – gerade weil der Vorwurf des Protektionismus in der Debatte schnell mitschwingt. Forschung und politische Praxis ordnen die Themen häufig über drei Kernbegriffe, die in der Praxis oft fälschlich als Synonyme behandelt werden 3:
+Drei Begriffe werden in der Praxis oft fälschlich als Synonyme behandelt. Forschung und politische Praxis unterscheiden sie, auch weil in der Debatte schnell der Vorwurf des Protektionismus mitschwingt 3:
 
 1. Digitale Souveränität (Rechts- und Herrschaftsanspruch):
    Das ist der normative und rechtliche Aspekt. Gemeint ist der Anspruch und die Fähigkeit eines Staates oder Individuums, Regeln für den digitalen Raum durchzusetzen. Für die EU bedeutet das beispielsweise, die Datenschutz-Grundverordnung (DSGVO) auch gegenüber nicht-europäischen Konzernen wirksam durchzusetzen. In diesem Sinne geht es um die Möglichkeit, Recht zu setzen und anzuwenden.
@@ -92,27 +92,27 @@ classDef stop fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d;
 class X stop;
 ```
 
-### Das Spannungsfeld: Kontrolle versus Leistungsfähigkeit
+### Kontrolle und Leistungsfähigkeit
 
-Ein häufig genutztes Einordnungsmodell macht die Spannung zwischen **Kontrolle** und **Leistungsfähigkeit** sichtbar. In der Praxis stehen Entscheidungsträger oft vor einem Dilemma:
+Ein häufig genutztes Einordnungsmodell macht die Spannung zwischen **Kontrolle** und **Leistungsfähigkeit** sichtbar. Entscheidungsträger müssen oft zwischen beiden abwägen:
 
 * **Fokus auf Leistungsfähigkeit (Performance/Innovation):** Wer auf globale Hyperscaler wie AWS, Azure oder Google Cloud setzt, erhält Zugriff auf die modernsten Features für generative KI, globale Skalierbarkeit und zahlreiche PaaS-Dienste. Der Preis kann jedoch sein, dass Datenlokation, Metadatenzugriff und damit auch Abhängigkeiten von ausländischer Jurisdiktion (etwa durch den US CLOUD Act) weniger steuerbar sind. Das führt in die *Fremdbestimmung*.6
 * **Fokus auf Kontrolle (Sicherheit/Compliance):** Eigene Rechenzentren zu betreiben oder ausschließlich auf lokal kontrollierte Anbieter zu setzen, verspricht maximale Steuerbarkeit und Rechtskonformität. Allerdings sind damit meist höhere Kosten, eine geringere Innovationsgeschwindigkeit und weniger verfügbares Funktionsspektrum verbunden. Ein zu starker Fokus auf Kontrolle kann in Richtung *Autarkie* und Isolation kippen.
 
-„Digitale Selbstbestimmung“ (oder „True Sovereignty“) zielt darauf, einen pragmatischen Mittelweg zu finden – den „Sweet Spot“. Dieser soll sich durch Ansätze wie Verschlüsselung mit externem Key Management, Open Source und Multi-Cloud-Strategien erreichen lassen: externe Leistungsfähigkeit nutzen, ohne die ultimative Kontrolle vollständig aufzugeben.6
+„Digitale Selbstbestimmung“ (oder „True Sovereignty“) sucht einen pragmatischen Mittelweg, den „Sweet Spot“. Dieser soll sich durch Ansätze wie Verschlüsselung mit externem Key Management, Open Source und Multi-Cloud-Strategien erreichen lassen: externe Leistungsfähigkeit nutzen, ohne die ultimative Kontrolle vollständig aufzugeben.6
 
 ## Dimensionen, Kategorien und Schichtenmodelle
 
-Damit digitale Souveränität praktisch umsetzbar wird, muss das zunächst abstrakte Konzept in konkrete technische und organisatorische Ebenen übersetzt werden. In der Literatur und in Strategiepapieren – unter anderem von Acatech, Bitkom und dem BMI – findet sich hierfür häufig ein Schichtenmodell, das vom physikalischen Fundament bis zur Anwendungsebene reicht.8
+Für die praktische Umsetzung wird digitale Souveränität in technische und organisatorische Ebenen zerlegt. In der Literatur und in Strategiepapieren, unter anderem von Acatech, Bitkom und dem BMI, findet sich dafür häufig ein Schichtenmodell, das vom physikalischen Fundament bis zur Anwendungsebene reicht.8
 
 ### Die technologischen Schichten (Der Tech-Stack)
 
 #### Schicht 1: Infrastruktur und Hardware (Physical Layer)
 
-Diese Schicht bildet das Fundament digitaler Souveränität. Ohne Kontrolle über die physikalische Grundlage lässt sich Software-Souveränität nur schwer realistisch erreichen.
+Ohne Kontrolle über die physikalische Grundlage lässt sich Software-Souveränität nur schwer erreichen.
 
 * **Komponenten:** Halbleiter (Logik- und Speicherchips), Rechenzentren, Server-Hardware, Glasfaserkabel und Netzwerkausrüstung (Antennen, Router).
-* **Status Quo:** Besonders groß ist hier die europäische Abhängigkeit. Hochleistungschips (\< 5nm Strukturbreite) stammen fast ausschließlich aus Taiwan (TSMC) oder Südkorea (Samsung) – auf Basis von US-Designs (Nvidia, Apple, AMD). Europa ist zwar bei Sensorik und Leistungselektronik stark vertreten (Infineon, Bosch, STMicroelectronics), jedoch klafft eine Lücke im High-End-Computing.5
+* **Status Quo:** Hier ist die europäische Abhängigkeit besonders groß. Hochleistungschips (\< 5nm Strukturbreite) stammen fast ausschließlich aus Taiwan (TSMC) oder Südkorea (Samsung) – auf Basis von US-Designs (Nvidia, Apple, AMD). Europa ist zwar bei Sensorik und Leistungselektronik stark vertreten (Infineon, Bosch, STMicroelectronics), jedoch klafft eine Lücke im High-End-Computing.5
 * **Kritische Aspekte:** Lieferkettenunterbrechungen (wie während der COVID-19-Pandemie) sowie geopolitische Blockaden (z. B. im Kontext des Taiwan-Konflikts) treffen diese Ebene direkt.
 
 #### Schicht 2: Konnektivität und Netzwerk (Network Layer)
@@ -120,42 +120,42 @@ Diese Schicht bildet das Fundament digitaler Souveränität. Ohne Kontrolle übe
 Auf dieser Schicht geht es um den Transport der Daten.
 
 * **Technologien:** 5G, 6G, WLAN, Satellitenkommunikation.
-* **Herausforderung:** In europäischen 4G/5G-Netzen zeigt sich eine besondere Debatte – ausgelöst durch die Dominanz chinesischer Ausrüster (Huawei, ZTE). Im Mittelpunkt steht dabei die Sorge, ausländische Akteure könnten über „Kill Switches“ kritische Infrastruktur lahmlegen oder Daten abgreifen.
+* **Herausforderung:** In europäischen 4G/5G-Netzen dominieren chinesische Ausrüster (Huawei, ZTE). Das hat die Sorge ausgelöst, ausländische Akteure könnten über „Kill Switches“ kritische Infrastruktur lahmlegen oder Daten abgreifen.
 * **Lösungsansatz:** Open RAN versucht, durch offene Schnittstellen Hardware und Software stärker voneinander zu entkoppeln. So sollen sich Komponenten verschiedener Hersteller kombinieren lassen, um Monopole aufzubrechen.9
 
 #### Schicht 3: Software und Betriebssysteme (Platform Layer)
 
-Hier werden auf der Hardware die Software und die Mechanismen bereitgestellt, die Ressourcen verwalten und nutzbar machen.
+Diese Schicht umfasst die Software und die Mechanismen, die Hardware-Ressourcen verwalten und nutzbar machen.
 
 * **Komponenten:** Betriebssysteme (Windows, Linux, Android, iOS), Virtualisierung, Container-Plattformen (Kubernetes), Cloud-Management.
 * **Abhängigkeit:** Im Client-Bereich (Desktop/Mobile) dominiert ein Duopol aus USA (Microsoft, Apple, Google). Im Server-Bereich ist Linux zwar weit verbreitet und Open Source, doch die Cloud-Plattformen, auf denen viele Services basieren, sind häufig proprietär (z. B. AWS Lambda, Azure Functions).
-* **Strategie:** Open Source Software (OSS) gilt als *der* Schlüssel zur Souveränität auf dieser Ebene: Der Quellcode ist auditierbar, wodurch versteckte Funktionen grundsätzlich ausgeschlossen werden können.8
+* **Strategie:** Open Source Software (OSS) gilt als wichtigstes Mittel für Souveränität auf dieser Ebene: Der Quellcode ist auditierbar, wodurch versteckte Funktionen grundsätzlich ausgeschlossen werden können.8
 
 #### Schicht 4: Daten und KI (Data & Algorithm Layer)
 
-Daten sind der Rohstoff, Algorithmen das Werkzeug, um daraus Wert zu schaffen.
+Diese Schicht betrifft die Daten selbst und die Algorithmen, die sie auswerten.
 
 * **Datensouveränität:** Darunter wird die Kontrolle über Erzeugung, Speicherung, Zugriff und Löschung von Daten verstanden. In diesem Bereich greifen sowohl Regulierungen wie die DSGVO als auch technische Konzepte wie Gaia-X.14
-* **Algorithmen-Souveränität:** Mit dem Aufstieg der Generativen KI (LLMs) wird diese Sub-Schicht besonders relevant. Wenn europäische Unternehmen US-Modelle (etwa GPT-5.x) einsetzen, fließen Daten ab, und zugleich geht ein Teil des Wissens über Modellarchitektur und Funktionsweise verloren. Die Forderung nach „Sovereign AI“ umfasst deshalb eigene Foundation Models sowie Trainingsinfrastrukturen.15
+* **Algorithmen-Souveränität:** Durch generative KI (LLMs) wird diese Ebene besonders relevant. Wenn europäische Unternehmen US-Modelle einsetzen, fließen Daten ab, und zugleich fehlt ein Teil des Wissens über Modellarchitektur und Funktionsweise. Die Forderung nach „Sovereign AI“ umfasst deshalb eigene Foundation Models sowie Trainingsinfrastrukturen.15
 
 ### Die Akteurs-Dimensionen (Subjekt-Perspektive)
 
-Zusätzlich zur technischen Betrachtung lässt sich Souveränität nach den jeweils betroffenen Akteuren kategorisieren – so wie es u. a. von der Bundesdruckerei und dem Kompetenzzentrum Öffentliche IT (ÖFIT) vorgeschlagen wird 10:
+Souveränität lässt sich auch nach den betroffenen Akteuren einteilen. Das schlagen u. a. die Bundesdruckerei und das Kompetenzzentrum Öffentliche IT (ÖFIT) vor 10:
 
 1. Staatliche Souveränität:
    Die Fähigkeit des Staates, seine Kernfunktionen (Exekutive, Legislative, Judikative) auch digital auszuüben. Dazu zählen sichere Behördenkommunikation, digitale Wahlen, das Steuerwesen sowie der Schutz kritischer Infrastrukturen (KRITIS). Wenn eine digitale Verwaltung auf der Cloud eines fremden Staates beruht, entsteht ein erhöhtes Erpressbarkeitsrisiko.
 2. Wirtschaftliche Souveränität:
    Die Fähigkeit von Unternehmen, ihre Geschäftsgeheimnisse zu schützen und Innovationen voranzutreiben, ohne durch Plattform-Monopole ausgebremst zu werden oder durch Datendiebstahl (Industriespionage) Schaden zu nehmen. Besonders relevant ist dies für die deutsche Exportindustrie (Automobil, Maschinenbau), die ihre Produktionsdaten (IoT) absichern muss.18
 3. Individuelle Souveränität (Zivilgesellschaft):
-   Die digitale Mündigkeit des Bürgers. Das umfasst den Datenschutz (informationelle Selbstbestimmung), aber auch die Kompetenz (Digital Literacy), digitale Werkzeuge einzuordnen und kritisch zu nutzen. Ein souveränes Individuum ist damit nicht nur „User“, also reiner Datenlieferant, sondern ein gestaltender Akteur. Initiativen zur Förderung digitaler Kompetenzen sind daher zentral, um Vertrauen in Technologien aufzubauen.16
+   Die digitale Mündigkeit des Bürgers. Das umfasst den Datenschutz (informationelle Selbstbestimmung), aber auch die Kompetenz (Digital Literacy), digitale Werkzeuge einzuordnen und kritisch zu nutzen. Ein souveränes Individuum gestaltet mit und liefert nicht nur als „User“ Daten. Initiativen für digitale Kompetenzen sind deshalb wichtig, um Vertrauen in Technologien aufzubauen.16
 
-## Reifegradmodelle: Die Messbarkeit der Souveränität
+## Reifegradmodelle: Souveränität messen
 
-Ein wichtiger Schritt der letzten Jahre ist der Übergang von abstrakten politischen Forderungen hin zu quantifizierbaren Modellen. Damit lässt sich der Grad der Souveränität als Ist-Zustand erfassen und daraus ein Soll-Zustand ableiten. Zwei Ansätze ragen dabei besonders heraus: das politische Framework der EU-Kommission sowie ein operatives Modell aus der Privatwirtschaft (Arvato Systems).
+Reifegradmodelle machen aus abstrakten politischen Forderungen messbare Kriterien. Mit ihnen lässt sich der Grad der Souveränität als Ist-Zustand erfassen und daraus ein Soll-Zustand ableiten. Zwei Ansätze sind besonders verbreitet: das politische Framework der EU-Kommission und ein operatives Modell aus der Privatwirtschaft (Arvato Systems).
 
 ### Das European Cloud Sovereignty Framework (EU-Kommission)
 
-Die Europäische Kommission hat ein detailliertes Framework entwickelt, mit dem die Souveränität von Cloud-Diensten in öffentlichen Beschaffungsverfahren bewertet werden kann. Der Ansatz definiert acht „Sovereignty Objectives“ (SOVs), die wiederum mit Gewichtungen versehen werden, sodass am Ende ein „Sovereignty Score“ berechnet werden kann.20
+Mit dem Framework der Europäischen Kommission lässt sich die Souveränität von Cloud-Diensten in öffentlichen Beschaffungsverfahren bewerten. Es definiert acht gewichtete „Sovereignty Objectives“ (SOVs), aus denen ein „Sovereignty Score“ berechnet wird.20
 
 #### Die 8 Souveränitätsziele (Sovereignty Objectives - SOVs)
 
@@ -172,7 +172,7 @@ Die Europäische Kommission hat ein detailliertes Framework entwickelt, mit dem 
 
 #### Die SEAL-Stufen (Sovereignty Effective Assurance Levels)
 
-Auf Basis der Erfüllung dieser Ziele unterscheidet das Framework fünf Reifegrade (SEAL). Sie dienen als Klassifizierungssystem und beantworten damit die Frage nach klar unterscheidbaren Reifestufen.22
+Je nachdem, wie gut diese Ziele erfüllt sind, unterscheidet das Framework fünf Reifegrade (SEAL).22
 
 1. **SEAL-0 (No Sovereignty):**
    * *Charakteristik:* Vollständige Kontrolle durch Nicht-EU-Parteien. Daten und Betrieb unterliegen ausländischer Jurisdiktion ohne wirksamen Schutz.
@@ -192,12 +192,12 @@ Auf Basis der Erfüllung dieser Ziele unterscheidet das Framework fünf Reifegra
 
 ### Das Arvato Systems Reifegradmodell
 
-Während das EU-Modell stark auf Beschaffung und Recht fokussiert ist, betrachtet das Modell von Arvato Systems Souveränität aus einer operativen Perspektive. Dabei wird Souveränität nicht als starrer Zustand verstanden, sondern als modularer Prozess, der über **sieben Hebel** gesteuert werden kann 6:
+Während das EU-Modell stark auf Beschaffung und Recht fokussiert ist, betrachtet das Modell von Arvato Systems Souveränität aus einer operativen Perspektive. Es versteht sie als modularen Prozess, der über **sieben Hebel** gesteuert werden kann 6:
 
-1. **Verschlüsselung:** Das stärkste technische Mittel. Entscheidend ist das *External Key Management* (EKM): Nur wenn der Kunde (oder ein europäischer Treuhänder) die Schlüssel besitzt und verwaltet (Bring Your Own Key \- BYOK), sind die Daten vor dem Zugriff des Cloud-Providers geschützt.
+1. **Verschlüsselung:** Das stärkste technische Mittel ist das *External Key Management* (EKM): Nur wenn der Kunde (oder ein europäischer Treuhänder) die Schlüssel besitzt und verwaltet (Bring Your Own Key \- BYOK), sind die Daten vor dem Zugriff des Cloud-Providers geschützt.
 2. **Multi-Cloud:** Abhängigkeiten reduzieren, indem Workloads auf mehrere Anbieter verteilt werden. Dafür braucht es jedoch standardisierte Architekturen (Container), damit Portabilität erhalten bleibt.
 3. **Open Source:** Open-Source-Software kann den Reifegrad deutlich erhöhen, weil der Code bei Insolvenz oder Sanktionen des Anbieters weiterhin genutzt und gewartet werden kann.
-4. **Kontrolle der Wertschöpfung:** Transparenz über die Lieferkette. Entscheidend ist, ob klar ist, welche Sub-Dienstleister beteiligt sind.
+4. **Kontrolle der Wertschöpfung:** Transparenz über die Lieferkette, vor allem darüber, welche Sub-Dienstleister beteiligt sind.
 5. **Eigenleistung (Vertical Integration):** Je mehr IT-Leistung selbst oder über lokale Partner erbracht wird, desto höher ist die Souveränität (auch wenn häufig die Effizienz sinkt).
 6. **Public Cloud Nutzung:** Public Cloud Ressourcen gezielt und bewusst einsetzen. Souveränität bedeutet hier nicht Verzicht, sondern kontrollierte Nutzung (z.B. für unkritische Daten).
 7. **Software Flow:** Moderne CI/CD-Pipelines und DevSecOps-Methoden so beherrschen, dass Software schnell und unabhängig deployt werden kann.
@@ -206,14 +206,14 @@ Der Weg zum Ziel-Reifegrad beginnt typischerweise mit einer IST-Analyse (oft als
 
 ## Beispiele und strategische Initiativen in Europa
 
-Europa hat erkannt, dass digitale Souveränität nicht nur über Regulierung entsteht, sondern auch erhebliche Investitionen in Technologie und Infrastruktur benötigt. Im Folgenden werden zentrale Leuchtturmprojekte vorgestellt und ihr aktueller Entwicklungsstand eingeordnet.
+Neben Regulierung braucht digitale Souveränität erhebliche Investitionen in Technologie und Infrastruktur. Die folgenden Projekte zeigen, woran in Europa gearbeitet wird und wie weit sie sind.
 
 ### Gaia-X: Der Infrastruktur-Föderator
 
 #### Konzept und Zielsetzung
 
-Gaia-X wird in der Öffentlichkeit häufig missverstanden als der Versuch, eine „europäische Cloud“ als Konkurrenz zu AWS oder Google aufzubauen. Das trifft so nicht zu. Gaia-X ist eine Initiative zur Entwicklung eines Regelwerks (Frameworks) und einer Software-Architektur für eine föderierte Dateninfrastruktur.24
-Im Kern geht es darum, bestehende Cloud-Anbieter und Edge-Knoten so miteinander zu vernetzen, dass Daten souverän und interoperabel ausgetauscht werden können. Zu den Kernelementen zählen:
+Gaia-X wird häufig als Versuch missverstanden, eine „europäische Cloud“ als Konkurrenz zu AWS oder Google aufzubauen. Tatsächlich ist es eine Initiative zur Entwicklung eines Regelwerks (Frameworks) und einer Software-Architektur für eine föderierte Dateninfrastruktur.24
+Bestehende Cloud-Anbieter und Edge-Knoten sollen so vernetzt werden, dass Daten souverän und interoperabel ausgetauscht werden können. Dazu gehören:
 
 * **Federation Services:** Dienste für Identitätsmanagement, Kataloge und Compliance.
 * **Policy Rules:** Technische Durchsetzung von Nutzungsbedingungen (z.B. „Diese Daten dürfen nur in der EU verarbeitet werden“).
@@ -221,19 +221,19 @@ Im Kern geht es darum, bestehende Cloud-Anbieter und Edge-Knoten so miteinander 
 
 #### Status Quo 2025: „Season Two"
 
-Nach anfänglichen Startschwierigkeiten und Kritik an der Komplexität befindet sich Gaia-X 2025 in der Implementierungsphase. Der Schwerpunkt hat sich dabei von der Theorie hin zu industriellen Datenräumen verlagert. Die Organisation (Gaia-X AISBL) zertifiziert nun Dienste, und die nationalen Hubs (etwa der Gaia-X Hub Deutschland) treiben die Adoption in Sektoren wie Mobilität, Energie und Verwaltung voran.26 Ein sichtbarer Erfolg ist, dass das Label mittlerweile als Standard für Vertrauenswürdigkeit etabliert werden konnte—auch wenn die Marktdurchdringung bei Endanwendern weiterhin ausbaufähig ist.
+Nach anfänglichen Startschwierigkeiten und Kritik an der Komplexität befindet sich Gaia-X 2025 in der Implementierungsphase. Der Schwerpunkt hat sich dabei von der Theorie hin zu industriellen Datenräumen verlagert. Die Organisation (Gaia-X AISBL) zertifiziert nun Dienste, und die nationalen Hubs (etwa der Gaia-X Hub Deutschland) treiben die Adoption in Sektoren wie Mobilität, Energie und Verwaltung voran.26 Das Label ist mittlerweile als Standard für Vertrauenswürdigkeit etabliert, bei Endanwendern aber noch wenig verbreitet.
 
 ### Industrielle Datenräume: Catena-X und Manufacturing-X
 
-Diese Vorhaben gelten als die operative Speerspitze von Gaia-X und zählen weltweit zu den führenden Ansätzen im Bereich „Industrial Data Spaces“.
+Diese Vorhaben setzen Gaia-X praktisch um und zählen weltweit zu den führenden Ansätzen im Bereich „Industrial Data Spaces“.
 
 #### Catena-X (Automobilindustrie)
 
 Catena-X ist der erste durchgängige, offene und kollaborative Datenraum für die Automobilindustrie. Er bringt Hersteller (OEMs), Zulieferer und Recycler zusammen.
 
-* **Datensouveränität durch Architektur:** Catena-X arbeitet ohne zentralen Datenspeicher (Data Lake). Die Daten bleiben beim Eigentümer, nach dem Peer-to-Peer-Prinzip. Für den Austausch wird der *Eclipse Dataspace Connector (EDC)* eingesetzt. Dieser Connector funktioniert dabei wie ein „Torwächter“: Er überträgt Daten nur dann, wenn vertraglich definierte Policies (Nutzungsbedingungen) akzeptiert und technisch durchsetzbar sind.14
+* **Datensouveränität durch Architektur:** Catena-X arbeitet ohne zentralen Datenspeicher (Data Lake). Die Daten bleiben beim Eigentümer, nach dem Peer-to-Peer-Prinzip. Für den Austausch wird der *Eclipse Dataspace Connector (EDC)* eingesetzt. Er wirkt wie ein „Torwächter“ und überträgt Daten nur dann, wenn vertraglich definierte Policies (Nutzungsbedingungen) akzeptiert und technisch durchsetzbar sind.14
 * **Beispiel:** Ein Zulieferer kann den CO2-Fußabdruck eines Bauteils an BMW übermitteln, ohne seine Konstruktionsdaten offenzulegen.
-* **Globaler Ansatz:** 2025 wurde erfolgreich die Interoperabilität mit dem japanischen „Ouranos Ecosystem“ demonstriert. Das zeigt, dass souveräne Datenräume auch über Systemgrenzen hinweg funktionieren und globale Lieferketten abbilden können.29
+* **Globaler Ansatz:** 2025 wurde erfolgreich die Interoperabilität mit dem japanischen „Ouranos Ecosystem“ demonstriert. Souveräne Datenräume können demnach auch über Systemgrenzen hinweg funktionieren und globale Lieferketten abbilden.29
 
 #### Manufacturing-X
 
@@ -243,35 +243,35 @@ Manufacturing-X überträgt das Modell von Catena-X auf den gesamten Maschinen- 
 
 Der *European Chips Act* verfolgt das Ziel, den europäischen Anteil an der weltweiten Chip-Produktion bis 2030 auf 20 % zu verdoppeln.11 Damit soll die Abhängigkeit von Asien verringert werden.
 
-* **Licht und Schatten (Status 2025):**
-  * *Rückschläge:* Das prominenteste Projekt, die geplante Intel-Fabrik in Magdeburg („Silicon Junction“) mit einem Investitionsvolumen von 30 Mrd. Euro, wurde im Dezember 2025 verschoben. Das macht die Risiken einer Subventionspolitik deutlich, die auf strauchelnde US-Konzerne setzt.34
-  * *Erfolge:* Nach vorne geht es vor allem bei Leistungshalbleitern und Sensorik—also bei Chips für Autos und Industrie, wo Europa traditionell stark ist. Infineon erhielt 2025 die finale Förderzusage für die „Smart Power Fab“ in Dresden (5 Mrd. € Investition), und der Baufortschritt verläuft planmäßig.36 Auch das Joint Venture ESMC (TSMC, Bosch, Infineon, NXP) in Dresden stellt einen wichtigen Schritt dar, um taiwanesisches Know-how nach Europa zu holen.39
+* **Status 2025:**
+  * *Rückschläge:* Das prominenteste Projekt, die geplante Intel-Fabrik in Magdeburg („Silicon Junction“) mit einem Investitionsvolumen von 30 Mrd. Euro, wurde im Dezember 2025 verschoben. Das zeigt, wie riskant eine Subventionspolitik ist, die auf wirtschaftlich angeschlagene US-Konzerne setzt.34
+  * *Erfolge:* Fortschritte gibt es vor allem bei Leistungshalbleitern und Sensorik, also bei Chips für Autos und Industrie, wo Europa traditionell stark ist. Infineon erhielt 2025 die finale Förderzusage für die „Smart Power Fab“ in Dresden (5 Mrd. € Investition), und der Baufortschritt verläuft planmäßig.36 Auch das Joint Venture ESMC (TSMC, Bosch, Infineon, NXP) in Dresden stellt einen wichtigen Schritt dar, um taiwanesisches Know-how nach Europa zu holen.39
 
 ### Digitale Verwaltung: Open Desk (ZenDiS)
 
-Als deutliches Souveränitätsrisiko wird unter anderem die Abhängigkeit der öffentlichen Verwaltung von Microsoft-Produkten wie Office, Windows und Teams bewertet. Vor diesem Hintergrund wurde das *Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS)* gegründet, um verlässliche Alternativen zu schaffen.
+Die Abhängigkeit der öffentlichen Verwaltung von Microsoft-Produkten wie Office, Windows und Teams gilt als deutliches Souveränitätsrisiko. Deshalb wurde das *Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS)* gegründet, das verlässliche Alternativen schaffen soll.
 
-* **Produkt:** *openDesk* (Der Souveräne Arbeitsplatz). Dabei handelt es sich nicht um eine komplett neue Entwicklung, sondern um die Integration bestehender, führender Open-Source-Lösungen zu einer Suite:
+* **Produkt:** *openDesk* (Der Souveräne Arbeitsplatz). Die Suite integriert bestehende, führende Open-Source-Lösungen:
   * Groupware/Dateien: Nextcloud
   * Projektmanagement: OpenProject
   * Office/Kollaboration: Collabora / LibreOffice
   * Wissen: XWiki
   * Videokonferenz: Jitsi / BigBlueButton
-* **Erfolg:** Das Bundesland Baden-Württemberg hat bereits 60.000 Lehrerarbeitsplätze auf openDesk migriert. Das unterstreicht, dass Open Source auch im großen Maßstab skalierbar ist—und zugleich Lizenzkosten sowie mögliche Datenabflüsse reduziert.40
+* **Erfolg:** Das Bundesland Baden-Württemberg hat bereits 60.000 Lehrerarbeitsplätze auf openDesk migriert. Open Source ist demnach auch im großen Maßstab skalierbar und reduziert zugleich Lizenzkosten sowie mögliche Datenabflüsse.40
 
 ### IPCEI-CIS: Next Generation Cloud Infrastructure
 
-Das „Important Project of Common European Interest on Next Generation Cloud Infrastructure and Services“ (IPCEI-CIS) ist ein Förderinstrument (1,2 Mrd. € Staatshilfe \+ 1,4 Mrd. € Privatmittel), mit dem eine dezentrale Cloud-Edge-Infrastruktur aufgebaut werden soll. Im Unterschied zu Gaia-X (Regeln) steht hier die Entwicklung echter Technologie (Code/Hardware) im Vordergrund.43
+Das „Important Project of Common European Interest on Next Generation Cloud Infrastructure and Services“ (IPCEI-CIS) ist ein Förderinstrument (1,2 Mrd. € Staatshilfe \+ 1,4 Mrd. € Privatmittel), mit dem eine dezentrale Cloud-Edge-Infrastruktur aufgebaut werden soll. Im Unterschied zu Gaia-X (Regeln) geht es hier um die Entwicklung von Technologie (Code/Hardware).43
 
 * **Innovation:** Projekte wie der *Open Source Telco Cloud Stack* von Orange oder die *Open Reference Architecture* von SAP zielen darauf ab, die Datenverarbeitung vom zentralen Rechenzentrum stärker an den Rand des Netzes (Edge) zu verlagern. Das kann Latenzen senken, Energie sparen und die lokale Datenhaltung stärken. OpenNebula entwickelt in diesem Kontext eine Open-Source-Plattform für das „Cloud-Edge-Continuum“, um Vendor Lock-in zu vermeiden.46
 
-## Marktrealität: Sovereign Cloud Angebote in der Praxis
+## Sovereign-Cloud-Angebote in der Praxis
 
-Der Markt reagiert auf die politische Nachfrage mit verschiedenen Angeboten, die sich im Wesentlichen in zwei Gruppen einteilen lassen: Partner-Modelle und native Modelle.
+Am Markt gibt es im Wesentlichen zwei Gruppen von Angeboten: Partner-Modelle und native Modelle.
 
 ### Das Partner-Modell (Sovereign Cloud powered by Hyperscalers)
 
-Um die Innovationslücke zu schließen, kooperieren europäische Anbieter mit US-Hyperscalern. Das Versprechen dabei lautet: US-Technologie (also die jeweiligen Features) – jedoch unter europäischer Kontrolle.
+Um die Innovationslücke zu schließen, kooperieren europäische Anbieter mit US-Hyperscalern. Sie versprechen US-Technologie und deren Features unter europäischer Kontrolle.
 
 * T-Systems & Google Cloud:
   Hier übernimmt T-Systems die Rolle des Treuhänders. Die Daten liegen in Google-Rechenzentren in Deutschland, sind aber verschlüsselt. Die Schlüssel werden ausschließlich von T-Systems verwaltet (External Key Management). Der Zugriff durch Google-Admins ist technisch unterbunden oder wird von T-Systems überwacht und protokolliert. Theoretisch hat Google damit keinen Zugriff auf die Klartextdaten.47
@@ -283,11 +283,11 @@ Um die Innovationslücke zu schließen, kooperieren europäische Anbieter mit US
 
 ### Das Native Modell (True Sovereign Cloud)
 
-Anbieter, die auf eigenen, häufig open-Source-basierten Stacks setzen und in eigenen Rechenzentren betreiben.
+Diese Anbieter setzen auf eigene, häufig Open-Source-basierte Stacks und betreiben sie in eigenen Rechenzentren.
 
 * OVHcloud (Frankreich/Europa):
   OVHcloud gilt als europäischer Marktführer und setzt auf eine weitgehend vertikale Integration: Das Unternehmen baut eigene Server, betreibt eigene Rechenzentren und entwickelt den Code selbst. Angeboten werden „SecNumCloud“-zertifizierte Zonen (höchster Sicherheitsstandard in Frankreich).
-  * *Vorteil:* Garantierte Immunität gegen US-Gesetze (kein US-Kapital, keine US-Technologie im Kern). Damit wird SEAL-4.52 erreicht.
+  * *Vorteil:* Garantierte Immunität gegen US-Gesetze (kein US-Kapital, keine US-Technologie im Kern). Damit wird SEAL-4 erreicht.52
   * *Nachteil:* Im Vergleich zu AWS/Google ist die Feature-Tiefe geringer (weniger KI-Services).
 * Ionos (Deutschland):
   Ionos positioniert sich mit der „Ionos Cloud“ besonders im öffentlichen Sektor – unter anderem über govdigital. Dabei wird Datenspeicherung und Support ausschließlich in Deutschland/Europa zugesichert.54
@@ -297,7 +297,7 @@ Anbieter, die auf eigenen, häufig open-Source-basierten Stacks setzen und in ei
 
 ### Open RAN und Mobilfunk (5G/6G)
 
-Die Telekommunikation ist das Nervensystem der digitalen Gesellschaft. Die Diskussion um Huawei (China) hat deutlich gemacht, wie kritisch die Hardware-Herkunft sein kann.
+Die Diskussion um Huawei (China) hat gezeigt, wie kritisch die Herkunft von Telekommunikations-Hardware sein kann.
 
 * **Open RAN:** Die Deutsche Telekom hat 2025 den großflächigen Rollout von Open RAN (3.000 Standorte) gestartet. Die proprietäre Technik (u.a. von Huawei) wird durch eine modulare Architektur ersetzt – unter anderem mit Lieferanten wie Nokia und Fujitsu. Das erhöht die Komplexität, stärkt aber die Souveränität spürbar, weil Komponenten austauschbar werden.12
 * **6G-Forschung:** Um bei der nächsten Generation (6G, ab 2030\) nicht wieder abhängig vom Import zu geraten, investiert Deutschland in das Projekt *6G-ANNA* und die EU in *Hexa-X-II*. Ziel ist es, europäische Werte (etwa Nachhaltigkeit und Vertrauenswürdigkeit) frühzeitig in die Standardisierung der Protokolle einzubringen.58
@@ -306,37 +306,37 @@ Die Telekommunikation ist das Nervensystem der digitalen Gesellschaft. Die Disku
 
 Bei generativer KI besteht das Risiko, dass Europa den Anschluss verpasst. Initiativen wie *LEAM* (Large European AI Models) oder Startups wie *Aleph Alpha* und *Mistral* wollen europäische Alternativen zu OpenAI aufbauen.
 
-* **Strategie:** Die Bundesregierung empfiehlt, Open-Source-Modelle stärker zu unterstützen und für die Verwaltung anzupassen – statt vor allem proprietäre Modelle nur zu lizenzieren. Ein eigenes „Bundes-LLM“ wird geprüft, aber wegen der hohen Kosten und der dynamischen Innovationszyklen kritisch bewertet. Im Zentrum steht die Partizipation an Open-Source-Ökosystemen.15
+* **Strategie:** Die Bundesregierung empfiehlt, Open-Source-Modelle stärker zu unterstützen und für die Verwaltung anzupassen, statt vor allem proprietäre Modelle zu lizenzieren. Ein eigenes „Bundes-LLM“ wird geprüft, aber wegen der hohen Kosten und der dynamischen Innovationszyklen kritisch bewertet. Vorrang hat die Beteiligung an Open-Source-Ökosystemen.15
 
 ## Herausforderungen, Kritik und Risiken
 
-Trotz der Fortschritte gibt es weiterhin massive Herausforderungen sowie berechtigte Kritik am Konzept der digitalen Souveränität.
+Das Konzept der digitalen Souveränität steht trotz der Fortschritte vor großen Herausforderungen und wird auch grundsätzlich kritisiert.
 
 ### Der Protektionismus-Vorwurf
 
-Ökonomen und liberale Think Tanks warnen, der Begriff der Souveränität könne als Deckmantel für Protektionismus missbraucht werden. Ein „Festung Europa“-Ansatz könnte dazu führen, dass europäische Unternehmen den Zugang zu den besten globalen Technologien verlieren und international nicht mehr wettbewerbsfähig sind. Zudem kann die Abschottung von Märkten Handelskonflikte mit den USA und China befördern.17 Die zentrale Herausforderung besteht darin, *De-Risking* (Risikominimierung) zu betreiben, ohne *De-Coupling* (Abkopplung) zu erzwingen.
+Ökonomen und liberale Think Tanks warnen, der Begriff der Souveränität könne als Deckmantel für Protektionismus missbraucht werden. Ein „Festung Europa“-Ansatz könnte dazu führen, dass europäische Unternehmen den Zugang zu den besten globalen Technologien verlieren und international nicht mehr wettbewerbsfähig sind. Zudem kann die Abschottung von Märkten Handelskonflikte mit den USA und China befördern.17 Angestrebt wird deshalb *De-Risking* (Risikominimierung) ohne *De-Coupling* (Abkopplung).
 
 ### Die Umsetzungslücke (Implementation Gap)
 
-Zwischen politischer Ambition (Berlin Declaration) und der tatsächlichen Umsetzung klafft oft eine Lücke.
+Zwischen politischem Anspruch (Berlin Declaration) und tatsächlicher Umsetzung klafft oft eine Lücke.
 
 * **Bürokratie:** Gaia-X wurde lange als zu langsam und bürokratisch kritisiert („Papiertiger“).
 * **Finanzierung:** Im Vergleich zu den USA (Venture Capital) und China (Staatskapital) sind die europäischen Investitionen (IPCEI, Horizon Europe) häufig fragmentiert und zu gering, um echte Skaleneffekte zu erzielen. Das Scheitern/Verzögern von Intel Magdeburg zeigt die Grenzen staatlicher Lenkung auf.
 
 ### Kosten und KMU-Akzeptanz
 
-Souveräne Lösungen sind oft teurer oder im Betrieb komplexer als die hochoptimierten Dienste der Hyperscaler. Für kleine und mittlere Unternehmen (KMU) lässt sich der Wechsel auf souveräne Alternativen daher wirtschaftlich häufig schwer begründen. Initiativen wie die *Mittelstand-Digital Zentren* müssen hier umfassende Aufklärungs- und Transferarbeit leisten, um den Mehrwert von Datensouveränität (insbesondere Schutz des geistigen Eigentums) besser verständlich zu machen.60
+Souveräne Lösungen sind oft teurer oder im Betrieb komplexer als die hochoptimierten Dienste der Hyperscaler. Für kleine und mittlere Unternehmen (KMU) lässt sich der Wechsel auf souveräne Alternativen daher wirtschaftlich häufig schwer begründen. Initiativen wie die *Mittelstand-Digital Zentren* müssen deshalb erklären, welchen Nutzen Datensouveränität bringt, insbesondere für den Schutz des geistigen Eigentums.60
 
-## Fazit: Ein pragmatischer Weg in die Zukunft
+## Fazit
 
-Digitale Souveränität ist kein statischer Endzustand, sondern ein fortlaufender Prozess der Emanzipation. Die vorliegenden Daten deuten darauf hin, dass Europa dabei einen **pragmatischen, hybriden Weg** verfolgt.
+Die vorliegenden Daten deuten darauf hin, dass Europa bei der digitalen Souveränität einen **pragmatischen, hybriden Weg** verfolgt.
 
-1. **Abschied von der Autarkie-Illusion:** Die Vorstellung, alles selbst zu bauen, ist nicht mehr das Ziel. Stattdessen geht es um intelligente Abhängigkeitsreduktion (Smart Sovereignty).
+1. **Keine Autarkie:** Ziel ist nicht mehr, alles selbst zu bauen, sondern Abhängigkeiten gezielt zu verringern (Smart Sovereignty).
 2. **Differenzierung nach Risikoklassen:** Mit Reifegradmodellen (SEAL) lässt sich genauer festlegen, was für welche Daten gilt: Für unkritische Informationen kommen entsprechend günstige globale Lösungen zum Einsatz (SEAL-1/2), während für kritische Daten souveräne Nischenlösungen (SEAL-4) oder Treuhandmodelle (SEAL-3) verbindlich werden.
-3. **Stärke durch Standards:** Über Gaia-X, den Data Act und industrielle Datenräume (Manufacturing-X) nutzt Europa seine regulatorische Wirkmacht („Brussels Effect“) und die industrielle Basis, um Standards zu setzen. So werden auch globale Anbieter zunehmend dazu gezwungen, sich an europäische Regeln anzupassen.
-4. **Open Source als strategischer Hebel:** Ob im Mobilfunk (Open RAN), am Arbeitsplatz (Open Desk) oder in der Cloud (Sovereign Cloud Stack) – Open Source hat sich als besonders wirksames Mittel erwiesen, um Transparenz zu schaffen und Monopole aufzubrechen.
+3. **Stärke durch Standards:** Über Gaia-X, den Data Act und industrielle Datenräume (Manufacturing-X) nutzt Europa seinen regulatorischen Einfluss („Brussels Effect“) und die industrielle Basis, um Standards zu setzen. So werden auch globale Anbieter zunehmend dazu gezwungen, sich an europäische Regeln anzupassen.
+4. **Open Source als strategischer Hebel:** Ob im Mobilfunk (Open RAN), am Arbeitsplatz (Open Desk) oder in der Cloud (Sovereign Cloud Stack): Open Source hat sich als wirksames Mittel erwiesen, um Transparenz zu schaffen und Monopole aufzubrechen.
 
-Entscheidend wird sein, ob es gelingt, die industrielle Basis digital so zu vernetzen, dass die Wertschöpfung in Europa bleibt und demokratische Werte im digitalen Raum technisch durchsetzbar sind – nicht die Frage, ob ein europäisches Google entsteht.
+Ob ein europäisches Google entsteht, ist dafür weniger wichtig. Es kommt darauf an, die industrielle Basis digital so zu vernetzen, dass die Wertschöpfung in Europa bleibt und demokratische Werte im digitalen Raum technisch durchsetzbar sind.
 
 ## Referenzen
 

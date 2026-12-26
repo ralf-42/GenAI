@@ -25,7 +25,7 @@ has_toc: true
 
 ## Kurzüberblick: Warum LangChain?
 
-Große Sprachmodelle (LLMs) sind stark – aber im Alltag scheitert es oft an ganz praktischen Dingen:
+Für den praktischen Einsatz reicht ein großes Sprachmodell (LLM) allein oft nicht aus. Schnell stellen sich Fragen wie:
 
 - **Wie verbindet man ein LLM mit eigenen Datenquellen?** Dokumente, Datenbanken oder APIs
 - **Wie wechselt man den Anbieter, ohne alles neu zu bauen?** Also z. B. OpenAI, Anthropic oder Google
@@ -33,15 +33,15 @@ Große Sprachmodelle (LLMs) sind stark – aber im Alltag scheitert es oft an ga
 - **Wie lässt sich ein LLM erweitern?** Zum Beispiel für Rechnen, Websuche oder Dateizugriff
 - **Wie baut man mehrstufige Abläufe?** Erst recherchieren, dann zusammenfassen, danach bewerten
 
-Genau dafür ist LangChain gemacht:
+LangChain bietet dafür:
 
 - **Einheitliche Modell-Schnittstelle**: Ein Interface für verschiedene LLM-Anbieter
 - **Tool-Integration**: Ein Modell kann externe Funktionen nutzen – etwa Rechner, APIs oder Datenbanken
-- **Strukturierte Ausgaben**: Statt Überraschungen gibt es verlässliche Datenstrukturen
+- **Strukturierte Ausgaben**: Verlässliche Datenstrukturen statt Freitext
 - **Verkettung von Schritten**: Komplexe Workflows werden als klare Pipelines gebaut
 - **RAG-Unterstützung**: Wissen aus Vektordatenbanken wird direkt eingebunden
 
-**Kernprinzip:** LangChain versteckt die ganzen Integrationsdetails und stellt wieder verwendbare Bausteine bereit – vom einfachen Prompt bis zum Agenten, der Tools verwendet.
+**Kernprinzip:** LangChain kapselt die LLM-Integration in wiederverwendbare Bausteine, vom einfachen Prompt bis zum Agenten, der Tools verwendet.
 
 
 <img src="https://raw.githubusercontent.com/ralf-42/GenAI/main/07_image/langchain_konzepte.png" class="logo" width="950"/>

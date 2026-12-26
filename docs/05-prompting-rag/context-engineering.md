@@ -26,10 +26,10 @@ has_toc: true
 # Was ist Context Engineering?
 **Context Engineering** bedeutet: Die richtigen Informationen werden zur richtigen Zeit bereitgestellt. In kleinen Demos wirkt das oft nebensächlich. Sobald eine Anwendung aber länger läuft, mehrere Datenquellen nutzt oder wiederholt ähnliche Anfragen beantwortet, entscheidet der Kontext häufig stärker über die Qualität als der eigentliche Prompt.
 
-Viele Probleme, die man zunächst für „Modellfehler“ hält, lassen sich auf Kontext zurückführen: Es fehlen wichtige Daten, irrelevante Inhalte verdrängen das Wesentliche, oder ältere Informationen werden zusammen mit neuen verarbeitet, obwohl sie nicht mehr passen. Genau diese Ebene behandelt Context Engineering – systematisch und nachvollziehbar.
+Viele vermeintliche „Modellfehler“ lassen sich auf Kontext zurückführen: Es fehlen wichtige Daten, irrelevante Inhalte verdrängen das Wesentliche, oder ältere Informationen werden zusammen mit neuen verarbeitet, obwohl sie nicht mehr passen.
 
 > [!NOTE] Kernidee<br>
-> Nicht der „perfekte Prompt“ allein entscheidet, sondern Qualität und Struktur des gesamten Kontexts.
+> Qualität und Struktur des gesamten Kontexts zählen mehr als der „perfekte Prompt“ allein.
 
 ## Der Unterschied zu Prompt Engineering
 
@@ -109,7 +109,7 @@ Kundenkontext:
 ## Kontext Komprimieren (Context Compression)
 Nur die wichtigsten Informationen behalten.
 
-Kompression ist keine reine „Kürzung“. Sie ist eine Qualitätsfrage. Wenn Nebensachen genauso ausführlich sind wie die entscheidenden Fakten, leidet die Trennschärfe. Gute Zusammenfassungen müssen deshalb nicht nur kürzer sein, sondern auch klar priorisiert.
+Beim Komprimieren geht es um Qualität, nicht nur um Kürze. Wenn Nebensachen genauso ausführlich sind wie die entscheidenden Fakten, leidet die Trennschärfe. Gute Zusammenfassungen setzen deshalb klare Prioritäten.
 
 **Beispiel:**
 ```
@@ -151,7 +151,7 @@ Agent B: Kundenberatung (hat Zugang zu Produktdaten)
 
 # Die drei häufigsten Fehler
 > [!WARNING] Typische Ursache für Instabilität<br>
-> Instabile KI-Antworten sind oft kein Modellproblem, sondern ein Kontextproblem (zu viel, widersprüchlich oder veraltet).
+> Instabile KI-Antworten gehen oft auf den Kontext zurück und nicht auf das Modell: Er ist zu umfangreich, widersprüchlich oder veraltet.
 
 
 ## Context Overload
@@ -203,7 +203,7 @@ Benötigte Kontextinformationen (nach Priorität):
 
 ## Kontext strukturieren
 
-Struktur hilft nicht nur der KI, sondern auch der Entwicklung. Sobald klar getrennte Abschnitte für Kundenkontext, Produktkontext und Beratungsziel existieren, lassen sich Fehler schneller lokalisieren. Unstrukturierte Kontextblöcke sind dagegen schwer zu pflegen und kaum testbar.
+Struktur hilft der KI und erleichtert die Entwicklung. Sobald klar getrennte Abschnitte für Kundenkontext, Produktkontext und Beratungsziel existieren, lassen sich Fehler schneller lokalisieren. Unstrukturierte Kontextblöcke sind dagegen schwer zu pflegen und kaum testbar.
 
 ```
 PROMPT-STRUKTUR:

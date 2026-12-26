@@ -178,7 +178,7 @@ Kostenoptimierung bedeutet im Kurs nicht, immer das billigste Modell zu verwende
 | Bild, Audio, Embeddings | dedizierte Rolle verwenden |
 | Premium-Rollen | nur bei messbarem Qualitätsgewinn oder hohem Risiko |
 
-In Trainings zeigt sich häufig, dass zu früh auf ein großes Modell gewechselt wird. Besser ist ein kleines Evaluationsset mit typischen Kursaufgaben: eine einfache Demo, ein RAG-Fall, ein Fehlerfall und ein Beispiel mit strukturiertem Output. Erst wenn der Unterschied sichtbar wird, rechtfertigt sich ein Upgrade.
+Vor dem Wechsel auf ein großes Modell lohnt sich ein kleines Evaluationsset mit typischen Kursaufgaben: eine einfache Demo, ein RAG-Fall, ein Fehlerfall und ein Beispiel mit strukturiertem Output. Erst wenn der Unterschied sichtbar wird, ist ein Upgrade gerechtfertigt.
 
 ## Bewertung
 

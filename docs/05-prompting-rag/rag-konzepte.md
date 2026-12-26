@@ -24,9 +24,9 @@ has_toc: true
 
 ## Überblick: Was ist RAG?
 
-In der Praxis stoßen Large Language Models oft an Grenzen: Wissen ist **nicht aktuell genug**, es fehlt **firmeninternes Fachwissen**, und große Dokumentmengen lassen sich nicht einfach in einen einzigen Prompt packen. Genau dafür ist RAG gedacht.
+Large Language Models stoßen in der Praxis oft an Grenzen: Wissen ist **nicht aktuell genug**, es fehlt **firmeninternes Fachwissen**, und große Dokumentmengen lassen sich nicht einfach in einen einzigen Prompt packen.
 
-RAG ist keine Magie, sondern ein technischer Schritt mit einem klaren Ziel: relevantes Wissen zur Laufzeit in den Antwortprozess einzubauen. Ob sich das lohnt, hängt davon ab, ob genau dieses fehlende oder externe Wissen im konkreten Fall wirklich die Ursache für schlechte Ergebnisse ist. Wenn eine Aufgabe auch ohne Retrieval sauber funktioniert, macht zusätzliches Suchen das System häufig nur langsamer und fehleranfälliger.
+RAG baut relevantes Wissen zur Laufzeit in den Antwortprozess ein. Das lohnt sich, wenn fehlendes oder externes Wissen tatsächlich die Ursache für schlechte Ergebnisse ist. Funktioniert eine Aufgabe auch ohne Retrieval sauber, macht zusätzliches Suchen das System häufig nur langsamer und fehleranfälliger.
 
 | Limitation | Beschreibung |
 |------------|--------------|
@@ -35,7 +35,7 @@ RAG ist keine Magie, sondern ein technischer Schritt mit einem klaren Ziel: rele
 | **Halluzination** | Bei Wissenslücken werden Antworten plausibel, aber falsch |
 | **Kontextlimit** | Nicht alle relevanten Dokumente passen in einen einzelnen Prompt |
 
-RAG ergänzt das Modell nicht durch neues Training. Stattdessen kommt ein zusätzlicher Arbeitsschritt hinzu: erst wird gesucht, dann wird formuliert. Genau diese Trennung hilft oft, Missverständnisse aufzudecken. Wenn am Ende eine falsche Antwort herauskommt, liegt es nicht automatisch am LLM: Die Schwäche kann im Retrieval liegen – oder im Chunking, in der Kontextzusammenstellung oder im Prompt.
+RAG kommt ohne neues Training aus und ergänzt stattdessen einen Arbeitsschritt: Erst wird gesucht, dann formuliert. Eine falsche Antwort liegt deshalb nicht automatisch am LLM. Die Schwäche kann auch im Retrieval, im Chunking, in der Kontextzusammenstellung oder im Prompt liegen.
 
 ```
 Frage → Suche relevante Dokumente → Füge Kontext zum Prompt → LLM generiert Antwort
@@ -48,7 +48,7 @@ Frage → Suche relevante Dokumente → Füge Kontext zum Prompt → LLM generie
 
 ## Die RAG-Architektur
 
-Ein RAG-System lässt sich in zwei große Phasen aufteilen: **Datensammlung/Indexierung** sowie **Abruf & Erweiterung/Retrieval + Generation**. Diese Struktur ist nicht nur organisatorisch sinnvoll: Fehler in der ersten Phase zeigen sich später oft so, als wäre das Modell das Problem. Wenn Chunks unsauber geschnitten oder Metadaten schlecht gepflegt sind, hilft auch ein sehr starkes LLM nur begrenzt.
+Ein RAG-System lässt sich in zwei große Phasen aufteilen: **Datensammlung/Indexierung** sowie **Abruf & Erweiterung/Retrieval + Generation**. Die Trennung hilft auch bei der Fehlersuche, denn Fehler in der ersten Phase sehen später oft wie Modellfehler aus. Wenn Chunks unsauber geschnitten oder Metadaten schlecht gepflegt sind, hilft auch ein sehr starkes LLM nur begrenzt.
 
 <img src="https://raw.githubusercontent.com/ralf-42/GenAI/main/07_image/rag_process.png" alt="RAG-Prozess: Indexierung und Retrieval" width="600">
 
@@ -559,9 +559,9 @@ Fehlerfall:
 
 ## Evaluierung von RAG-Systemen
 
-Ob ein RAG-System gut ist, lässt sich nicht allein daran beurteilen, dass eine einzelne Antwort „funktioniert“. RAG kann an zwei Stellen scheitern: Der Retriever findet den falschen Kontext, oder das Modell verarbeitet den richtigen Kontext nicht korrekt. Daher sollte man nicht nur das Ergebnis bewerten, sondern auch den Weg dorthin.
+Ob ein RAG-System gut ist, lässt sich nicht allein daran beurteilen, dass eine einzelne Antwort „funktioniert“. RAG kann an zwei Stellen scheitern: Der Retriever findet den falschen Kontext, oder das Modell verarbeitet den richtigen Kontext nicht korrekt. Bewertet werden deshalb das Ergebnis und der Weg dorthin.
 
-Für Entwickler ist ein kleines, wiederholbares Testset oft der beste Start. Nach jeder Änderung an Chunking, Embedding-Modell, `k`, Prompt oder Quellenbestand wird dieses Set erneut ausgeführt. So sieht man, ob die Änderung wirklich hilft – oder neue Fehler produziert.
+Ein kleines, wiederholbares Testset ist oft der beste Start. Nach jeder Änderung an Chunking, Embedding-Modell, `k`, Prompt oder Quellenbestand wird dieses Set erneut ausgeführt. So zeigt sich, ob die Änderung wirklich hilft oder neue Fehler produziert.
 
 | Ebene | Leitfrage | Einfache Bewertung |
 |---|---|---|

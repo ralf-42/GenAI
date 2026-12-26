@@ -24,9 +24,9 @@ has_toc: true
 
 ## Überblick
 
-Ein Prompt ist die Schnittstelle zwischen Aufgabe, Kontext und Sprachmodell. Die Qualität der Antwort hängt nicht nur davon ab, **was** gefragt wird, sondern auch davon, welche Informationen, Beispiele, Grenzen und Ausgabeformate das Modell erhält.
+Ein Prompt ist die Schnittstelle zwischen Aufgabe, Kontext und Sprachmodell. Die Qualität der Antwort hängt von der Frage ab und davon, welche Informationen, Beispiele, Grenzen und Ausgabeformate das Modell erhält.
 
-Für KI-Agenten ist Prompt Engineering besonders relevant, weil Prompts nicht nur Antworten formulieren lassen, sondern Verhalten steuern:
+In KI-Agenten steuern Prompts auch das Verhalten:
 
 | Kontext | Bedeutung |
 |---------|-----------|
@@ -36,9 +36,6 @@ Für KI-Agenten ist Prompt Engineering besonders relevant, weil Prompts nicht nu
 | **Output-Formatierung** | Garantieren strukturierte, verarbeitbare Antworten |
 
 **Kernprinzip:** Ein gut formulierter Prompt reduziert Interpretationsspielraum. Er macht sichtbar, welche Aufgabe gelöst werden soll, welche Daten relevant sind, welche Werkzeuge verwendet werden dürfen und woran eine gute Antwort erkennbar ist.
-
-> [!NOTE] Kernbotschaft<br>
-> Prompt-Qualität ist in Agentensystemen ein zentraler Steuerhebel für Zuverlässigkeit und Reproduzierbarkeit.
 
 ---
 
@@ -68,7 +65,7 @@ AUSGABEFORMAT:
 - In welchem Format soll die Antwort erscheinen?
 ```
 
-Bei komplexen Prompts können klare Abschnittsnamen oder XML-ähnliche Tags helfen, etwa `<instructions>`, `<context>`, `<examples>` und `<input>`. Entscheidend ist nicht das Tag selbst, sondern die eindeutige Trennung der Funktionen.
+Bei komplexen Prompts können klare Abschnittsnamen oder XML-ähnliche Tags helfen, etwa `<instructions>`, `<context>`, `<examples>` und `<input>`. Wichtig ist die eindeutige Trennung der Funktionen, nicht das Tag selbst.
 
 **Typischer Fehler:** Beispiele, Kontext und eigentliche Aufgabe in einem Fließtext zu mischen. Das Modell muss dann erraten, welche Teile Anweisung sind und welche Teile nur Daten darstellen.
 
