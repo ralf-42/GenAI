@@ -116,9 +116,8 @@ chat_agent = chat_builder.compile()
 ### Graphen visualisieren
 
 ```python
-from IPython.display import Image
-
-display(Image(chat_agent.get_graph().draw_mermaid_png()))
+# Viz
+chat_agent
 ```
 
 So sieht der minimale Workflow aus:
