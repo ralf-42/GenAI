@@ -75,7 +75,7 @@ Drei Begriffe werden in der Praxis oft fälschlich als Synonyme behandelt. Forsc
 2. Digitale Autonomie (Strategische Handlungsfähigkeit):
    Digitale Autonomie – oft auch als „strategische Autonomie“ bezeichnet – fragt, ob die notwendigen Ressourcen tatsächlich verfügbar sind. Kann Europa Chips produzieren? Gibt es eigene Cloud-Alternativen? Rechtlich kann Europa souverän sein, faktisch aber an Grenzen stoßen, wenn Alternativen fehlen und damit eine Abhängigkeit von US-Anbietern besteht. Die Berliner Erklärung von 2025 formuliert Autonomie als die Fähigkeit, „autonom zu handeln und eigene Lösungen frei zu wählen, während gleichzeitig die Vorteile globaler Partnerschaften genutzt werden“.2 Autonomie ist damit der materielle Unterbau der Souveränität.
 3. Digitale Autarkie (Selbstversorgung/Isolation):
-   Autarkie meint eine vollständige Unabhängigkeit durch Selbstversorgung und Abkapselung. In der global vernetzten Digitalwirtschaft gilt Autarkie ökonomisch als wenig sinnvoll und technisch als nicht realistisch. Ein Streben nach Autarkie würde bedeuten, sämtliche Hard- und Software im eigenen Wirtschaftsraum selbst zu produzieren – mit massiven Effizienzverlusten, einem Innovationsstau und deutlichen Wohlstandseinbußen. Experten wie jene von Arvato Systems oder dem BWI warnen explizit davor, Souveränität mit Autarkie zu verwechseln: Das Ziel ist nicht, alles selbst zu bauen („Make“), sondern Teile zugekauft („Buy“) zu beziehen, solange die Kontrolle über die Wertschöpfungskette erhalten bleibt.6
+   Autarkie meint eine vollständige Unabhängigkeit durch Selbstversorgung und Abkapselung. In der global vernetzten Digitalwirtschaft gilt Autarkie ökonomisch als wenig sinnvoll und technisch als nicht realistisch. Ein Streben nach Autarkie würde bedeuten, sämtliche Hard- und Software im eigenen Wirtschaftsraum selbst zu produzieren – mit massiven Effizienzverlusten, einem Innovationsstau und deutlichen Wohlstandseinbußen. Fachleute von Arvato Systems oder dem BWI warnen explizit davor, Souveränität mit Autarkie zu verwechseln: Das Ziel ist nicht, alles selbst zu bauen („Make“), sondern Teile zugekauft („Buy“) zu beziehen, solange die Kontrolle über die Wertschöpfungskette erhalten bleibt.6
 
 ```mermaid
 graph LR
@@ -99,7 +99,7 @@ Ein häufig genutztes Einordnungsmodell macht die Spannung zwischen **Kontrolle*
 * **Fokus auf Leistungsfähigkeit (Performance/Innovation):** Wer auf globale Hyperscaler wie AWS, Azure oder Google Cloud setzt, erhält Zugriff auf die modernsten Features für generative KI, globale Skalierbarkeit und zahlreiche PaaS-Dienste. Der Preis kann jedoch sein, dass Datenlokation, Metadatenzugriff und damit auch Abhängigkeiten von ausländischer Jurisdiktion (etwa durch den US CLOUD Act) weniger steuerbar sind. Das führt in die *Fremdbestimmung*.6
 * **Fokus auf Kontrolle (Sicherheit/Compliance):** Eigene Rechenzentren zu betreiben oder ausschließlich auf lokal kontrollierte Anbieter zu setzen, verspricht maximale Steuerbarkeit und Rechtskonformität. Allerdings sind damit meist höhere Kosten, eine geringere Innovationsgeschwindigkeit und weniger verfügbares Funktionsspektrum verbunden. Ein zu starker Fokus auf Kontrolle kann in Richtung *Autarkie* und Isolation kippen.
 
-„Digitale Selbstbestimmung“ (oder „True Sovereignty“) sucht einen pragmatischen Mittelweg, den „Sweet Spot“. Dieser soll sich durch Ansätze wie Verschlüsselung mit externem Key Management, Open Source und Multi-Cloud-Strategien erreichen lassen: externe Leistungsfähigkeit nutzen, ohne die ultimative Kontrolle vollständig aufzugeben.6
+„Digitale Selbstbestimmung“ (oder „True Sovereignty“) sucht einen pragmatischen Mittelweg, den „Sweet Spot“. Dieser soll sich durch Ansätze wie Verschlüsselung mit externem Key Management, Open Source und Multi-Cloud-Strategien erreichen lassen: externe Leistungsfähigkeit nutzen, ohne die Kontrolle vollständig aufzugeben.6
 
 ## Dimensionen, Kategorien und Schichtenmodelle
 
@@ -219,9 +219,9 @@ Bestehende Cloud-Anbieter und Edge-Knoten sollen so vernetzt werden, dass Daten 
 * **Policy Rules:** Technische Durchsetzung von Nutzungsbedingungen (z.B. „Diese Daten dürfen nur in der EU verarbeitet werden“).
 * **Clearing Houses (GXDCH):** Instanzen, die automatisiert prüfen, ob ein Dienst den Gaia-X-Regeln entspricht, und entsprechende Labels/Zertifikate ausstellen.25
 
-#### Status Quo 2025: „Season Two"
+#### Status Quo 2025: „Season Two“
 
-Nach anfänglichen Startschwierigkeiten und Kritik an der Komplexität befindet sich Gaia-X 2025 in der Implementierungsphase. Der Schwerpunkt hat sich dabei von der Theorie hin zu industriellen Datenräumen verlagert. Die Organisation (Gaia-X AISBL) zertifiziert nun Dienste, und die nationalen Hubs (etwa der Gaia-X Hub Deutschland) treiben die Adoption in Sektoren wie Mobilität, Energie und Verwaltung voran.26 Das Label ist mittlerweile als Standard für Vertrauenswürdigkeit etabliert, bei Endanwendern aber noch wenig verbreitet.
+Nach Startschwierigkeiten und Kritik an der Komplexität befindet sich Gaia-X 2025 in der Implementierungsphase. Der Schwerpunkt hat sich dabei von der Theorie hin zu industriellen Datenräumen verlagert. Die Organisation (Gaia-X AISBL) zertifiziert nun Dienste, und die nationalen Hubs (etwa der Gaia-X Hub Deutschland) treiben die Einführung in Sektoren wie Mobilität, Energie und Verwaltung voran.26 Das Label ist mittlerweile als Standard für Vertrauenswürdigkeit etabliert, bei Endanwendern aber noch wenig verbreitet.
 
 ### Industrielle Datenräume: Catena-X und Manufacturing-X
 
@@ -321,7 +321,7 @@ Das Konzept der digitalen Souveränität steht trotz der Fortschritte vor große
 Zwischen politischem Anspruch (Berlin Declaration) und tatsächlicher Umsetzung klafft oft eine Lücke.
 
 * **Bürokratie:** Gaia-X wurde lange als zu langsam und bürokratisch kritisiert („Papiertiger“).
-* **Finanzierung:** Im Vergleich zu den USA (Venture Capital) und China (Staatskapital) sind die europäischen Investitionen (IPCEI, Horizon Europe) häufig fragmentiert und zu gering, um echte Skaleneffekte zu erzielen. Das Scheitern/Verzögern von Intel Magdeburg zeigt die Grenzen staatlicher Lenkung auf.
+* **Finanzierung:** Im Vergleich zu den USA (Venture Capital) und China (Staatskapital) sind die europäischen Investitionen (IPCEI, Horizon Europe) häufig fragmentiert und zu gering, um echte Skaleneffekte zu erzielen. Die Verzögerung bei Intel Magdeburg zeigt die Grenzen staatlicher Lenkung auf.
 
 ### Kosten und KMU-Akzeptanz
 

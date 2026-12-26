@@ -1,4 +1,4 @@
-﻿---
+---
 layout: default
 title: Minimum Viable GenAI Stack
 parent: Deployment
