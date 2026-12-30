@@ -82,7 +82,7 @@ Entscheidungshilfen, Parametrierung, Optimierung und Training von Sprachmodellen
 | **Quantisierung LLM** | Quantisierung von Sprachmodellen – Bit-Formate, VRAM & Qualitäts-Trade-off | [Quantisierung LLM]({{ '/visualisierungen/quantisierung_llm/' | relative_url }}){:target="_blank" rel="noopener"} |
 | **LLM-Training** | Pre-Training, SFT, RL und Evaluation im Überblick | [LLM-Training]({{ '/visualisierungen/llm_training/' | relative_url }}){:target="_blank" rel="noopener"} |
 | **Fine-Tuning (SFTConfig)** | Supervised Fine-Tuning – Parameter-Explorer | [Fine-Tuning (SFTConfig)]({{ '/visualisierungen/fine_tune_sftconfig/' | relative_url }}){:target="_blank" rel="noopener"} |
-| **Fine-Tuning LoRA** | Low-Rank Adaptation für effizientes Fine-Tuning | [LoRA Fine-Tuning]({{ '/visualisierungen/lora_grundprinzip/' | relative_url }}){:target="_blank" rel="noopener"} |
+| **LoRA – Fachliche Weiterbildung** | Einsteiger-Visualisierung zu LoRA: Weiterbildungs-Analogie, Adapter-Spezialisierungen, Parameter & Full FT vs. LoRA vs. QLoRA | [LoRA Weiterbildung]({{ '/visualisierungen/lora_weiterbildung/' | relative_url }}){:target="_blank" rel="noopener"} |
 
 ---
 

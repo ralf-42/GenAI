@@ -52,7 +52,7 @@ Transfer Learning nutzt ein vortrainiertes Modell als Ausgangspunkt und passt es
 
 Parameter-effizientes Fine-Tuning verändert nicht alle Gewichte des Basismodells. Verfahren wie LoRA, QLoRA, DoRA, Adapter oder Prompt Tuning ergänzen oder verändern nur kleine Teile der Modellparameter. Trainingsläufe werden dadurch günstiger, Varianten lassen sich getrennt verwalten und ein Basismodell kann mehrere Spezialisierungen tragen.
 
-Interaktive Demo: [LoRA-Grundprinzip]({{ '/visualisierungen/lora_grundprinzip/' | relative_url }}){:target="_blank" rel="noopener"} und [Quantisierung von Sprachmodellen]({{ '/visualisierungen/quantisierung_llm/' | relative_url }}){:target="_blank" rel="noopener"} – zeigen, wie Low-Rank-Adapter und Quantisierung den Speicher- und Trainingsaufwand senken.
+Interaktive Demo: [LoRA – Fachliche Weiterbildung]({{ '/visualisierungen/lora_weiterbildung/' | relative_url }}){:target="_blank" rel="noopener"} und [Quantisierung von Sprachmodellen]({{ '/visualisierungen/quantisierung_llm/' | relative_url }}){:target="_blank" rel="noopener"} – zeigen, wie Low-Rank-Adapter und Quantisierung den Speicher- und Trainingsaufwand senken.
 
 LoRA fügt kompakte Low-Rank-Matrizen ein, die Gewichtsänderungen approximieren. QLoRA kombiniert diesen Ansatz mit Quantisierung, um Speicherbedarf weiter zu senken. Adapter platzieren zusätzliche Module zwischen vorhandenen Schichten; Prompt Tuning arbeitet mit trainierbaren Prompt-Repräsentationen statt mit vollständig angepassten Modellgewichten.
 
